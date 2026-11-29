@@ -39,21 +39,21 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 316-322
   - Rules: lines 323-332
   - Before finishing: lines 333-379
-- Build or change a thunk: lines 380-1104
+- Build or change a thunk: lines 380-1107
   - Keep the user in the loop while you build: lines 382-459
-  - Build order: lines 460-917
-  - See what changed, and undo a change: lines 918-958
-  - Write readable directions and code: lines 959-1104
-- Explain a thunk: lines 1105-1165
-- Troubleshoot or analyze a thunk: lines 1166-1177
-- Help articles for each task: lines 1178-1284
-  - Start here (first thunk in a session): lines 1180-1193
-  - Design the workflow: lines 1194-1208
-  - Write step AI instructions: lines 1209-1221
-  - Tools, connections and content: lines 1222-1237
-  - Kinds of thunk and how they are reached: lines 1238-1248
-  - Run and test: lines 1249-1266
-  - Diagnose a run: lines 1267-1284
+  - Build order: lines 460-920
+  - See what changed, and undo a change: lines 921-961
+  - Write readable directions and code: lines 962-1107
+- Explain a thunk: lines 1108-1168
+- Troubleshoot or analyze a thunk: lines 1169-1180
+- Help articles for each task: lines 1181-1287
+  - Start here (first thunk in a session): lines 1183-1196
+  - Design the workflow: lines 1197-1211
+  - Write step AI instructions: lines 1212-1224
+  - Tools, connections and content: lines 1225-1240
+  - Kinds of thunk and how they are reached: lines 1241-1251
+  - Run and test: lines 1252-1269
+  - Diagnose a run: lines 1270-1287
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -812,7 +812,10 @@ For a new workflow or chat-app thunk:
 5. **Test the main path as soon as it is built**, without waiting to be
    asked. Create test data: a few work items for the typical cases the
    thunk will see most, with `tests` so each is a
-   test work item with assertions on its expected outputs. To change a
+   test work item with assertions on its expected outputs. Create them in
+   one call and start them in the same call, when the FDA MCP can create
+   several work items at once, rather than creating and starting each one
+   on its own. To change a
    work item's Name (the row title), including a test work item's, set
    Name on that work item. If the thunk
    holds a conversation (a chat app, or a step that emails someone and waits
