@@ -39,21 +39,21 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 316-322
   - Rules: lines 323-332
   - Before finishing: lines 333-379
-- Build or change a thunk: lines 380-1107
+- Build or change a thunk: lines 380-1113
   - Keep the user in the loop while you build: lines 382-459
-  - Build order: lines 460-920
-  - See what changed, and undo a change: lines 921-961
-  - Write readable directions and code: lines 962-1107
-- Explain a thunk: lines 1108-1168
-- Troubleshoot or analyze a thunk: lines 1169-1180
-- Help articles for each task: lines 1181-1287
-  - Start here (first thunk in a session): lines 1183-1196
-  - Design the workflow: lines 1197-1211
-  - Write step AI instructions: lines 1212-1224
-  - Tools, connections and content: lines 1225-1240
-  - Kinds of thunk and how they are reached: lines 1241-1251
-  - Run and test: lines 1252-1269
-  - Diagnose a run: lines 1270-1287
+  - Build order: lines 460-926
+  - See what changed, and undo a change: lines 927-967
+  - Write readable directions and code: lines 968-1113
+- Explain a thunk: lines 1114-1174
+- Troubleshoot or analyze a thunk: lines 1175-1186
+- Help articles for each task: lines 1187-1293
+  - Start here (first thunk in a session): lines 1189-1202
+  - Design the workflow: lines 1203-1217
+  - Write step AI instructions: lines 1218-1230
+  - Tools, connections and content: lines 1231-1246
+  - Kinds of thunk and how they are reached: lines 1247-1257
+  - Run and test: lines 1258-1275
+  - Diagnose a run: lines 1276-1293
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -860,12 +860,18 @@ For a new workflow or chat-app thunk:
    the tests assert on readable. Tidy inputs
    pass tests that real ones fail (`building-a-test-plan`).
 
-   **Write the sample data yourself.** The FDA MCP has no tool that
-   generates sample work items the way the app's AI-generated sample data
-   option does. Read the thunk's work item properties from its definition,
-   write the values for each work item yourself, and create the work items one
-   at a time. Keep the data you sent for each one, so you can create the same
-   work items again when you need to repeat a test.
+   **Write the sample data yourself, into a file.** The FDA MCP has no tool
+   that generates sample work items the way the app's AI-generated sample
+   data option does. Read the thunk's work item properties from its
+   definition. For more than a few work items, do not type every row into a
+   tool call: write a short script that writes them to a file, a CSV with a
+   header row of property names, or JSON Lines with one work item per line
+   (`{"data": {...}, "tests": {...}}`) when they carry tests. Put realistic,
+   varied values in the script (the rules above still hold). Upload the file
+   with an upload link (see **Files**) and create all its work items from
+   that file in one call, started in the same call. Keep the script and the
+   file, so you can create the same work items again when you need to repeat
+   a test.
 6. **Harden it when the design is nearly complete.** Once the main path
    passes and the steps and tools have stopped changing, add test work items
    for the edge and failure cases: the edge of the range, missing data, bad
