@@ -46,14 +46,14 @@ Contents (line numbers in this file):
   - Write readable directions and code: lines 968-1113
 - Explain a thunk: lines 1114-1174
 - Troubleshoot or analyze a thunk: lines 1175-1186
-- Help articles for each task: lines 1187-1293
+- Help articles for each task: lines 1187-1295
   - Start here (first thunk in a session): lines 1189-1202
   - Design the workflow: lines 1203-1217
   - Write step AI instructions: lines 1218-1230
-  - Tools, connections and content: lines 1231-1246
-  - Kinds of thunk and how they are reached: lines 1247-1257
-  - Run and test: lines 1258-1275
-  - Diagnose a run: lines 1276-1293
+  - Tools, connections and content: lines 1231-1248
+  - Kinds of thunk and how they are reached: lines 1249-1259
+  - Run and test: lines 1260-1277
+  - Diagnose a run: lines 1278-1295
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -1211,7 +1211,7 @@ and steps, skip both.
 | Run a step only when / until a condition holds | `run-a-step-only-when-a-condition-matches` |
 | Error handling and when a step saves results | `choose-how-a-step-handles-errors-and-when-it-saves-results` |
 | Human approval / review gates | `set-human-approval-gates-for-your-workflow`, `ai-governance` |
-| Scheduled / recurring steps — re-run a later step on existing work items, or add a new work item on a timer (schedule **Add to Work Items**, the collect step; a later step's schedule never creates work items) | `scheduled-work-on-workflow-steps` |
+| Scheduled / recurring steps — re-run a later step on existing work items, or add new work items on a timer (schedule **Add to Work Items**, the collect step: one run can use the step's tools, such as a connection, and add many work items, one per record; a later step's schedule never creates work items) | `scheduled-work-on-workflow-steps` |
 | How an agent finishes (conclude, ask, error) | `how-an-ai-agent-ends-a-run` |
 | Recurring patterns | `work-tracker-pattern` |
 
@@ -1233,6 +1233,8 @@ and gives the guidelines for the logic that is left. These go further:
 | Task | Slugs |
 | --- | --- |
 | Pick / enable tools on a step (`toolConfig`) | `ai-tools`, `ai-tool-libraries`, `conditional-tool-availability` |
+| Make a person approve each call of a tool on one step, or give the step a rule for calling a tool (a step's `toolConfig` `enable_tool` with `needsApproval` or `constraint`; `false` turns off approval a tool asks for by default, `null` clears the setting, and approval set for the whole thunk still applies) | `ai-tools` |
+| Make a person approve each call of a tool on every step, or send a file to a connected tool as a signed download URL (turn the tool on for the whole thunk with `needsApproval` or `signedUrlArgs`; `null` clears it) | `ai-tools`, `pass-a-file-to-a-connected-tool-with-a-signed-download-url` |
 | Map a tool's inputs/outputs onto the step, or fix an input to a value (`set_io_bindings`), including a `code` tool | `map-a-tools-inputs-and-outputs-to-the-work-item` |
 | Build custom tools | `custom-tools`, `how-custom-code-tools-work`, `how-to-build-a-tool-wrapper` |
 | Reuse a custom AI or code tool's result for identical lookups (opt in only when the tool reads and does not change anything; clear the cache after you change the tool) | `cache-results-of-a-custom-ai-or-code-tool` |
