@@ -46,14 +46,14 @@ Contents (line numbers in this file):
   - Write readable directions and code: lines 968-1113
 - Explain a thunk: lines 1114-1174
 - Troubleshoot or analyze a thunk: lines 1175-1186
-- Help articles for each task: lines 1187-1295
+- Help articles for each task: lines 1187-1296
   - Start here (first thunk in a session): lines 1189-1202
   - Design the workflow: lines 1203-1217
   - Write step AI instructions: lines 1218-1230
   - Tools, connections and content: lines 1231-1248
   - Kinds of thunk and how they are reached: lines 1249-1259
-  - Run and test: lines 1260-1277
-  - Diagnose a run: lines 1278-1295
+  - Run and test: lines 1260-1278
+  - Diagnose a run: lines 1279-1296
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -257,7 +257,7 @@ thunk URL's host (`<host>` in the table). Either way, add `agentMode=true`
 | A step | that step's `url` from the design |
 | A work item | the work item's `url` |
 | One step's run on a work item | that step run's `url` |
-| Test work items / test results | `<host>/thunk/<thunkId>/testing?testingTab=rows` / `?testingTab=results` |
+| Test work items / test runs / scheduled test runs | `<host>/thunk/<thunkId>/testing?testingTab=rows` / `?testingTab=runs` / `?testingTab=runs&testRunsView=automation` |
 | Connections and their tools | `<host>/thunk/<thunkId>/tools` |
 | Errors | an error's `runUrl`, or `<host>/thunk/<thunkId>/monitor?tab=errors` |
 | Review | the review's `url` |
@@ -1265,6 +1265,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Automated tests | `evals-automated-tests`, `building-a-test-plan` |
 | Skip a side-effect step (email, a CRM write) on test work items (`skipForTestWorkItems`). Do not add a test-flag property or a run condition for that | `evals-automated-tests`, `run-a-step-only-when-a-condition-matches` |
 | Test a conversation: a test work item whose end user is a simulated user, with assertions (`set_simulated_user` then rerun, or `copy_as_test` then run) | `test-a-conversation-with-a-simulated-user`, `evals-automated-tests` |
+| Run the tests on a schedule: when they run, which test work items run, whether each custom tool's tests run too (on unless turned off), and running them now (read back with the design section `testRuns`). Setting it up is refused on Production unless the organization allows changes there; running it works there | `evals-automated-tests` |
 | Mock external systems for testing | `improve-a-live-thunk-safely`, `evals-automated-tests` |
 | Production readiness | `shipping-enterprise-thunks-testing-and-quality-principles` |
 | Harden a settled design for the most reliability (only when the user asks; not during early building) | `tuning-for-reliability-11834601` |
@@ -1272,7 +1273,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Switch AI model (thunk options, a step, a custom AI tool, model definitions) | `move-a-thunk-to-a-new-ai-model`, `supported-ai-models-and-what-happens-when-they-change` |
 | Pause / resume | `pause-and-restart-a-thunk` |
 | Delete work items | `how-to-work-with-your-work-items-list`, `data-retention` |
-| Add people to a thunk (people outside your organization: the user adds them at `shareUrl`) | `users-and-access-controls`, `users-organizations-and-governance` |
+| Add or remove people, or change someone's role, only when the user asks. The Owner is never changed. Give the user `shareUrl` and do not retry for these: adding or promoting anyone who is not an existing user in an organization the user and the thunk's Owner share; removing or demoting an Admin; changing the user's own role; and any directory group | `users-and-access-controls`, `users-organizations-and-governance` |
 | Read or update a thunk's work log (Owner or Admin only; Production does not block this). For a unit of definition edits, begin a work-log note first and end it when you are done (end is optional). create is a closed note that does not attach later edits. Each note includes a url that opens that note; the response url is the Work Log tab. | `thunk-work-log`, `users-and-access-controls` |
 
 ### Diagnose a run
