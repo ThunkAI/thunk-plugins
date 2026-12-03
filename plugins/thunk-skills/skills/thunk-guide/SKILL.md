@@ -28,32 +28,32 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 61-77
-- Common instructions: lines 78-379
+- Common instructions: lines 78-410
   - How to read an article: lines 82-96
   - The FDA MCP and its tools: lines 97-113
-  - Start a session first: lines 114-152
-  - More than one tenant: lines 153-162
-  - The FDA MCP informs; the browser pane shows: lines 163-173
-  - Open the thunk in the browser pane: lines 174-284
-  - Files: lines 285-315
-  - Offer numbered choices when you stop: lines 316-322
-  - Rules: lines 323-332
-  - Before finishing: lines 333-379
-- Build or change a thunk: lines 380-1113
-  - Keep the user in the loop while you build: lines 382-459
-  - Build order: lines 460-926
-  - See what changed, and undo a change: lines 927-967
-  - Write readable directions and code: lines 968-1113
-- Explain a thunk: lines 1114-1174
-- Troubleshoot or analyze a thunk: lines 1175-1186
-- Help articles for each task: lines 1187-1296
-  - Start here (first thunk in a session): lines 1189-1202
-  - Design the workflow: lines 1203-1217
-  - Write step AI instructions: lines 1218-1230
-  - Tools, connections and content: lines 1231-1248
-  - Kinds of thunk and how they are reached: lines 1249-1259
-  - Run and test: lines 1260-1278
-  - Diagnose a run: lines 1279-1296
+  - Start a session first: lines 114-181
+  - More than one tenant: lines 182-191
+  - The FDA MCP informs; the browser pane shows: lines 192-202
+  - Open the thunk in the browser pane: lines 203-313
+  - Files: lines 314-344
+  - Offer numbered choices when you stop: lines 345-352
+  - Rules: lines 353-362
+  - Before finishing: lines 363-410
+- Build or change a thunk: lines 411-1151
+  - Keep the user in the loop while you build: lines 413-497
+  - Build order: lines 498-964
+  - See what changed, and undo a change: lines 965-1005
+  - Write readable directions and code: lines 1006-1151
+- Explain a thunk: lines 1152-1212
+- Troubleshoot or analyze a thunk: lines 1213-1224
+- Help articles for each task: lines 1225-1334
+  - Start here (first thunk in a session): lines 1227-1240
+  - Design the workflow: lines 1241-1255
+  - Write step AI instructions: lines 1256-1268
+  - Tools, connections and content: lines 1269-1286
+  - Kinds of thunk and how they are reached: lines 1287-1297
+  - Run and test: lines 1298-1316
+  - Diagnose a run: lines 1317-1334
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -149,6 +149,35 @@ when a call is refused with `session_required` or `session_not_found`, or
 when the user moves to work with a different `purpose`, such as from building
 a thunk to measuring its cost. Going on to another thunk with the same
 purpose keeps the session.
+
+#### Record each intent
+
+The session records your calls. Annotate it so the record also says what you
+set out to do and how it ended. Each user message you work on through the
+Builder MCP is one **intent**, including a question you answer only by
+reading; so is a scheduled check-in or work you take on yourself:
+
+- **Start**, as the only call in its turn, before your first Builder call for
+  the message (after you have started the session and read the guides): a
+  short `title`, a `description` of what you intend to do, the `trigger`
+  (`user_request`; `feedback`, `issue`, `failing_test` or `error` when the
+  work answers one of those; `scheduled` when a scheduled check-in ran it;
+  `agent_initiated` for work you took on yourself), the `refs` it is about
+  (each an id with its `kind`, such as the feedback or the work item), and the
+  `thunkIds` you expect to touch.
+- **Finish**, as the only call in its turn, before you hand the turn back to
+  the user: the `outcome` (`completed`, `failed`, or `handed_back` when the
+  user or someone else must act), a `blocker` when it failed or was handed
+  back (`access`, `platform_gap`, `platform_bug`, `docs`,
+  `thunk_ai_behavior`, `external_system` or `user_decision`), the `evidence`
+  that shows the result (ids only: a test run, a tool run, a work item), and a
+  `description` of what you did and found.
+
+When you stop to ask a question or to get approval for a plan, the finish is
+`handed_back` with the blocker `user_decision`, and the user's answer starts a
+new intent. An investigation that ends without a change is `completed`, with
+what you found in its `description`. Annotating changes nothing else: a
+work-log note still records the edits you make.
 
 ### More than one tenant
 
@@ -318,7 +347,8 @@ put the file at a public URL and upload it through the FDA MCP.
 Whenever you pause for the user's input (a question, a decision, a proposal
 to approve, the end of a stage), end your message with a few sensible next
 steps as a numbered list, the one you recommend first, so the user can reply
-with just a number. They can still answer in their own words.
+with just a number. They can still answer in their own words. Finish the
+intent before you write that message (see **Record each intent**).
 
 ### Rules
 
@@ -369,6 +399,7 @@ with just a number. They can still answer in their own words.
 - Is every content-folder file stored on this thunk, not linked from
   another thunk (`content-folders`)?
 - If I'm waiting for the user, did I end with numbered choices?
+- Did I record the finish of this message's intent before replying?
 - Did I answer the user's direct questions, and paste the output they came
   for as text rather than summarizing it?
 - Am I ending on a result, a question or a plain blocker, and not on "still
@@ -449,7 +480,14 @@ the user with nothing to read while you wait.
 - Read the work item's state through the FDA MCP after every pause of
   up to about 20 seconds. Stop as soon as the work item finishes, fails, waits for a
   person (`stepCompletionApprovalRequired`, `waitingForConversationReply`),
-  or reports `blocked`.
+  or reports `blocked` while `agentWorking` is false. While `agentWorking`
+  is true, a `blocked` from an earlier step (a conversation waiting for a
+  reply) does not mean the work item has stopped.
+- A step that stopped on an error reports `stepErrored`, with `errorCode`.
+  It either retries on its own (the step shows `nextRetryAt`) or needs a
+  re-run after you fix the cause. A reply also starts a new run, but the
+  same error is likely to come back. Read the step history before you change
+  anything.
 - Between checks, post a short status line when the step has changed ("Step
   2 of 3: checking against the policy").
 - When several work items are running, check them all in each round instead
