@@ -28,32 +28,32 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 61-77
-- Common instructions: lines 78-410
+- Common instructions: lines 78-411
   - How to read an article: lines 82-96
   - The FDA MCP and its tools: lines 97-113
-  - Start a session first: lines 114-181
-  - More than one tenant: lines 182-191
-  - The FDA MCP informs; the browser pane shows: lines 192-202
-  - Open the thunk in the browser pane: lines 203-313
-  - Files: lines 314-344
-  - Offer numbered choices when you stop: lines 345-352
-  - Rules: lines 353-362
-  - Before finishing: lines 363-410
-- Build or change a thunk: lines 411-1151
-  - Keep the user in the loop while you build: lines 413-497
-  - Build order: lines 498-964
-  - See what changed, and undo a change: lines 965-1005
-  - Write readable directions and code: lines 1006-1151
-- Explain a thunk: lines 1152-1212
-- Troubleshoot or analyze a thunk: lines 1213-1224
-- Help articles for each task: lines 1225-1334
-  - Start here (first thunk in a session): lines 1227-1240
-  - Design the workflow: lines 1241-1255
-  - Write step AI instructions: lines 1256-1268
-  - Tools, connections and content: lines 1269-1286
-  - Kinds of thunk and how they are reached: lines 1287-1297
-  - Run and test: lines 1298-1316
-  - Diagnose a run: lines 1317-1334
+  - Start a session first: lines 114-176
+  - More than one tenant: lines 177-186
+  - The FDA MCP informs; the browser pane shows: lines 187-197
+  - Open the thunk in the browser pane: lines 198-308
+  - Files: lines 309-339
+  - Offer numbered choices when you stop: lines 340-347
+  - Rules: lines 348-357
+  - Before finishing: lines 358-411
+- Build or change a thunk: lines 412-1200
+  - Keep the user in the loop while you build: lines 414-532
+  - Build order: lines 533-1009
+  - See what changed, and undo a change: lines 1010-1050
+  - Write readable directions and code: lines 1051-1200
+- Explain a thunk: lines 1201-1261
+- Troubleshoot or analyze a thunk: lines 1262-1273
+- Help articles for each task: lines 1274-1383
+  - Start here (first thunk in a session): lines 1276-1289
+  - Design the workflow: lines 1290-1304
+  - Write step AI instructions: lines 1305-1317
+  - Tools, connections and content: lines 1318-1335
+  - Kinds of thunk and how they are reached: lines 1336-1346
+  - Run and test: lines 1347-1365
+  - Diagnose a run: lines 1366-1383
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -158,26 +158,21 @@ Builder MCP is one **intent**, including a question you answer only by
 reading; so is a scheduled check-in or work you take on yourself:
 
 - **Start**, as the only call in its turn, before your first Builder call for
-  the message (after you have started the session and read the guides): a
-  short `title`, a `description` of what you intend to do, the `trigger`
-  (`user_request`; `feedback`, `issue`, `failing_test` or `error` when the
-  work answers one of those; `scheduled` when a scheduled check-in ran it;
-  `agent_initiated` for work you took on yourself), the `refs` it is about
-  (each an id with its `kind`, such as the feedback or the work item), and the
-  `thunkIds` you expect to touch.
+  the message (after you have started the session and read the guides), with
+  a `description` of what you intend to do.
 - **Finish**, as the only call in its turn, before you hand the turn back to
-  the user: the `outcome` (`completed`, `failed`, or `handed_back` when the
-  user or someone else must act), a `blocker` when it failed or was handed
-  back (`access`, `platform_gap`, `platform_bug`, `docs`,
-  `thunk_ai_behavior`, `external_system` or `user_decision`), the `evidence`
-  that shows the result (ids only: a test run, a tool run, a work item), and a
-  `description` of what you did and found.
+  the user, with the `outcome` (`completed` when it is done or the question
+  is answered, `failed` when it could not be done, or `handed_back` when the
+  user or someone else must act) and a `description` of what you did and
+  found. When it failed or was handed back, say in the `description` what
+  stopped you and who must act.
 
-When you stop to ask a question or to get approval for a plan, the finish is
-`handed_back` with the blocker `user_decision`, and the user's answer starts a
-new intent. An investigation that ends without a change is `completed`, with
-what you found in its `description`. Annotating changes nothing else: a
-work-log note still records the edits you make.
+Record one intent per message, never one per sub-step. Write each
+`description` in your own words, with no secrets. When you stop to ask a
+question or to get approval for a plan, the finish is `handed_back`, and the
+user's answer starts a new intent. An investigation that ends without a
+change is `completed`, with what you found in its `description`. Annotating
+changes nothing else: a work-log note still records the edits you make.
 
 ### More than one tenant
 
@@ -398,6 +393,12 @@ intent before you write that message (see **Record each intent**).
   (`how-custom-code-tools-work`, "Leave language to AI")?
 - Is every content-folder file stored on this thunk, not linked from
   another thunk (`content-folders`)?
+- Are the workflow's inputs and outputs marked (`interface` in the
+  design), and does the form show the fields a case needs?
+- Before I called the thunk ready for use, did I run the design review and
+  fix, or tell the user about, what it found?
+- After the first result, did I offer the ways new cases can reach the
+  thunk, and show the one the user picked working in the app?
 - If I'm waiting for the user, did I end with numbered choices?
 - Did I record the finish of this message's intent before replying?
 - Did I answer the user's direct questions, and paste the output they came
@@ -435,7 +436,7 @@ result fast, and keep them informed until then.
    systems the main path can do without (give it the sample data directly
    instead), extra test cases, consistency reruns, probe tools and other
    hardening. Then offer them as next steps. On a user's first build this
-   rule takes priority over steps 2 and 5 of **Build order**: a mock of
+   rule takes priority over steps 2 and 6 of **Build order**: a mock of
    the user's ERP, ticketing system or HR system waits until the first
    result is shown.
 4. **Show the output itself.** When a run produces what the user came for
@@ -459,6 +460,40 @@ result fast, and keep them informed until then.
    how long it will take, and end the turn with a choice: carry on, or
    change course. The user can't reply while your turn is running, so a long
    turn full of status lines still keeps them waiting.
+8. **After the first result, show the user how work will get in.** You ran
+   the sample through your own tools; the user will not. Once the first
+   result is shown, tell them in a few plain lines the ways new cases can
+   reach this thunk, then ask which they'd like to see working, as numbered
+   choices. Ask how they'd like to do it, not how they do it today. The ways
+   (`inbound-requests`):
+   - **By hand in the app:** add one case with a form, or many at once with
+     **Bulk Load** from a spreadsheet or files.
+   - **A shared form:** a link that colleagues, customers or vendors fill in,
+     with attachments.
+   - **Email:** forward or redirect emails, with attachments, to the
+     thunk's own address.
+   - **The thunk's AI agent:** asked in plain words, or on a schedule, to
+     add cases, for example from a spreadsheet or a web search.
+   - **Another system:** a webhook or the REST API.
+   - **An AI assistant such as Claude:** the thunk published as an MCP server
+     (`publish-your-thunk-as-an-mcp-server-for-ai-agents`), or a hosted chat.
+9. **Then show that way working, in the app.** Run one sample through the
+   way they picked, and show them where they will click or what they will
+   send. When a step needs the user (attaching a file, sending an email),
+   ask them to try it with the sample and check the result together. Don't
+   call the thunk ready, or say "you can use the form", until one case has
+   come in that way.
+10. **Keep in the thunk what the user would otherwise paste every time.**
+    Reference data a case needs but doesn't bring with it (stock levels, a
+    schedule, a playbook, a price list) goes in a spreadsheet or database
+    the thunk reads, from the first build, so the user only sends the case
+    itself.
+11. **Say what isn't built.** If part of the process the user described is
+    not in the thunk yet (sending the emails, reminders, chasing), say so
+    plainly with the first result, and offer it as a next step.
+12. **Save the first good run as a test.** Once the user agrees a result is
+    right, keep it as a test work item (`copy_as_test`) so later changes are
+    checked against it.
 
 #### Wait for a run
 
@@ -636,8 +671,7 @@ For a new workflow or chat-app thunk:
    connections; a thunk assigned to a resource environment uses that
    environment's connections instead. Reach an outside system only through
    a connection's tools: never build an API tool that makes its own HTTP
-   requests, and for a database prefer its MCP server or REST API over a
-   custom database tool, which is for a database that has neither. When
+   requests, and reach a database through its MCP server or REST API. When
    the workflow needs business-level operations on that system, put them
    in a module with a business-level interface, the same shape a mock of
    that system would have, and implement each
@@ -835,19 +869,30 @@ For a new workflow or chat-app thunk:
      The same property can fill a tool input and receive a tool output
      when it is listed on both `inputProperties` and `outputProperties`
      (or, on a custom AI tool, declared as both an input and an output).
-     List it on both first; Map I/O does not add those bindings;
-   - set the plan's input bindings while doing the first step and its output
-     bindings while doing the last;
-   - check the result in the design section `interface`. It shows, for
-     each property, whether it is a workflow input, a workflow output and
-     required when a work item is created. For each step, it lists what the
-     step needs to start and must record to finish. Its `changeWith` names
-     the tool and field that changes each one. These are four separate
-     settings: making a property a workflow input does not make it required.
+     List it on both first; Map I/O does not add those bindings.
 
    Finish a step before starting the next. When a step is done, you can run a
    test work item through it before moving on.
-5. **Test the main path as soon as it is built**, without waiting to be
+5. **Mark the workflow's inputs and outputs.** Once every step is filled in,
+   set the plan's input and output bindings: the workflow inputs are what a new work item
+   brings with it (the request, the document to process), and the workflow
+   outputs are what the user came for, usually what the last step records.
+   A shared form, a webhook and Bulk Load take only the workflow inputs, and
+   the work item page shows only the workflow outputs under Outputs; left
+   unmarked, a finished work item shows Outputs (0) and the user reads it as
+   "it produced nothing". Thunk.AI fills some of this in on its own: the
+   first step's inputs become workflow inputs, and when no output is marked
+   yet, the properties the steps record that no step reads become workflow
+   outputs once the last step records something. Check, don't assume: read
+   the design section `interface`. It shows, for each property, whether it
+   is a workflow input, a workflow output and required when a work item is
+   created. For each step, it lists what the step needs to start and must
+   record to finish. Its `changeWith` names the tool and field that changes
+   each one. These are four separate settings: making a property a workflow
+   input does not make it required. Fix what is missing, add as an input
+   anything a case brings with it that the first step does not read, and
+   take off an output that is only bookkeeping.
+6. **Test the main path as soon as it is built**, without waiting to be
    asked. Create test data: a few work items for the typical cases the
    thunk will see most, with `tests` so each is a
    test work item with assertions on its expected outputs. Create them in
@@ -877,7 +922,7 @@ For a new workflow or chat-app thunk:
    `$conversation`; read
    `testing-custom-tools`.
    Leave edge cases
-   and failure cases for hardening (step 6): while the design is still
+   and failure cases for hardening (step 7): while the design is still
    changing, they cost runs and fixes on behavior that may not last. Run
    them, read the work item's state and the step history, and
    fix what fails. Where the user chose a real connection over a mock, a
@@ -910,12 +955,12 @@ For a new workflow or chat-app thunk:
    that file in one call, started in the same call. Keep the script and the
    file, so you can create the same work items again when you need to repeat
    a test.
-6. **Harden it when the design is nearly complete.** Once the main path
+7. **Harden it when the design is nearly complete.** Once the main path
    passes and the steps and tools have stopped changing, add test work items
    for the edge and failure cases: the edge of the range, missing data, bad
    input, a required input left out, each branch, and the things the thunk
    must *not* do (`building-a-test-plan`). Run them; the go-ahead rule for a
-   real connection in step 5 applies here too. Then run the design review
+   real connection in step 6 applies here too. Then run the design review
    (start a design review, then poll it; `workflow-review`). It is slow and
    costly, so run it once here rather than during the build, and again only
    after a set of fixes is finished. Then run the main-path tests once more
@@ -1144,7 +1189,11 @@ lookups are reused and for how long; omit a field to keep the stored
 value. `addSchemaField` and `removeSchemaField` add or remove one
 top-level field on the input or output schema (`side`; omit `side` for
 the input) on any tool that authors its schema — not a document template
-or spreadsheet lookup. Do not send both field operations in the same
+or spreadsheet lookup. A new input field is required unless you set
+`nullable: true` on `addSchemaField`; that is how you add an optional
+input, and the tool receives `null` when the caller leaves it out
+(`nullable` is for input fields only). Do not
+send both field operations in the same
 update, and do not mix a patch with `tool` or `codeEdits`. Read the
 current tool first, asking for the tool's definition with its
 implementation included.
@@ -1276,7 +1325,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Map a tool's inputs/outputs onto the step, or fix an input to a value (`set_io_bindings`), including a `code` tool | `map-a-tools-inputs-and-outputs-to-the-work-item` |
 | Build custom tools | `custom-tools`, `how-custom-code-tools-work`, `how-to-build-a-tool-wrapper` |
 | Reuse a custom AI or code tool's result for identical lookups (opt in only when the tool reads and does not change anything; clear the cache after you change the tool) | `cache-results-of-a-custom-ai-or-code-tool` |
-| Specific tool recipes | `how-to-build-a-custom-database-tool`, `how-to-build-a-spreadsheet-lookup-tool`, `how-to-build-a-tool-that-uses-a-conversation` |
+| Specific tool recipes | `how-to-build-a-spreadsheet-lookup-tool`, `how-to-build-a-tool-that-uses-a-conversation` |
 | Test a tool | `testing-custom-tools` |
 | Give a tool unit tests, run them, read graded results — test one tool without a work item; iterate on selected cases (not saved), then run the whole suite once (saved as its test status). A tool that takes a conversation gets a conversation fixture with a simulated user | `testing-custom-tools`, `custom-tools` |
 | Save reports, set up the report automation (scheduled report emails / summaries), run a report (the design section `reports`) — saving reports is refused on Production unless the organization allows changes there; running a report works there | `how-to-save-a-report-from-your-work-items`, `send-reports-on-a-schedule-with-the-report-automation` |
