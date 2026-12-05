@@ -1,0 +1,80 @@
+[
+  {
+    "id": "EX01",
+    "input": {
+      "complaintText": "From: Mateo Mensah\nSubject: Complaint\n\nTo whom it may concern,\n\nYour bank took a monthly maintenance fee of $85.00 from my account ending 7516. I was told when I opened it that there would be no monthly fees. I would appreciate a quick answer.\n\nMateo Mensah"
+    },
+    "expected": {
+      "category": "Fees",
+      "isRegulatory": false,
+      "severity": "Low",
+      "responseDueDays": 10
+    },
+    "rule": "Not regulatory. Severity Low."
+  },
+  {
+    "id": "EX02",
+    "input": {
+      "complaintText": "From: Lucia Moreno\nSubject: Complaint\n\nTo whom it may concern,\n\nSomeone moved $150.00 out of my savings account ending 4760 by transfer last night. I never authorized this. I have been a customer for twelve years.\n\nLucia Moreno"
+    },
+    "expected": {
+      "category": "Fraud",
+      "isRegulatory": true,
+      "severity": "High",
+      "responseDueDays": 2
+    },
+    "rule": "Regulatory because it reports an unauthorized transaction or scam. Severity High (regulatory)."
+  },
+  {
+    "id": "EX03",
+    "input": {
+      "complaintText": "From: Aisha Novak\nSubject: Complaint\n\nHi,\n\nI sent a wire of $150.00 from my account ending 2877 to my landlord a week ago and it still has not arrived. I have already spoken to my attorney about this. I would appreciate a quick answer.\n\nAisha Novak"
+    },
+    "expected": {
+      "category": "Payments",
+      "isRegulatory": true,
+      "severity": "High",
+      "responseDueDays": 2
+    },
+    "rule": "Regulatory because it mentions a regulator, ombudsman or lawyer. Severity High (regulatory)."
+  },
+  {
+    "id": "EX04",
+    "input": {
+      "complaintText": "From: Hannah Patel\nSubject: Complaint\n\nHello,\n\nI have been locked out of online banking for four days. Every reset link fails and I cannot see or move money in my account ending 9337. I have been a customer for twelve years.\n\nHannah Patel"
+    },
+    "expected": {
+      "category": "AccountAccess",
+      "isRegulatory": false,
+      "severity": "Medium",
+      "responseDueDays": 5
+    },
+    "rule": "Not regulatory. Severity Medium (cannot get into the account)."
+  },
+  {
+    "id": "EX05",
+    "input": {
+      "complaintText": "From: Aisha Duarte\nSubject: Complaint\n\nHello,\n\nMy application for a car loan was declined and the letter gives no reason I can understand. I have excellent credit. Thank you for looking into this.\n\nAisha Duarte"
+    },
+    "expected": {
+      "category": "Lending",
+      "isRegulatory": true,
+      "severity": "High",
+      "responseDueDays": 2
+    },
+    "rule": "Regulatory because it disputes a credit decision. Severity High (regulatory)."
+  },
+  {
+    "id": "EX06",
+    "input": {
+      "complaintText": "From: Ravi Okafor\nSubject: Complaint\n\nHello,\n\nI waited 55 minutes on hold and was then disconnected. This has happened three times this week. Thank you for looking into this.\n\nRavi Okafor"
+    },
+    "expected": {
+      "category": "Service",
+      "isRegulatory": false,
+      "severity": "Low",
+      "responseDueDays": 10
+    },
+    "rule": "Not regulatory. Severity Low."
+  }
+]

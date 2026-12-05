@@ -28,7 +28,7 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 61-77
-- Common instructions: lines 78-411
+- Common instructions: lines 78-421
   - How to read an article: lines 82-96
   - The FDA MCP and its tools: lines 97-113
   - Start a session first: lines 114-176
@@ -37,23 +37,23 @@ Contents (line numbers in this file):
   - Open the thunk in the browser pane: lines 198-308
   - Files: lines 309-339
   - Offer numbered choices when you stop: lines 340-347
-  - Rules: lines 348-357
-  - Before finishing: lines 358-411
-- Build or change a thunk: lines 412-1200
-  - Keep the user in the loop while you build: lines 414-532
-  - Build order: lines 533-1009
-  - See what changed, and undo a change: lines 1010-1050
-  - Write readable directions and code: lines 1051-1200
-- Explain a thunk: lines 1201-1261
-- Troubleshoot or analyze a thunk: lines 1262-1273
-- Help articles for each task: lines 1274-1383
-  - Start here (first thunk in a session): lines 1276-1289
-  - Design the workflow: lines 1290-1304
-  - Write step AI instructions: lines 1305-1317
-  - Tools, connections and content: lines 1318-1335
-  - Kinds of thunk and how they are reached: lines 1336-1346
-  - Run and test: lines 1347-1365
-  - Diagnose a run: lines 1366-1383
+  - Rules: lines 348-367
+  - Before finishing: lines 368-421
+- Build or change a thunk: lines 422-1210
+  - Keep the user in the loop while you build: lines 424-542
+  - Build order: lines 543-1019
+  - See what changed, and undo a change: lines 1020-1060
+  - Write readable directions and code: lines 1061-1210
+- Explain a thunk: lines 1211-1271
+- Troubleshoot or analyze a thunk: lines 1272-1283
+- Help articles for each task: lines 1284-1393
+  - Start here (first thunk in a session): lines 1286-1299
+  - Design the workflow: lines 1300-1314
+  - Write step AI instructions: lines 1315-1327
+  - Tools, connections and content: lines 1328-1345
+  - Kinds of thunk and how they are reached: lines 1346-1356
+  - Run and test: lines 1357-1375
+  - Diagnose a run: lines 1376-1393
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -354,6 +354,16 @@ intent before you write that message (see **Record each intent**).
   guidance in your own words for that thunk.
 - If an article is wrong or missing something you needed, report it as
   feedback through the FDA MCP.
+- When a call is refused with error kind `needs_human_grant`, the user has
+  not allowed you to change or run that thunk, and only they can. Stop, give
+  them the link in the refusal (`settingsUrl`), say whether it asks to change
+  or to run the thunk (`needed`), and finish the intent as handed back.
+  Retry once after they say they allowed it, never on your own. A thunk you
+  made more than a day ago may need this again: the access you get for a
+  thunk you make lasts a day.
+- A call refused with error kind `forbidden` needs someone else, such as the
+  thunk's owner or an admin of the organization. Don't retry it; tell the
+  user what the refusal says and who can allow it.
 
 ### Before finishing
 

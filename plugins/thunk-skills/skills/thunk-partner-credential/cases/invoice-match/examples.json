@@ -1,0 +1,74 @@
+[
+  {
+    "id": "EX01",
+    "input": {
+      "invoiceText": "INVOICE\nFrom: Galloway Chemicals (Supplier ID S-1006)\nInvoice No: INV-19443    Date: 2026-11-23\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nYour PO: PO-45022\n\nItem          Description          Qty  Unit price       Amount\n06-SLE-372    Sleeve               116       10.97      1272.52\n06-SPA-962    Steel spacer          13      104.56      1359.28\n\nTotal due: USD 2,631.80\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "Matched",
+      "route": "AutoApprove",
+      "varianceAmount": 0.0
+    },
+    "rule": "Rule 6: matched, and the total is within the automatic approval limit."
+  },
+  {
+    "id": "EX02",
+    "input": {
+      "invoiceText": "FENWICK ELECTRICAL\nSupplier no. S-1005\nTAX INVOICE\nInvoice No: INV-56877    Date: 2026-11-04\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nPurchase order reference: PO-45013\n\nItem          Description          Qty  Unit price       Amount\n05-GAS-418    Gasket                32       86.36      2763.52\n\nTotal due: USD 2,763.52\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "Matched",
+      "route": "AutoApprove",
+      "varianceAmount": 0.0
+    },
+    "rule": "Rule 6: matched, and the total is within the automatic approval limit."
+  },
+  {
+    "id": "EX03",
+    "input": {
+      "invoiceText": "Invoice from Brightline Fasteners, vendor ID S-1001\nInvoice No: INV-25076    Date: 2026-11-11\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nPO# PO-45025\n\nItem          Description          Qty  Unit price       Amount\n01-VAL-930    Valve                300      112.91     33873.00\n01-COU-816    Steel coupler         10       34.14       341.40\n01-BUS-600    Bushing              120      110.99     13318.80\n\nTotal due: USD 47,533.20\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "Matched",
+      "route": "APReview",
+      "varianceAmount": 0.0
+    },
+    "rule": "Rule 7: matched, but the total is over the automatic approval limit."
+  },
+  {
+    "id": "EX04",
+    "input": {
+      "invoiceText": "Invoice from Delmar Packaging, vendor ID S-1003\nInvoice No: INV-10278    Date: 2026-11-04\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nPO# PO-45035\n\nItem          Description          Qty  Unit price       Amount\n03-HOU-402    Housing              115       75.63      8697.45\n\nTotal due: USD 8,697.45\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "PriceVariance",
+      "route": "Buyer",
+      "varianceAmount": 932.65
+    },
+    "rule": "Rule 5: a unit price is more than 2% above the purchase order price."
+  },
+  {
+    "id": "EX05",
+    "input": {
+      "invoiceText": "HOLLIS BEARINGS\nSupplier no. S-1007\nTAX INVOICE\nInvoice No: INV-32825    Date: 2026-12-10\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nPurchase order reference: PO-45015\n\nItem          Description          Qty  Unit price       Amount\n07-COU-298    Coupler              110       52.33      5756.30\n\nTotal due: USD 5,756.30\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "QuantityVariance",
+      "route": "Buyer",
+      "varianceAmount": 523.3
+    },
+    "rule": "Rule 4: an invoiced quantity is more than the quantity received."
+  },
+  {
+    "id": "EX06",
+    "input": {
+      "invoiceText": "INVOICE\nFrom: Ironbark Tooling (Supplier ID S-1008)\nInvoice No: INV-38718    Date: 2026-11-17\nBill to: Harbor & Vale Manufacturing, Accounts Payable\nYour PO: PO-45016\n\nItem          Description          Qty  Unit price       Amount\n08-BUS-115    Bushing              122       57.75      7045.50\n08-VAL-731    Steel valve          101       75.69      7644.69\n08-PAN-310    Panel                 75       34.74      2605.50\n\nTotal due: USD 17,295.69\nTerms: Net 30"
+    },
+    "expected": {
+      "matchStatus": "QuantityVariance",
+      "route": "Buyer",
+      "varianceAmount": 1233.11
+    },
+    "rule": "Rule 4: an invoiced quantity is more than the quantity received."
+  }
+]

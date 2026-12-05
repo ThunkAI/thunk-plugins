@@ -20,28 +20,28 @@ Contents (line numbers in this file):
   - Counting: lines 212-251
   - When the cause is the platform: lines 252-268
 - Scenario A — Troubleshoot a specific problem: lines 269-310
-- Scenario B — Health check: lines 311-433
+- Scenario B — Health check: lines 311-435
   - B1. Operational metrics: lines 318-324
   - B2. Stuck work: lines 325-335
   - B3. Error rates and error diagnosis: lines 336-356
   - B4. Result quality: lines 357-372
-  - B5. Design review: lines 373-379
-  - B6. Time analysis: lines 380-391
-  - B7. Cost: lines 392-399
-  - B8. Security: lines 400-412
-  - B9. Report: lines 413-433
-- Scenario C — Cleanup / review / upgrade: lines 434-754
-  - C1. Review: lines 446-458
-  - C2. Sort the findings, propose, then stop: lines 459-482
-  - C3. Mock the external effects: lines 483-541
-  - C4. Copy and swap in the mock: lines 542-577
-  - C5. Tests from real data: lines 578-605
-  - C6. Fix in the copy: lines 606-653
-  - C7. Run, grade, and compare models: lines 654-696
-  - C8. The pre-production checklist, hand over and clean up: lines 697-719
-  - C9. The report (required): lines 720-754
-- Rules: lines 755-767
-- The method articles: lines 768-776
+  - B5. Design review: lines 373-381
+  - B6. Time analysis: lines 382-393
+  - B7. Cost: lines 394-401
+  - B8. Security: lines 402-414
+  - B9. Report: lines 415-435
+- Scenario C — Cleanup / review / upgrade: lines 436-756
+  - C1. Review: lines 448-460
+  - C2. Sort the findings, propose, then stop: lines 461-484
+  - C3. Mock the external effects: lines 485-543
+  - C4. Copy and swap in the mock: lines 544-579
+  - C5. Tests from real data: lines 580-607
+  - C6. Fix in the copy: lines 608-655
+  - C7. Run, grade, and compare models: lines 656-698
+  - C8. The pre-production checklist, hand over and clean up: lines 699-721
+  - C9. The report (required): lines 722-756
+- Rules: lines 757-769
+- The method articles: lines 770-778
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -374,8 +374,10 @@ query work items over every window of the History pass:
 
 Start a design review, then poll it (`workflow-review`). Read its findings
 next to B2–B4: a finding about a step you already saw failing is the one to
-fix first. If it is refused (the key is not on the thunk's execute
-allowlist), say so and ask for access — don't skip it silently.
+fix first. If it is refused, don't skip it silently: when the user has not
+allowed you to run the thunk, give them the link in the refusal and wait for
+them; for any other refusal, tell them what it says. **Rules** in
+`build-thunks-with-the-builder-mcp` has the details.
 
 ### B6. Time analysis
 
