@@ -39,21 +39,21 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 340-347
   - Rules: lines 348-367
   - Before finishing: lines 368-421
-- Build or change a thunk: lines 422-1210
+- Build or change a thunk: lines 422-1223
   - Keep the user in the loop while you build: lines 424-542
-  - Build order: lines 543-1019
-  - See what changed, and undo a change: lines 1020-1060
-  - Write readable directions and code: lines 1061-1210
-- Explain a thunk: lines 1211-1271
-- Troubleshoot or analyze a thunk: lines 1272-1283
-- Help articles for each task: lines 1284-1393
-  - Start here (first thunk in a session): lines 1286-1299
-  - Design the workflow: lines 1300-1314
-  - Write step AI instructions: lines 1315-1327
-  - Tools, connections and content: lines 1328-1345
-  - Kinds of thunk and how they are reached: lines 1346-1356
-  - Run and test: lines 1357-1375
-  - Diagnose a run: lines 1376-1393
+  - Build order: lines 543-1032
+  - See what changed, and undo a change: lines 1033-1073
+  - Write readable directions and code: lines 1074-1223
+- Explain a thunk: lines 1224-1284
+- Troubleshoot or analyze a thunk: lines 1285-1296
+- Help articles for each task: lines 1297-1406
+  - Start here (first thunk in a session): lines 1299-1312
+  - Design the workflow: lines 1313-1327
+  - Write step AI instructions: lines 1328-1340
+  - Tools, connections and content: lines 1341-1358
+  - Kinds of thunk and how they are reached: lines 1359-1369
+  - Run and test: lines 1370-1388
+  - Diagnose a run: lines 1389-1406
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -880,6 +880,19 @@ For a new workflow or chat-app thunk:
      when it is listed on both `inputProperties` and `outputProperties`
      (or, on a custom AI tool, declared as both an input and an output).
      List it on both first; Map I/O does not add those bindings.
+   - when the step needs a tool's result before it does anything else, on
+     every work item, and every required input of that call is a property
+     or a fixed value (a lookup by an id the work item holds, with fixed
+     options), map those inputs and add `autoCall: true` to the same
+     `set_io_bindings`. The platform then makes the call before the
+     step's agent starts, so it always happens, with exactly those values,
+     and costs no agent turn. Do this instead of writing "first, call …"
+     in the directions, and take that sentence out if it is there. Leave
+     it off when the agent must choose an argument, when the step does
+     not need the call every time, or when the tool changes something
+     that should not happen on every work item
+     (`map-a-tools-inputs-and-outputs-to-the-work-item`, "When the step
+     always needs the call: Auto-call at the start of work").
 
    Finish a step before starting the next. When a step is done, you can run a
    test work item through it before moving on.
