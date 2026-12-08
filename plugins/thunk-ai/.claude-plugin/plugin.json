@@ -1,0 +1,17 @@
+{
+  "name": "thunk-ai",
+  "displayName": "Thunk.AI",
+  "description": "Build, test and analyze Thunk.AI thunks (AI workflow automations) from Claude: the Thunk.AI FDA tools and the thunk-guide skill.",
+  "author": {
+    "name": "Thunk.AI",
+    "url": "https://thunk.ai"
+  },
+  "homepage": "https://info.thunk.ai",
+  "keywords": [
+    "thunk",
+    "workflow",
+    "mcp"
+  ],
+  "types": "./types/index.d.ts",
+  "license": "Apache-2.0"
+}

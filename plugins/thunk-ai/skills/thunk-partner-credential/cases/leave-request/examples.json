@@ -1,0 +1,68 @@
+[
+  {
+    "id": "EX01",
+    "input": {
+      "requestText": "Date sent: 2027-02-19\nFrom: Ravi Okafor (employee ID E-2013)\nSubject: Leave request\n\nHi HR,\n\nI would like to request vacation from Monday 22 March 2027 to Friday 26 March 2027 inclusive, for some time off.\n\nThanks,\nRavi"
+    },
+    "expected": {
+      "decision": "Approve",
+      "workingDays": 5
+    },
+    "rule": "Rule 3d: within balance, with notice."
+  },
+  {
+    "id": "EX02",
+    "input": {
+      "requestText": "Date sent: 2027-02-25\nFrom: Sofia Brennan (employee ID E-2012)\nSubject: Leave request\n\nHi HR,\n\nI would like to request vacation from Monday 8 March 2027 to Friday 12 March 2027 inclusive, for a family trip.\n\nThanks,\nSofia"
+    },
+    "expected": {
+      "decision": "NeedsManager",
+      "workingDays": 5
+    },
+    "rule": "Rule 3b: less than 14 days' notice."
+  },
+  {
+    "id": "EX03",
+    "input": {
+      "requestText": "Date sent: 2027-06-25\nFrom: Aisha Patel (employee ID E-2003)\nSubject: Leave request\n\nHi HR,\n\nI would like to request vacation from Wednesday 4 August 2027 to Wednesday 18 August 2027 inclusive, for my sister's wedding abroad.\n\nThanks,\nAisha"
+    },
+    "expected": {
+      "decision": "Deny",
+      "workingDays": 11
+    },
+    "rule": "Rule 3a: more working days than the vacation balance."
+  },
+  {
+    "id": "EX04",
+    "input": {
+      "requestText": "Date sent: 2027-05-25\nFrom: Hannah Moreno (employee ID E-2010)\nSubject: Leave request\n\nHi HR,\n\nI would like to request vacation from Friday 2 July 2027 to Tuesday 20 July 2027 inclusive, for a family trip.\n\nThanks,\nHannah"
+    },
+    "expected": {
+      "decision": "NeedsManager",
+      "workingDays": 12
+    },
+    "rule": "Rule 3c: clinical staff, more than 10 working days."
+  },
+  {
+    "id": "EX05",
+    "input": {
+      "requestText": "Date sent: 2027-05-09\nFrom: Sofia Fitzgerald (employee ID E-2028)\nSubject: Leave request\n\nHi HR,\n\nI would like to request vacation from Monday 20 December 2027 to Friday 24 December 2027 inclusive, for some time off.\n\nThanks,\nSofia"
+    },
+    "expected": {
+      "decision": "Approve",
+      "workingDays": 4
+    },
+    "rule": "Rule 3d: within balance, with notice."
+  },
+  {
+    "id": "EX06",
+    "input": {
+      "requestText": "Date sent: 2027-03-20\nFrom: Daniel Moreno (employee ID E-2022)\nSubject: Leave request\n\nHi HR,\n\nI would like to request sick leave from Monday 15 March 2027 to Monday 15 March 2027 inclusive, for a back injury.\n\nThanks,\nDaniel"
+    },
+    "expected": {
+      "decision": "Approve",
+      "workingDays": 1
+    },
+    "rule": "Rule 4c: within balance."
+  }
+]

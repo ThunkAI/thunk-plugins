@@ -11,37 +11,37 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick the scenario first: lines 58-86
-- Common ground (all scenarios): lines 87-268
+- Common ground (all scenarios): lines 87-299
   - Target and window: lines 89-107
   - Record each intent: lines 108-115
-  - Read the design: lines 116-122
-  - Design checklist: lines 123-184
-  - Reading a run: lines 185-211
-  - Counting: lines 212-251
-  - When the cause is the platform: lines 252-268
-- Scenario A — Troubleshoot a specific problem: lines 269-310
-- Scenario B — Health check: lines 311-440
-  - B1. Operational metrics: lines 318-324
-  - B2. Stuck work: lines 325-335
-  - B3. Error rates and error diagnosis: lines 336-361
-  - B4. Result quality: lines 362-377
-  - B5. Design review: lines 378-386
-  - B6. Time analysis: lines 387-398
-  - B7. Cost: lines 399-406
-  - B8. Security: lines 407-419
-  - B9. Report: lines 420-440
-- Scenario C — Cleanup / review / upgrade: lines 441-761
-  - C1. Review: lines 453-465
-  - C2. Sort the findings, propose, then stop: lines 466-489
-  - C3. Mock the external effects: lines 490-548
-  - C4. Copy and swap in the mock: lines 549-584
-  - C5. Tests from real data: lines 585-612
-  - C6. Fix in the copy: lines 613-660
-  - C7. Run, grade, and compare models: lines 661-703
-  - C8. The pre-production checklist, hand over and clean up: lines 704-726
-  - C9. The report (required): lines 727-761
-- Rules: lines 762-774
-- The method articles: lines 775-783
+  - Read the design: lines 116-127
+  - Design checklist: lines 128-189
+  - Reading a run: lines 190-216
+  - Counting: lines 217-282
+  - When the cause is the platform: lines 283-299
+- Scenario A — Troubleshoot a specific problem: lines 300-341
+- Scenario B — Health check: lines 342-474
+  - B1. Operational metrics: lines 349-355
+  - B2. Stuck work: lines 356-367
+  - B3. Error rates and error diagnosis: lines 368-393
+  - B4. Result quality: lines 394-411
+  - B5. Design review: lines 412-420
+  - B6. Time analysis: lines 421-432
+  - B7. Cost: lines 433-440
+  - B8. Security: lines 441-453
+  - B9. Report: lines 454-474
+- Scenario C — Cleanup / review / upgrade: lines 475-798
+  - C1. Review: lines 487-500
+  - C2. Sort the findings, propose, then stop: lines 501-524
+  - C3. Mock the external effects: lines 525-583
+  - C4. Copy and swap in the mock: lines 584-619
+  - C5. Tests from real data: lines 620-649
+  - C6. Fix in the copy: lines 650-697
+  - C7. Run, grade, and compare models: lines 698-740
+  - C8. The pre-production checklist, hand over and clean up: lines 741-763
+  - C9. The report (required): lines 764-798
+- Rules: lines 799-811
+- The method articles: lines 812-820
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -119,6 +119,11 @@ Read the thunk's summary, then its design with `includeToolImpl`. The result is
 usually too large to read inline — save it and slice it with
 `python3`/`jq`. For A read only what the problem step touches; for B and C
 read all of it with the **Design checklist**.
+When you read the design again with the same choices, pass the
+`definitionVersion` you got as `ifChangedSince`, and send each step's
+`version` as `expectedVersion` when you fix it
+(`build-thunks-with-the-builder-mcp`, **Read the design again, and edit only
+what you read**).
 
 ### Design checklist
 
@@ -211,40 +216,66 @@ plus:
 
 ### Counting
 
-Work-item queries filter on the thunk's own properties only (not on step
-status or errors), oldest first unless `order: "desc"`. Read every page of
-the window, not just the first, with a projection of the fields you need.
+Work-item queries filter on the thunk's own properties and `createdOn`, on
+failing tests (`onlyFailures`) and on why a work item is stuck
+(`blockedReasons`), newest first unless `order: "asc"`. To count, use
+`countOnly` (see **When you only need the number, ask the query to count**).
+To read work items, read every page of the window, not just the first, with a
+projection of the fields you need.
 Every paged list works the same way: while `hasMore` is true, call again
 with `pageToken` set to the response's `nextPageToken` and the same other
 arguments. Never page by hand-editing `pageToken` — it is opaque. **Count every problem
 across the window**, not just the example you opened: a finding without a
 count is an anecdote.
 
-On a large history (tens of thousands of items) a full scan or a filter over
-everything can time out. Then sample: a few windows of 1–2k items from
-different periods (before and after the thunk's last change), plus the first
-page of each filtered query. Report every count against its sample
-("4 of 2,048") and call counts from a first filtered page lower bounds.
+**When you only need the number, ask the query to count.** `countOnly: true`
+returns no work items, only `matchingWorkItems`: how many work items match
+the same `filter`, `onlyFailures` and `blockedReasons` a page would use.
+`totalWorkItems` is every work item on the thunk, not the matches.
+- Add `groupBy` (`Status`, `AssignedTo` as a user id, a select or a Yes/No
+  property) to get the count for each value in `groups`: the 50 most common
+  values, with `null` for empty (filter those with `isEmpty`). The rest are summed in `otherCount`, and
+  `groupsTruncated` is then true. A multi-select counts a work item once per
+  option, so its groups can add up to more than `matchingWorkItems`.
+- On a large thunk a count takes several calls: page it like any other list
+  until `complete` is true. Once it is, the count is exact as of your first
+  call: work items created after it are not in it, and work items deleted
+  while you count may still be.
+- A group's value is exactly what `properties` shows. Filtering with `is` on
+  that value lists the group's work items, plus those of any group whose
+  value differs only in case, because filters ignore case.
+- Test work items are counted too, and filters ignore case, so a count can be
+  higher than the one the work items table shows (it leaves test work items
+  out).
 
-**History pass (required for B and C).** Sample, don't scan everything —
-but look beyond the latest week:
+On a large history (tens of thousands of items) reading every work item can
+time out, but counting does not: count with `countOnly`, over the whole
+history or over a window with a `createdOn` filter. Read samples only: a few
+windows of 1–2k items from different periods (before and after the thunk's
+last change), plus the first page of each filtered query. Report a count you
+took from the work items you read against that sample ("4 of 2,048"), and
+call a count from a first filtered page a lower bound.
+
+**History pass (required for B and C).** Count across the history, read
+samples of it, and look beyond the latest week:
 
 1. **Three or four sample windows** of about 500–1,000 items each, spread
    over the recent past: the last few days, roughly 2–3 weeks back, roughly
    1–2 months back, and one around the thunk's last design change if that
    is within reach. Run the same result-quality counts (B4) on each and
    compare; a failure that shows up in only one window is still a finding.
-2. **Unfinished backlog:** query work items with `Status` `isNoneOf` the
-   final statuses, newest first, the first few pages (enough to cover the
-   same months as the windows). Group by `Status` (the step it is stuck at)
-   and by age. Open one item per group and read its step history — each group
-   usually has a different cause (a step that waits for a person vs. a step
-   whose API call errored).
+2. **Unfinished backlog:** count the work items with `Status` `isNoneOf`
+   the final statuses, with `countOnly` and `groupBy: "Status"` (the step
+   each is stuck at). That is the whole backlog. Then read the first few
+   pages of the same query, newest first (enough to cover the same months as
+   the windows), and group them by age. Open one item per `Status` group and
+   read its step history — each group usually has a different cause (a step
+   that waits for a person vs. a step whose API call errored).
 3. **One filtered query per suspected failure mode** (e.g. `api_status` =
    success with `api_result` empty; success with `handoff_required` = true;
    a format check failing on an id field), first page, newest first. These
-   find the rare, damaging cases a window can miss. Counts from them are
-   lower bounds.
+   find the rare, damaging cases a window can miss. Count each with
+   `countOnly` for the exact number, and read its first page for examples.
 4. In the report, list the windows you sampled with their dates and sizes,
    and say how far back the backlog query reached. Never present one window
    as the thunk's history.
@@ -326,8 +357,9 @@ rate jumped, and whether the thunk changed then.
 
 - Is the thunk paused (read its summary)?
 - The **unfinished backlog** (History pass, step 2) — not just the stuck
-  items inside the latest window. Report the total found, by step and by
-  age, and how far back the query reached.
+  items inside the latest window. Report its exact total by step
+  (`countOnly`), its spread by age from the pages you read, and how far back
+  those pages reached.
 - For a few stuck items, read the step history: a run that ended `waitForConvo`
   where the directions meant the step to finish is an instruction problem,
   and every item that takes the same path stops in the same place.
@@ -365,7 +397,9 @@ Follow `check-a-thunks-health-where-to-start` (Details → 3. Wrong results):
 business failures finish normally and show only in the properties. With
 query work items over every window of the History pass:
 
-- Count each outcome: success, hand-off, failure, by reason.
+- Count each outcome: success, hand-off, failure, by reason. When the outcome
+  is a select property, `countOnly` with `groupBy` on it gives every count in
+  one go; add a `createdOn` filter to count one window.
 - Count the data problems: literal `"null"` / `"-"` strings and `[null]`
   lists, empty required outputs, values copied from examples in the
   directions, the workflow output disagreeing with the item's own
@@ -453,7 +487,8 @@ retry) is a business-logic change: it goes to the owner as a design question
 ### C1. Review
 
 - A health check (Scenario B) first, unless one was just done: its counts
-  decide what is worth fixing. On a large history, sample (see Counting).
+  decide what is worth fixing. On a large history, count with `countOnly`
+  and read samples (see Counting).
 - The full **Design checklist**, step by step.
 - **Upgrade opportunities** — platform features the thunk predates or doesn't
   use: `pattern`/`enum` on properties instead of format rules in directions,
@@ -603,12 +638,14 @@ has been seen to let one through. Remove the live tool from the copy instead.
   which drifts. Say so in the report.
 - **A thunk that converses.** Where the original talks to a person, give the
   item a simulated user so the run does not wait for a reply: set one on the
-  item (`set_simulated_user`) and rerun it, or make a new test item from a
+  item (`set_simulated_user`) and re-run it, or make a new test item from a
   real conversation (`copy_as_test`) and run it;
   `test-a-conversation-with-a-simulated-user`.
 - Run one item first as a smoke test (file access, mock wiring), then the
-  rest. Test items start in Draft: run each (rerun
-  for an item with a simulated user opener).
+  rest in one call. Test items start in Draft, so they need a start. An
+  item that already ran needs a re-run instead (such as one you gave a
+  simulated user after it ran); put it in the same call. To re-run tests
+  and grade them after a fix, use one test run (C7).
 
 ### C6. Fix in the copy
 
@@ -746,8 +783,8 @@ LibreOffice is missing), and give the user the path. Sections:
    category and any items left without assertions, with the reason.
 4. **Original failures now addressed:** one entry per failure — **Evidence**
    (count against its sample, example ids) and **Fixed by** (the change, and
-   the tests that cover it). State the sample and that counts from first
-   filtered pages are lower bounds.
+   the tests that cover it). Say which counts are exact (`countOnly`) and
+   which are against a sample.
 5. **Flag for later:** the pre-production checklist; known limits of the
    fix (including values the model still copies, and what guards them);
    access blockers; security follow-ups (rotate exposed credentials); real

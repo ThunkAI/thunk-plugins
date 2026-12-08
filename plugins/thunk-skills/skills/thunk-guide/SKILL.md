@@ -27,33 +27,34 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- Pick your path: lines 61-77
-- Common instructions: lines 78-421
-  - How to read an article: lines 82-96
-  - The FDA MCP and its tools: lines 97-113
-  - Start a session first: lines 114-176
-  - More than one tenant: lines 177-186
-  - The FDA MCP informs; the browser pane shows: lines 187-197
-  - Open the thunk in the browser pane: lines 198-308
-  - Files: lines 309-339
-  - Offer numbered choices when you stop: lines 340-347
-  - Rules: lines 348-367
-  - Before finishing: lines 368-421
-- Build or change a thunk: lines 422-1228
-  - Keep the user in the loop while you build: lines 424-542
-  - Build order: lines 543-1037
-  - See what changed, and undo a change: lines 1038-1078
-  - Write readable directions and code: lines 1079-1228
-- Explain a thunk: lines 1229-1289
-- Troubleshoot or analyze a thunk: lines 1290-1301
-- Help articles for each task: lines 1302-1411
-  - Start here (first thunk in a session): lines 1304-1317
-  - Design the workflow: lines 1318-1332
-  - Write step AI instructions: lines 1333-1345
-  - Tools, connections and content: lines 1346-1363
-  - Kinds of thunk and how they are reached: lines 1364-1374
-  - Run and test: lines 1375-1393
-  - Diagnose a run: lines 1394-1411
+- Pick your path: lines 62-78
+- Common instructions: lines 79-423
+  - How to read an article: lines 83-97
+  - The FDA MCP and its tools: lines 98-114
+  - Start a session first: lines 115-178
+  - More than one tenant: lines 179-188
+  - The FDA MCP informs; the browser pane shows: lines 189-199
+  - Open the thunk in the browser pane: lines 200-310
+  - Files: lines 311-341
+  - Offer numbered choices when you stop: lines 342-349
+  - Rules: lines 350-369
+  - Before finishing: lines 370-423
+- Build or change a thunk: lines 424-1281
+  - Keep the user in the loop while you build: lines 426-561
+  - Build order: lines 562-1058
+  - Read the design again, and edit only what you read: lines 1059-1090
+  - See what changed, and undo a change: lines 1091-1131
+  - Write readable directions and code: lines 1132-1281
+- Explain a thunk: lines 1282-1342
+- Troubleshoot or analyze a thunk: lines 1343-1354
+- Help articles for each task: lines 1355-1464
+  - Start here (first thunk in a session): lines 1357-1370
+  - Design the workflow: lines 1371-1385
+  - Write step AI instructions: lines 1386-1398
+  - Tools, connections and content: lines 1399-1416
+  - Kinds of thunk and how they are reached: lines 1417-1427
+  - Run and test: lines 1428-1446
+  - Diagnose a run: lines 1447-1464
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -131,7 +132,8 @@ instructions then name the guide to read for that purpose and the guides for
 the app you named. In Claude Cowork they also ask you to read the
 `thunk-guide` skill if you can; if you can't, carry on without it. Start the session with those
 arguments, as the only Builder call in its turn, and wait for its result: you do not have its `sessionId` until it finishes. Read the
-instructions it returns and pass that `sessionId` to every other Builder call.
+instructions it returns and pass that exact `sessionId` to every other Builder
+call. Never guess one, fill one in, or send a placeholder such as `PENDING`.
 If your app saves a long result (such as a long help article) to a file instead
 of showing it, read it from that file.
 Where the server requires sessions, an FDA MCP call without a `sessionId` is
@@ -519,6 +521,12 @@ the user with nothing to read while you wait.
   the work item waits for a person, or it finishes. Post a status line,
   then call it again until the work item finishes, fails, waits for a
   person or is blocked.
+- A wait for a status change needs no `since`, and refuses it. If you wait
+  for a run or re-run to finish in one call instead, pass the `queuedAt`
+  time that the run or re-run returned as `since`. A re-run starts a moment
+  after it is queued, and until then the work item still shows the last
+  run's finished steps. Without `since`, the wait can read those old steps
+  as the new run's and return before the re-run has started.
 - Any wait of a set length is a fixed wait, however it is written: a sleep,
   a loop that runs until a clock time, or a background timer that wakes you
   later. Don't use any of them for longer than about 20 seconds.
@@ -535,8 +543,19 @@ the user with nothing to read while you wait.
   anything.
 - Between checks, post a short status line when the step has changed ("Step
   2 of 3: checking against the policy").
-- When several work items are running, check them all in each round instead
-  of waiting on them one at a time.
+- When several work items are running and the FDA MCP can wait for
+  several at once, wait for them all in one call. Name up to 100 of them by
+  id or with a filter. Pass the `queuedAt` time of the run or re-run as
+  `since`, and ask it to return as soon as more of them are done
+  (`until: "progress"`). Post a status line ("3 of 5 sample invoices are
+  done"), then call it again, naming by id only the work items that are not
+  done yet.
+- If the FDA MCP can't wait for several work items at once, check them all
+  in each round instead of waiting on them one at a time.
+- When you ran several test work items as one test run, read the test run
+  every `pollIntervalMs` until it is `completed`, not the work items one by
+  one. It shows each test's result for this run only (see **C7. Run, grade,
+  and compare models** in `analyze-a-thunk-with-the-builder-mcp`).
 - Give up after the step time limit (about five minutes of working time) and
   read `blocked` and the step history to see why.
 
@@ -953,9 +972,11 @@ For a new workflow or chat-app thunk:
    and failure cases for hardening (step 7): while the design is still
    changing, they cost runs and fixes on behavior that may not last. Run
    them, read the work item's state and the step history, and
-   fix what fails. Where the user chose a real connection over a mock, a
-   test run reads and changes that real system: say what it will do and get
-   their go-ahead first. Then tell the user what you tested and what passed.
+   fix what fails. After each fix, re-run the test work items together as
+   one test run. It re-runs each one and reports, for each, whether it
+   passed. Don't re-run them one by one. Where the user chose a real
+   connection over a mock, running a test reads and changes that real
+   system: say what it will do and get their go-ahead first. Then tell the user what you tested and what passed.
 
    **Use realistic inputs.** Test data should look like what the thunk will
    get in production: realistic names, amounts and wording, in the real
@@ -1034,6 +1055,38 @@ when they work.
 
 When you change an existing thunk, apply the same idea: add any new steps and
 tool outlines first, then fill them in one at a time.
+
+### Read the design again, and edit only what you read
+
+A person in the app or another agent can change the thunk while you work.
+Pass back the versions you read, so that you re-read only what changed and do
+not overwrite someone else's edit.
+
+**Read again only what changed.** Reading the thunk's design returns
+`definitionVersion`. When you read the design again with the same choices
+(the same sections, steps and tools), pass the `definitionVersion` you last
+got as `ifChangedSince`. The parts that have not changed since are left out
+and listed in `unchangedSections`, so what you read before still holds for
+them. When nothing changed, the reply has `unchanged: true` and a new
+`definitionVersion`, and nothing else. Parts that change as work runs, such
+as test runs or row counts, come back on their own when they change, and so
+does the steps part when a step's `version` moves. If you pass different
+choices, or a `definitionVersion` that cannot be read, everything comes back.
+
+**Edit the step you read.** Each step you read has a `version`. When you
+update a step, send that number as `expectedVersion`. If someone changed a
+field that this change writes since you read it, this change is not saved;
+the other changes in the same request still run. Its result gives the step's
+`currentVersion`. Read the step again (see **Read again only what changed**),
+apply your change to what is there now, and send the new version. A change
+to other fields of the step does not stop your update. Without
+`expectedVersion`, your update replaces whatever is there now.
+
+The check covers what you set when you update a step and its settings:
+title, directions, statuses, inputs and outputs, model, and the schedule's
+query filter. Changes to a step's schedule, run and finish conditions,
+finish checks, whether it runs for test work items, and its tools are saved
+without the check, so read the step just before you make those.
 
 ### See what changed, and undo a change
 
