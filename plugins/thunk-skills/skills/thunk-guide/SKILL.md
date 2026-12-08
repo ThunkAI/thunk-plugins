@@ -39,21 +39,21 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 340-347
   - Rules: lines 348-367
   - Before finishing: lines 368-421
-- Build or change a thunk: lines 422-1223
+- Build or change a thunk: lines 422-1228
   - Keep the user in the loop while you build: lines 424-542
-  - Build order: lines 543-1032
-  - See what changed, and undo a change: lines 1033-1073
-  - Write readable directions and code: lines 1074-1223
-- Explain a thunk: lines 1224-1284
-- Troubleshoot or analyze a thunk: lines 1285-1296
-- Help articles for each task: lines 1297-1406
-  - Start here (first thunk in a session): lines 1299-1312
-  - Design the workflow: lines 1313-1327
-  - Write step AI instructions: lines 1328-1340
-  - Tools, connections and content: lines 1341-1358
-  - Kinds of thunk and how they are reached: lines 1359-1369
-  - Run and test: lines 1370-1388
-  - Diagnose a run: lines 1389-1406
+  - Build order: lines 543-1037
+  - See what changed, and undo a change: lines 1038-1078
+  - Write readable directions and code: lines 1079-1228
+- Explain a thunk: lines 1229-1289
+- Troubleshoot or analyze a thunk: lines 1290-1301
+- Help articles for each task: lines 1302-1411
+  - Start here (first thunk in a session): lines 1304-1317
+  - Design the workflow: lines 1318-1332
+  - Write step AI instructions: lines 1333-1345
+  - Tools, connections and content: lines 1346-1363
+  - Kinds of thunk and how they are reached: lines 1364-1374
+  - Run and test: lines 1375-1393
+  - Diagnose a run: lines 1394-1411
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -621,10 +621,15 @@ folder needs no creating: filing a thunk in it is enough.
 (properties, steps, tools, connections, options, export, reports), begin a
 work-log note that states that unit of work. End it when you finish.
 End is optional: if you forget, further edits keep attaching to that note,
-and a later begin closes it. Use a closed note only when you are not
-starting a burst of edits. Do not pass a work-log id to mutation tools;
-the builder joins the edits. If those operations are not listed, skip this
-and keep building.
+and a later begin closes it. Add a note without beginning one only when no
+edits follow it: an added note is closed from the start. A follow-up on the
+same unit, such as the user correcting or refining it, continues that
+unit's note even after it is closed: update the note's title or
+description, or both, rather than begin a second note. What you send
+replaces the old text, so keep what the note already says and add the
+follow-up. Edits made after a note is closed are not linked to it, so say
+in the description what the follow-up changed. Do not pass a work-log id to
+mutation tools; the builder joins the edits. If those operations are not listed, skip this and keep building.
 
 For a new workflow or chat-app thunk:
 
@@ -1384,7 +1389,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Pause / resume | `pause-and-restart-a-thunk` |
 | Delete work items | `how-to-work-with-your-work-items-list`, `data-retention` |
 | Add or remove people, or change someone's role, only when the user asks. The Owner is never changed. Give the user `shareUrl` and do not retry for these: adding or promoting anyone who is not an existing user in an organization the user and the thunk's Owner share; removing or demoting an Admin; changing the user's own role; and any directory group | `users-and-access-controls`, `users-organizations-and-governance` |
-| Read or update a thunk's work log (Owner or Admin only; Production does not block this). For a unit of definition edits, begin a work-log note first and end it when you are done (end is optional). create is a closed note that does not attach later edits. Each note includes a url that opens that note; the response url is the Work Log tab. | `thunk-work-log`, `users-and-access-controls` |
+| Read or update a thunk's work log (Owner or Admin only; Production does not block this). For a unit of definition edits, begin a work-log note first and end it when you are done (end is optional). add is a closed note that does not attach later edits. Each note includes a url that opens that note; the response url is the Work Log tab. | `thunk-work-log`, `users-and-access-controls` |
 
 ### Diagnose a run
 
