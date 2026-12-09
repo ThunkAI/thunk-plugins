@@ -348,7 +348,8 @@ function listedThunks(
 // the prompt and take Tab stops, so a terminal session shows none of them unasked: /thunk and
 // /thunk-welcome still open the pane there. The desktop app attaches its surface after
 // session.start, so the pane opens on the first app surface: at session.start when one is
-// already there, else at session.attach. Module state: a reload runs session.start again.
+// already there, else at session.attach. It opens unasked only on a person's first visit.
+// Module state: a reload runs session.start again.
 let isInApp = false;
 
 async function welcomeApp($: EngineInterface) {
@@ -360,8 +361,11 @@ async function welcomeApp($: EngineInterface) {
   if (state.kind === "ready") {
     await showThunks($, state.thunks, state.listedAt);
   }
-  void openPane($, false).catch(() => undefined);
-  if (await read($, isNew)) {
+  const isFirstVisit =
+    (await read($, isNew)) && (await $.store.get("hasAutoOpened")) !== true;
+  if (isFirstVisit) {
+    await $.store.set("hasAutoOpened", true);
+    void openPane($, false).catch(() => undefined);
     $.ui.toast(
       "Welcome to Thunk.AI. Pick something to try in the Thunk.AI pane.",
     );

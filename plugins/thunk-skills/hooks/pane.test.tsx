@@ -435,10 +435,36 @@ test("a terminal session shows nothing unasked, and /thunk still opens the pane"
 });
 
 test("a desktop app session opens the pane at start when the app is already attached", async ($, on) => {
-  const { opened } = engine(on, [], undefined, ["desktop"]);
+  const { opened, stored } = engine(on, [], undefined, ["desktop"]);
+  stored.delete("hasVisited");
 
   await $.session.start({ cwd: "/", surface: null, isInteractive: true });
   expect(opened).toEqual(["thunk-home"]);
+});
+
+const toasts = (shown: unknown[]) =>
+  shown.filter((one) =>
+    JSON.stringify(one).includes("Welcome to Thunk.AI. Pick"),
+  ).length;
+
+test("the pane and welcome toast come unasked only on the first visit, not on later sessions", async ($, on) => {
+  const { opened, stored, shown } = engine(on, [], undefined, ["desktop"]);
+  stored.delete("hasVisited");
+
+  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
+  expect(opened).toEqual(["thunk-home"]);
+  expect(toasts(shown)).toBe(1);
+  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
+  expect(opened).toEqual(["thunk-home"]);
+  expect(toasts(shown)).toBe(1);
+});
+
+test("a returning person who closed the welcome before the flag existed gets no unasked pane", async ($, on) => {
+  const { opened, shown } = engine(on, [], undefined, ["desktop"]);
+
+  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
+  expect(opened).toEqual([]);
+  expect(toasts(shown)).toBe(0);
 });
 
 test("a session the app attaches to after it starts opens the pane then, once", async ($, on) => {

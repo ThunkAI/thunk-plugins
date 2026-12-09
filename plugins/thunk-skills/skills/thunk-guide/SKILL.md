@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 342-349
   - Rules: lines 350-369
   - Before finishing: lines 370-423
-- Build or change a thunk: lines 424-1281
+- Build or change a thunk: lines 424-1279
   - Keep the user in the loop while you build: lines 426-561
-  - Build order: lines 562-1058
-  - Read the design again, and edit only what you read: lines 1059-1090
-  - See what changed, and undo a change: lines 1091-1131
-  - Write readable directions and code: lines 1132-1281
-- Explain a thunk: lines 1282-1342
-- Troubleshoot or analyze a thunk: lines 1343-1354
-- Help articles for each task: lines 1355-1464
-  - Start here (first thunk in a session): lines 1357-1370
-  - Design the workflow: lines 1371-1385
-  - Write step AI instructions: lines 1386-1398
-  - Tools, connections and content: lines 1399-1416
-  - Kinds of thunk and how they are reached: lines 1417-1427
-  - Run and test: lines 1428-1446
-  - Diagnose a run: lines 1447-1464
+  - Build order: lines 562-1056
+  - Read the design again, and edit only what you read: lines 1057-1088
+  - See what changed, and undo a change: lines 1089-1129
+  - Write readable directions and code: lines 1130-1279
+- Explain a thunk: lines 1280-1340
+- Troubleshoot or analyze a thunk: lines 1341-1352
+- Help articles for each task: lines 1353-1462
+  - Start here (first thunk in a session): lines 1355-1368
+  - Design the workflow: lines 1369-1383
+  - Write step AI instructions: lines 1384-1396
+  - Tools, connections and content: lines 1397-1414
+  - Kinds of thunk and how they are reached: lines 1415-1425
+  - Run and test: lines 1426-1444
+  - Diagnose a run: lines 1445-1462
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -381,7 +381,7 @@ intent before you write that message (see **Record each intent**).
   and a numbered process, one action per item with its detail nested under
   it, and does each action that uses an earlier result name it?
 - Is every code tool I wrote readable source, with no table of records in
-  its code (reference data in a Spreadsheets folder or a connection), no
+  its code (reference data in a database table or a connection), no
   guessing at what free text means, and comments about the business rule
   rather than how the tool was written (`how-custom-code-tools-work`, "What
   belongs in a code tool")?
@@ -497,8 +497,8 @@ result fast, and keep them informed until then.
    come in that way.
 10. **Keep in the thunk what the user would otherwise paste every time.**
     Reference data a case needs but doesn't bring with it (stock levels, a
-    schedule, a playbook, a price list) goes in a spreadsheet or database
-    the thunk reads, from the first build, so the user only sends the case
+    schedule, a playbook, a price list) goes in a database table, or in a
+    spreadsheet the user keeps, that the thunk reads, from the first build, so the user only sends the case
     itself.
 11. **Say what isn't built.** If part of the process the user described is
     not in the thunk yet (sending the emails, reminders, chasing), say so
@@ -730,19 +730,17 @@ For a new workflow or chat-app thunk:
      vendor's API documentation first; for an internal system with no public
      documentation, model the calls such a system would plausibly offer.
      File it with the project, for example in `/invoice-intake/mocks`.
-   - **Its records in a spreadsheet, never in code.** Put the mock's data in
-     a **Spreadsheets** content folder on the mock thunk
-     (`readOnly` true), one tab per record type with
-     a header row, so the user can open the workbook and see and change what
-     the mock returns. Build the workbook yourself and upload it
-     through an upload link from the FDA MCP, or link a Google Sheet the
-     user owns. Each tab
-     gets list and lookup tools; read their names from the design
-     section `contentFolders`.
-   - **Thin code tools over the tabs.** Implement each interface tool as a
-     short code tool that reads the tabs through those tools (in code, a tab's
-     list tool is `tools.<workbook>_<tab>_list`, with dots and other
-     characters turned into underscores) and returns the real system's
+   - **Its records in a database, never in code.** Put the mock's data in
+     a database on the mock thunk (`custom-datasets`), one table per record
+     type, read-only for AI agents, so the user can open the table and see
+     and change what the mock returns. Write the rows yourself, or, when the
+     user already has the data in a workbook, make the database from it
+     (**Import from a spreadsheet**). Each table gets `query_<table>` and
+     `get_<table>` tools; read the table names from the design section
+     `databases`.
+   - **Thin code tools over the tables.** Implement each interface tool as a
+     short code tool that reads the tables through those tools (in code,
+     `tools.query_<table>({ filter })`) and returns the real system's
      response shape. A write tool checks the request the way the real system
      would, returns what it would have done with an id derived from the
      request's idempotency key, and changes nothing. Never write records,
@@ -754,8 +752,8 @@ For a new workflow or chat-app thunk:
      interface and the tool's name), which copies the contract's name,
      description, inputs and output onto the tool. Test each tool through
      the FDA MCP, including a rejection (`$status` is `rejected`),
-     then publish the export with exactly the interface's tools enabled; the tabs'
-     own list and lookup tools stay unpublished.
+     then publish the export with exactly the interface's tools enabled; the
+     tables' own tools stay unpublished.
    - **Reach it through a plug-in connection.** On the thunk you are
      building, declare a plug-in connection with the same interface, bound to
      the mock: `kind: "plugIn"`, an `alias` such
@@ -779,7 +777,7 @@ For a new workflow or chat-app thunk:
 
    Data the thunk itself owns, such as a policy table, a rate card, a list of
    product labels or a reference list of codes, goes the same way: a
-   Spreadsheets folder on this thunk, read by its tools, never constants in
+   database table on this thunk, read by its tools, never constants in
    code. This holds for every code tool you write, not only for mocks: a code
    tool keeps only thresholds and short lists of allowed values as constants.
    When a mock or a connection already holds the data, call its tools rather
@@ -1411,7 +1409,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Give a tool unit tests, run them, read graded results — test one tool without a work item; iterate on selected cases (not saved), then run the whole suite once (saved as its test status). A tool that takes a conversation gets a conversation fixture with a simulated user | `testing-custom-tools`, `custom-tools` |
 | Save reports, set up the report automation (scheduled report emails / summaries), run a report (the design section `reports`) — saving reports is refused on Production unless the organization allows changes there; running a report works there | `how-to-save-a-report-from-your-work-items`, `send-reports-on-a-schedule-with-the-report-automation` |
 | Connections | `connections-to-business-applications`, `connecting-to-external-systems-and-tools`, `reuse-thunk-interfaces-and-plug-in-connections` |
-| Content folders | `content-folders`, `spreadsheet-content-folders` |
+| Content folders and databases | `content-folders`, `custom-datasets` |
 | Documents, PDFs, spreadsheets | `working-with-documents-and-pdfs`, `working-with-spreadsheets`, `generate-documents-from-templates` |
 
 ### Kinds of thunk and how they are reached

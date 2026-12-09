@@ -529,13 +529,13 @@ same names, recorded answers keyed by input, gaps filled from work items,
 stricter than the real system, failures on chosen inputs, would-be actions
 recorded, stable ids. Through the MCP, build them as an MCP-server thunk
 (`kind:"mcpServer"`) with the live system's interface, so several
-copies can share them. Keep the recorded answers as rows in a **Spreadsheets**
-content folder on that thunk, one tab per kind of record, and implement each
-tool as a short deterministic **code** tool that reads the tabs; the answers
-never go into the code (see **Decide real or mock for each external system**
-in `build-thunks-with-the-builder-mcp` for the full pattern). Upload the workbook
-through an upload link rather than linking a shared Google Sheet, so recorded
-customer data stays inside the mock thunk:
+copies can share them. Keep the recorded answers as rows in a database on
+that thunk (`custom-datasets`), one table per kind of record, and implement
+each tool as a short deterministic **code** tool that queries the tables; the
+answers never go into the code (see **Decide real or mock for each external
+system** in `build-thunks-with-the-builder-mcp` for the full pattern). Write the
+rows into the tables yourself rather than linking a shared Google Sheet, so
+recorded customer data stays inside the mock thunk:
 
 - **Replay the recorded tool results — don't reconstruct them**, keyed by the
   call's input (e.g. ticket id → the real ticket's fields, one row per
