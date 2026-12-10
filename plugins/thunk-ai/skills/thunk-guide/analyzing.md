@@ -11,37 +11,37 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick the scenario first: lines 58-86
-- Common ground (all scenarios): lines 87-299
+- Common ground (all scenarios): lines 87-321
   - Target and window: lines 89-107
   - Record each intent: lines 108-115
   - Read the design: lines 116-127
   - Design checklist: lines 128-189
-  - Reading a run: lines 190-216
-  - Counting: lines 217-282
-  - When the cause is the platform: lines 283-299
-- Scenario A — Troubleshoot a specific problem: lines 300-341
-- Scenario B — Health check: lines 342-474
-  - B1. Operational metrics: lines 349-355
-  - B2. Stuck work: lines 356-367
-  - B3. Error rates and error diagnosis: lines 368-393
-  - B4. Result quality: lines 394-411
-  - B5. Design review: lines 412-420
-  - B6. Time analysis: lines 421-432
-  - B7. Cost: lines 433-440
-  - B8. Security: lines 441-453
-  - B9. Report: lines 454-474
-- Scenario C — Cleanup / review / upgrade: lines 475-798
-  - C1. Review: lines 487-500
-  - C2. Sort the findings, propose, then stop: lines 501-524
-  - C3. Mock the external effects: lines 525-583
-  - C4. Copy and swap in the mock: lines 584-619
-  - C5. Tests from real data: lines 620-649
-  - C6. Fix in the copy: lines 650-697
-  - C7. Run, grade, and compare models: lines 698-740
-  - C8. The pre-production checklist, hand over and clean up: lines 741-763
-  - C9. The report (required): lines 764-798
-- Rules: lines 799-811
-- The method articles: lines 812-820
+  - Reading a run: lines 190-238
+  - Counting: lines 239-304
+  - When the cause is the platform: lines 305-321
+- Scenario A — Troubleshoot a specific problem: lines 322-363
+- Scenario B — Health check: lines 364-496
+  - B1. Operational metrics: lines 371-377
+  - B2. Stuck work: lines 378-389
+  - B3. Error rates and error diagnosis: lines 390-415
+  - B4. Result quality: lines 416-433
+  - B5. Design review: lines 434-442
+  - B6. Time analysis: lines 443-454
+  - B7. Cost: lines 455-462
+  - B8. Security: lines 463-475
+  - B9. Report: lines 476-496
+- Scenario C — Cleanup / review / upgrade: lines 497-820
+  - C1. Review: lines 509-522
+  - C2. Sort the findings, propose, then stop: lines 523-546
+  - C3. Mock the external effects: lines 547-605
+  - C4. Copy and swap in the mock: lines 606-641
+  - C5. Tests from real data: lines 642-671
+  - C6. Fix in the copy: lines 672-719
+  - C7. Run, grade, and compare models: lines 720-762
+  - C8. The pre-production checklist, hand over and clean up: lines 763-785
+  - C9. The report (required): lines 786-820
+- Rules: lines 821-833
+- The method articles: lines 834-842
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -214,6 +214,28 @@ plus:
   thunk. Find those in the call history of the tool they called, by a value
   the run carries (an order number, a conversation key) and the time.
 
+**Reading one work item.** Read in this order, and stop as soon as you have
+found the cause:
+
+1. The work item's state, with every attempt (`returnSteps: "all"`). Each
+   attempt has `createdOn`, and a Done one `finishedOn`, which gives the
+   step timeline. `finishedOn` is the attempt's last change, so it can
+   include time spent waiting for a person, such as an approval.
+2. The step history of the attempts that matter, one attempt per call:
+   `summary` first, and `full` only for the attempt that went wrong. Each
+   run has `createdOn`, and `durationMs` once it has completed; a run still
+   going has no `durationMs` yet. Run times show where the AI worked, as
+   opposed to where the attempt waited.
+3. The work item's conversation thread, when it has a conversation
+   property: the messages it exchanged, with their times and delivery status.
+4. The one turn that went wrong. `full` lists the tool calls with their
+   status (`resultStatus`), and each entry has a `messageId`. Read the LLM
+   exchange from an assistant entry's `messageId`. A turn that only called
+   tools also shows as an assistant entry, listing its calls, and has its
+   own exchange. A tool call's full result is in the next assistant entry's
+   exchange, or in the tool call history. When no assistant entry follows
+   the call, the full result is only in the tool call history.
+
 ### Counting
 
 Work-item queries filter on the thunk's own properties and `createdOn`, on
@@ -305,8 +327,8 @@ item, `how-an-ai-agent-ends-a-run`.
 
 1. **Locate the run.** From the work item id (or, for a step, a few recent
    items that went through it — find them with a work-item query or
-   the errors list's `workItems`): read the work item's state, then the
-   step history on the step, `summary` first, then `full`. Then check
+   the errors list's `workItems`): read it in the order in **Reading one
+   work item**. Then check
    whether it is this run or every run (`reading-a-failed-run`, Details →
    Check whether every run fails the same way): read the failing tool's call history
    across work items, or the same step on a few other items. When every call

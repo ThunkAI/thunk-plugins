@@ -257,18 +257,6 @@ function browserUrls(tool: string, input: Record<string, unknown>) {
   return [];
 }
 
-// The Codex hooks start their rule with the same sentences (hooks/codex/session-rule.txt).
-const NEXT_STEPS_RULE = [
-  "This user works with Thunk.AI through the Thunk.AI FDA MCP tools.",
-  'After any turn in which you built, changed, ran or analyzed a thunk, end your reply with a short "Next steps" list of two or three concrete actions they could take on that thunk now (for example: run a test work item, add a review step, connect a system, export it as an MCP server), most useful first.',
-  "For a user who is new to Thunk.AI, explain any Thunk.AI term (thunk, step, work item, connection) in a few words the first time you use it.",
-].join(" ");
-
-// Asks Claude to read the guide before it uses the tools, so the gate rarely has to refuse.
-// The Codex hooks say the same (hooks/codex/session-rule.txt).
-const GUIDE_RULE =
-  "Before your first Thunk.AI FDA MCP tool call in a session, load the thunk-guide skill and follow it.";
-
 // The guide gate: why a Builder tool call before the thunk-guide skill loaded is refused, or
 // undefined to let the call run.
 async function guideRefusal($: EngineInterface, tool: string) {
@@ -545,26 +533,6 @@ export const register: Register = (on) => {
 
     return closed;
   }).catch(($, e, nextHook) => nextHook(e));
-
-  on("prompt.compose", async ($, e, nextHook) => {
-    const composed = await nextHook(e);
-
-    return {
-      sections: [
-        ...composed.sections,
-        {
-          id: "thunk-ai:next-steps",
-          text: NEXT_STEPS_RULE,
-          scope: "session" as const,
-        },
-        {
-          id: "thunk-ai:read-guide",
-          text: GUIDE_RULE,
-          scope: "session" as const,
-        },
-      ],
-    };
-  });
 
   // The person moved on: a suggestion is for the turn that raised it.
   on("prompt.submit", async ($, e, nextHook) => {

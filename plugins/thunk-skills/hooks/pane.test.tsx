@@ -757,21 +757,3 @@ test("the guide gate leaves other tools and other Thunk.AI servers alone", async
   } as never);
   expect(handAddedFda.deny).toMatch(/thunk-guide/);
 });
-
-test("the system prompt asks Claude to load the guide before the Builder tools", async ($, on) => {
-  engine(on, [{ isPlaced: true, isShown: true }]);
-  on("prompt.compose", () => ({ sections: [] }));
-
-  await $.session.start({ cwd: "/", surface: "desktop", isInteractive: true });
-  const composed = await $.prompt.compose({
-    model: "claude-opus-5-5",
-    promptModel: "claude-opus-5-5",
-    surfaces: ["desktop"],
-    tools: [],
-    outputStyle: { name: "default", isKeepingCodingInstructions: true },
-    traits: [],
-  });
-  expect(
-    composed.sections.find((one) => one.id === "thunk-skills:read-guide")?.text,
-  ).toMatch(/load the thunk-guide skill/);
-});

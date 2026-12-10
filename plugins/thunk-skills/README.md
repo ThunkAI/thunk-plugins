@@ -38,7 +38,7 @@ Run `/thunk` to open the Thunk.AI pane.
 | Path | What it is |
 | --- | --- |
 | `skills/thunk-guide/` | The skill, built from help-center articles (not committed in thunk-web) |
-| `hooks/register.tsx` | The Claude Code hooks module: the pane, the next-step band and system prompt rule |
+| `hooks/register.tsx` | The Claude Code hooks module: the pane, the next-step band and the guide gate |
 | `hooks/pane.test.tsx` | Its tests: `claude plugin test .` |
 | `types/index.d.ts` | The module's `$.state` contract |
 | `.codex-plugin/plugin.json` | Codex's manifest; `.claude-plugin/plugin.json` is Claude's |

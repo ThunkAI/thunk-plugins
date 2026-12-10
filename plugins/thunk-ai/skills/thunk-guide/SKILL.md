@@ -28,33 +28,33 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-423
+- Common instructions: lines 79-444
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
-  - Start a session first: lines 115-178
-  - More than one tenant: lines 179-188
-  - The FDA MCP informs; the browser pane shows: lines 189-199
-  - Open the thunk in the browser pane: lines 200-310
-  - Files: lines 311-341
-  - Offer numbered choices when you stop: lines 342-349
-  - Rules: lines 350-369
-  - Before finishing: lines 370-423
-- Build or change a thunk: lines 424-1279
-  - Keep the user in the loop while you build: lines 426-561
-  - Build order: lines 562-1056
-  - Read the design again, and edit only what you read: lines 1057-1088
-  - See what changed, and undo a change: lines 1089-1129
-  - Write readable directions and code: lines 1130-1279
-- Explain a thunk: lines 1280-1340
-- Troubleshoot or analyze a thunk: lines 1341-1352
-- Help articles for each task: lines 1353-1462
-  - Start here (first thunk in a session): lines 1355-1368
-  - Design the workflow: lines 1369-1383
-  - Write step AI instructions: lines 1384-1396
-  - Tools, connections and content: lines 1397-1414
-  - Kinds of thunk and how they are reached: lines 1415-1425
-  - Run and test: lines 1426-1444
-  - Diagnose a run: lines 1445-1462
+  - Start a session first: lines 115-192
+  - More than one tenant: lines 193-202
+  - The FDA MCP informs; the browser pane shows: lines 203-213
+  - Open the thunk in the browser pane: lines 214-324
+  - Files: lines 325-355
+  - Offer numbered choices when you stop: lines 356-369
+  - Rules: lines 370-390
+  - Before finishing: lines 391-444
+- Build or change a thunk: lines 445-1302
+  - Keep the user in the loop while you build: lines 447-584
+  - Build order: lines 585-1079
+  - Read the design again, and edit only what you read: lines 1080-1111
+  - See what changed, and undo a change: lines 1112-1152
+  - Write readable directions and code: lines 1153-1302
+- Explain a thunk: lines 1303-1363
+- Troubleshoot or analyze a thunk: lines 1364-1375
+- Help articles for each task: lines 1376-1485
+  - Start here (first thunk in a session): lines 1378-1391
+  - Design the workflow: lines 1392-1406
+  - Write step AI instructions: lines 1407-1419
+  - Tools, connections and content: lines 1420-1437
+  - Kinds of thunk and how they are reached: lines 1438-1448
+  - Run and test: lines 1449-1467
+  - Diagnose a run: lines 1468-1485
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -163,18 +163,32 @@ reading; so is a scheduled check-in or work you take on yourself:
   the message (after you have started the session and read the guides), with
   a `description` of what you intend to do.
 - **Finish**, as the only call in its turn, before you hand the turn back to
-  the user, with the `outcome` (`completed` when it is done or the question
-  is answered, `failed` when it could not be done, or `handed_back` when the
-  user or someone else must act) and a `description` of what you did and
-  found. When it failed or was handed back, say in the `description` what
-  stopped you and who must act.
+  the user, with the `outcome` and a `description` of what you did and
+  found. When it failed or was handed back, also send a `blocker` and say in
+  the `description` what stopped you and who must act.
+
+Pick the `outcome` by whether the work is done, not by how your message
+ends:
+
+- `completed`: what you set out to do for this message is done, or the
+  question is answered. It stays `completed` when you then offer next steps
+  as numbered choices, and when you stop at the end of one stage of a larger
+  build. An investigation or check that ends without a change is `completed`
+  too, with what you found in its `description`.
+- `handed_back`: you stopped before the work was done because someone else
+  must act first. A plan waiting for approval before you make the change is
+  `handed_back`, and so is a stop mid-work to ask whether to carry on.
+- `failed`: the work could not be done.
+
+The `blocker` says what stopped you: `access` (a permission or grant is
+missing), `platform_gap` (Thunk.AI cannot do it), `platform_bug`, `docs`,
+`thunk_ai_behavior`, `external_system`, or `user_decision` (waiting on the
+user's answer or approval). Leave it out for `completed`.
 
 Record one intent per message, never one per sub-step. Write each
-`description` in your own words, with no secrets. When you stop to ask a
-question or to get approval for a plan, the finish is `handed_back`, and the
-user's answer starts a new intent. An investigation that ends without a
-change is `completed`, with what you found in its `description`. Annotating
-changes nothing else: a work-log note still records the edits you make.
+`description` in your own words, with no secrets. The user's answer to a
+hand-back starts a new intent. Annotating changes nothing else: a work-log
+note still records the edits you make.
 
 ### More than one tenant
 
@@ -344,8 +358,14 @@ put the file at a public URL and upload it through the FDA MCP.
 Whenever you pause for the user's input (a question, a decision, a proposal
 to approve, the end of a stage), end your message with a few sensible next
 steps as a numbered list, the one you recommend first, so the user can reply
-with just a number. They can still answer in their own words. Finish the
-intent before you write that message (see **Record each intent**).
+with just a number. They can still answer in their own words. After a turn
+in which you built, changed, ran or analyzed a thunk, end the same way with
+two or three concrete actions on that thunk (for example: run a test work
+item, add a review step, connect a system, publish it as an MCP server),
+even when you are not asking anything. Finish the
+intent before you write that message (see **Record each intent**). Offering
+next steps does not make it a hand-back: when the work for this message is
+done, the finish is `completed`.
 
 ### Rules
 
@@ -359,13 +379,14 @@ intent before you write that message (see **Record each intent**).
 - When a call is refused with error kind `needs_human_grant`, the user has
   not allowed you to change or run that thunk, and only they can. Stop, give
   them the link in the refusal (`settingsUrl`), say whether it asks to change
-  or to run the thunk (`needed`), and finish the intent as handed back.
-  Retry once after they say they allowed it, never on your own. A thunk you
+  or to run the thunk (`needed`), and finish the intent as `handed_back`
+  with blocker `access`. Retry once after they say they allowed it, never on your own. A thunk you
   made more than a day ago may need this again: the access you get for a
   thunk you make lasts a day.
 - A call refused with error kind `forbidden` needs someone else, such as the
   thunk's owner or an admin of the organization. Don't retry it; tell the
-  user what the refusal says and who can allow it.
+  user what the refusal says and who can allow it, and finish the intent as
+  `handed_back` with blocker `access`.
 
 ### Before finishing
 
@@ -429,7 +450,9 @@ Most users are new to Thunk.AI and can't see your tool calls. They see only
 your messages, the task list and the browser pane. A few minutes of silence
 looks to them like the build has frozen, and a result that arrives after
 they've run out of time is a result they never see. Show the first useful
-result fast, and keep them informed until then.
+result fast, and keep them informed until then. The first time you use a
+Thunk.AI term (thunk, step, work item, connection) with a user new to
+Thunk.AI, explain it in a few words.
 
 1. **Answer their questions first.** If the user asked something direct
    (where the data goes, whether the AI makes the decision, who approves,
