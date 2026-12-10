@@ -147,45 +147,29 @@ test("after the welcome is closed, the starters stay and About brings the welcom
 
 // The harness cannot raise ui.close, so these start with the pane never opened (a session that
 // is not interactive) rather than closed by the person.
-test("the band offers the pane while it is not open, and Hide is kept until /thunk", async ($, on) => {
+test("the band shows no Open Thunk.AI pane chip, while the pane is closed or waits undrawn", async ($, on) => {
   const panes: { isPlaced: boolean; isShown: boolean }[] = [];
-  const { stored } = engine(on, panes);
+  engine(on, panes);
 
   await $.session.start({ cwd: "/", surface: "desktop", isInteractive: false });
-  const band = await $.ui.mount({ ...BAND, surface: "desktop" });
-  expect((await band.find({ type: "Button", key: "open-pane" }))?.text).toBe(
-    "Open Thunk.AI pane",
-  );
+  const closed = await $.ui.mount({ ...BAND, surface: "desktop" });
+  expect(
+    await closed.find({ type: "Button", key: "open-pane" }),
+  ).toBeUndefined();
+  await closed.unmount();
 
-  await band.press({ key: "hide-chip" });
-  expect(await band.find({ type: "Button", key: "open-pane" })).toBeUndefined();
-  expect(stored.get("isChipHidden")).toBe(true);
-  await band.unmount();
-
-  panes.push({ isPlaced: true, isShown: true });
+  panes.push({ isPlaced: false, isShown: false });
   await $.command.run({
     command: "thunk",
     args: "",
     origin: { kind: "composer" },
     presentation: { isFullscreen: false, columns: 120 },
   });
-  expect(stored.get("isChipHidden")).toBe(false);
-  const opened = await $.ui.mount({ ...BAND, surface: "desktop" });
+  const undrawn = await $.ui.mount({ ...BAND, surface: "desktop" });
   expect(
-    await opened.find({ type: "Button", key: "open-pane" }),
+    await undrawn.find({ type: "Button", key: "open-pane" }),
   ).toBeUndefined();
-  await opened.unmount();
-});
-
-test("the band offers the pane while it waits undrawn", async ($, on) => {
-  engine(on, [{ isPlaced: false, isShown: false }]);
-
-  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
-  const band = await $.ui.mount({ ...BAND, surface: "desktop" });
-  expect((await band.find({ type: "Button", key: "open-pane" }))?.text).toBe(
-    "Open Thunk.AI pane",
-  );
-  await band.unmount();
+  await undrawn.unmount();
 });
 
 test("the band yields to another plugin", async ($, on) => {
@@ -254,11 +238,6 @@ test("the band's rows and buttons are spaced apart on the desktop", async ($, on
 
   await $.session.start({ cwd: "/", surface: null, isInteractive: false });
   await readGuide($);
-  const chip = await $.ui.mount({ ...BAND, surface: "desktop" });
-  expect(await chip.find({ type: "Button", key: "open-pane" })).toBeDefined();
-  expectSpaced(await chip.find({ type: "Box" }));
-  await chip.unmount();
-
   await $.tool.call(builderCall("batch_steps", { thunkId: "T1" }));
   const both = await $.ui.mount({ ...BAND, surface: "desktop" });
   expect((await both.find({ type: "Button", key: "next" }))?.text).toBe(
@@ -434,49 +413,22 @@ test("a terminal session shows nothing unasked, and /thunk still opens the pane"
   expect(opened).toEqual(["thunk-home"]);
 });
 
-test("a desktop app session opens the pane at start when the app is already attached", async ($, on) => {
-  const { opened, stored } = engine(on, [], undefined, ["desktop"]);
-  stored.delete("hasVisited");
-
-  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
-  expect(opened).toEqual(["thunk-home"]);
-});
-
 const toasts = (shown: unknown[]) =>
   shown.filter((one) =>
     JSON.stringify(one).includes("Welcome to Thunk.AI. Pick"),
   ).length;
 
-test("the pane and welcome toast come unasked only on the first visit, not on later sessions", async ($, on) => {
-  const { opened, stored, shown } = engine(on, [], undefined, ["desktop"]);
+test("a first visit opens no pane and no toast, not at start nor when the app attaches, and /thunk still opens it", async ($, on) => {
+  const surfaces: RenderSurface[] = ["desktop"];
+  const { opened, stored, shown } = engine(on, [], undefined, surfaces);
   stored.delete("hasVisited");
 
   await $.session.start({ cwd: "/", surface: null, isInteractive: true });
-  expect(opened).toEqual(["thunk-home"]);
-  expect(toasts(shown)).toBe(1);
-  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
-  expect(opened).toEqual(["thunk-home"]);
-  expect(toasts(shown)).toBe(1);
-});
-
-test("a returning person who closed the welcome before the flag existed gets no unasked pane", async ($, on) => {
-  const { opened, shown } = engine(on, [], undefined, ["desktop"]);
-
-  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
+  await $.session.attach({ surface: "desktop", clientId: "desktop:default" });
   expect(opened).toEqual([]);
   expect(toasts(shown)).toBe(0);
-});
-
-test("a session the app attaches to after it starts opens the pane then, once", async ($, on) => {
-  const surfaces: RenderSurface[] = [];
-  const { opened, stored } = engine(on, [], undefined, surfaces);
-  stored.delete("hasVisited");
-
-  await $.session.start({ cwd: "/", surface: null, isInteractive: true });
-  expect(opened).toEqual([]);
-  surfaces.push("desktop");
-  await $.session.attach({ surface: "desktop", clientId: "desktop:default" });
-  await $.session.attach({ surface: "desktop", clientId: "desktop:second" });
+  expect(stored.has("hasAutoOpened")).toBe(false);
+  await $.command.run({ command: "thunk", args: "" });
   expect(opened).toEqual(["thunk-home"]);
 });
 

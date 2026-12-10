@@ -352,6 +352,12 @@ function listedThunks(
 // Module state: a reload runs session.start again.
 let isInApp = false;
 
+// Temporarily off: the pane and toast opening unasked, and the band's "Open Thunk.AI pane" chip.
+// Both rely on $.store remembering a first visit or a Hide, and a cloud session starts with an
+// empty store, so they came back in every session. /thunk, /thunk-welcome and the band's thunk
+// and next-step rows still work. Set to true once the first-visit state is kept where it lasts.
+const IS_UNASKED_UI_ON = false as boolean;
+
 async function welcomeApp($: EngineInterface) {
   if (isInApp) {
     return;
@@ -362,7 +368,9 @@ async function welcomeApp($: EngineInterface) {
     await showThunks($, state.thunks, state.listedAt);
   }
   const isFirstVisit =
-    (await read($, isNew)) && (await $.store.get("hasAutoOpened")) !== true;
+    IS_UNASKED_UI_ON &&
+    (await read($, isNew)) &&
+    (await $.store.get("hasAutoOpened")) !== true;
   if (isFirstVisit) {
     await $.store.set("hasAutoOpened", true);
     void openPane($, false).catch(() => undefined);
@@ -706,6 +714,7 @@ export const register: Register = (on) => {
     const thunk = await read($, current);
     const paneVisible = await isPaneVisible($);
     const showChip =
+      IS_UNASKED_UI_ON &&
       !isWorking &&
       !paneVisible &&
       !(await read($, isChipHidden)) &&
