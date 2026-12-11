@@ -18,6 +18,9 @@ connections to your business systems and human review where you need it.
 - **A Thunk.AI pane** (Claude Code and the desktop app's Code tab only) — a pane beside the chat
   with a first-run welcome and things to try, and a suggested next step after Claude uses a
   Thunk.AI tool. `/thunk` opens it.
+- **A guide check** (Claude Code and the desktop app's Code tab only) — a Thunk.AI tool call made
+  before Claude has loaded the `thunk-guide` skill is refused, with a note telling Claude to load
+  the skill first. Once it is loaded, calls run as usual.
 
 ## Install
 
