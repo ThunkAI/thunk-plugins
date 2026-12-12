@@ -546,17 +546,7 @@ export const register: Register = (on) => {
   });
 
   // The guide gate: a Builder tool call before the thunk-guide skill loaded is refused, and the
-  // refusal tells Claude what to load. The skill.prompt event fires however the skill loads
-  // (/thunk-guide, the Skill tool, a subagent's preload); the refusal is in the tool.call hook.
-  on("skill.prompt", async ($, e, nextHook) => {
-    const prompted = await nextHook(e);
-    if (GUIDE_SKILL.test(e.skill)) {
-      await update($, guideRead, () => true);
-    }
-
-    return prompted;
-  }).catch(($, e, nextHook) => nextHook(e));
-
+  // refusal tells Claude to load it with the Skill tool, which opens the gate.
   on("tool.call", async ($, e, nextHook) => {
     // A gate that fails lets the call run.
     const refusal = await guideRefusal($, e.tool).catch(() => undefined);
@@ -568,9 +558,8 @@ export const register: Register = (on) => {
     const isOk =
       !("deny" in ran && ran.deny) && !("isError" in ran && ran.isError);
 
-    // The Skill tool loading the guide opens the gate too. Where an organization manages Claude
-    // Code, its policy can skip skill.prompt for a plugin the organization does not own, and
-    // then the hook above never fires and every Builder call would be refused for good.
+    // Not a skill.prompt hook: a managed Claude Code's policy skips that event for plugins the
+    // organization does not own, and shows the person a notice each time.
     if (
       isOk &&
       e.tool === "Skill" &&

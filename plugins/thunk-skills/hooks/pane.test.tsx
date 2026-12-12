@@ -40,11 +40,8 @@ function builderCall(tool: string, args: Record<string, unknown> = {}) {
 }
 
 // Claude loads the thunk-guide skill, which the guide gate waits for before any Builder call.
-async function readGuide($: Engine) {
-  await $.skill.prompt({
-    skill: "thunk-skills:thunk-guide",
-    text: "the guide",
-  });
+async function readGuide($: Engine, skill = "thunk-skills:thunk-guide") {
+  await $.tool.call({ tool: "Skill", skill } as never);
 }
 
 const BAND = {
@@ -117,7 +114,6 @@ function engine(
     return { text: e.text };
   });
   on("session.start", (_, e) => ({ cwd: e.cwd }));
-  on("skill.prompt", (_, e) => ({ text: e.text }));
   return { stored, submitted, origins, opened, shown };
 }
 
@@ -683,7 +679,7 @@ test("Builder tools are refused until the thunk-guide skill loads", async ($, on
   expect(refused.deny).toMatch(/Load the thunk-guide skill/);
 
   // Another skill does not open the gate.
-  await $.skill.prompt({ skill: "commit", text: "commit" });
+  await readGuide($, "commit");
   expect((await $.tool.call(getThunk)).deny).toMatch(/thunk-guide/);
 
   await readGuide($);
@@ -695,13 +691,12 @@ test("the bare thunk-guide skill name opens the gate too", async ($, on) => {
   on("tool.call", () => ({ result: {} }));
 
   await $.session.start({ cwd: "/", surface: "desktop", isInteractive: true });
-  await $.skill.prompt({ skill: "thunk-guide", text: "the guide" });
+  await readGuide($, "thunk-guide");
   const ran = await $.tool.call(builderCall("get_thunk", { thunkId: "T1" }));
   expect(ran.deny).toBeUndefined();
 });
 
-test("the Skill tool loading the guide opens the gate when skill.prompt never fires", async ($, on) => {
-  // A managed Claude Code whose policy skips this plugin's skill.prompt hook: only tool.call runs.
+test("a Skill call for the guide that failed does not open the gate", async ($, on) => {
   engine(on, [{ isPlaced: true, isShown: true }]);
   let skillFails = true;
   on("tool.call", (_, e) =>
@@ -710,20 +705,14 @@ test("the Skill tool loading the guide opens the gate when skill.prompt never fi
       : { result: {} },
   );
   const getThunk = builderCall("get_thunk", { thunkId: "T1" });
-  const skillCall = (skill: string) => ({ tool: "Skill", skill }) as never;
 
   await $.session.start({ cwd: "/", surface: "desktop", isInteractive: true });
 
-  // A Skill call that failed did not load the guide.
-  await $.tool.call(skillCall("thunk-skills:thunk-guide"));
+  await readGuide($);
   expect((await $.tool.call(getThunk)).deny).toMatch(/thunk-guide/);
 
-  // Another skill does not open the gate.
   skillFails = false;
-  await $.tool.call(skillCall("commit"));
-  expect((await $.tool.call(getThunk)).deny).toMatch(/thunk-guide/);
-
-  await $.tool.call(skillCall("thunk-skills:thunk-guide"));
+  await readGuide($);
   expect((await $.tool.call(getThunk)).deny).toBeUndefined();
 });
 
@@ -732,7 +721,7 @@ test("the guide under the upload edition's tenant prefix opens the gate", async 
   on("tool.call", () => ({ result: {} }));
 
   await $.session.start({ cwd: "/", surface: "desktop", isInteractive: true });
-  await $.skill.prompt({ skill: "tenant:thunk-guide", text: "the guide" });
+  await readGuide($, "tenant:thunk-guide");
   const ran = await $.tool.call(builderCall("get_thunk", { thunkId: "T1" }));
   expect(ran.deny).toBeUndefined();
 });

@@ -1,18 +1,18 @@
 ---
 name: thunk-guide
 description: >-
-  How to build, analyze and explain thunks with the Thunk.AI FDA MCP (connected as
-  thunk-fda, formerly thunk-builder, Thunk.AI or another name): which help articles to
-  read before designing or editing a thunk, step AI instructions, schema, tools and
-  connections, running and testing work items, diagnosing a run, MCP export or chat apps;
-  the order to build in (steps and tool outlines first); opening the thunk in the
-  side-panel browser (the Claude desktop app's browser pane, or Codex's) so the user can
-  watch. Also analyzing a thunk, often a customer's production thunk you must not edit:
-  troubleshoot a work item or step, run a health check, or clean it up / upgrade it in a
-  mocked copy with tests and a .docx report. And explaining a thunk, or the platform
-  through one, as a guided tour in the browser pane. Use whenever you are about to build,
-  change, test, analyze, troubleshoot, review, debug or explain a thunk through the FDA
-  MCP.
+  Load before your first Thunk.AI FDA MCP tool call in a session. How to build, analyze
+  and explain thunks with the Thunk.AI FDA MCP (connected as thunk-fda, formerly
+  thunk-builder, Thunk.AI or another name): which help articles to read before designing
+  or editing a thunk, step AI instructions, schema, tools and connections, running and
+  testing work items, diagnosing a run, MCP export or chat apps; the order to build in
+  (steps and tool outlines first); opening the thunk in the side-panel browser (the Claude
+  desktop app's browser pane, or Codex's) so the user can watch. Also analyzing a thunk,
+  often a customer's production thunk you must not edit: troubleshoot a work item or step,
+  run a health check, or clean it up / upgrade it in a mocked copy with tests and a .docx
+  report. And explaining a thunk, or the platform through one, as a guided tour in the
+  browser pane. Use whenever you are about to build, change, test, analyze, troubleshoot,
+  review, debug or explain a thunk through the FDA MCP.
 ---
 
 <!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `build-thunks-with-the-builder-mcp`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
@@ -28,33 +28,33 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-444
+- Common instructions: lines 79-449
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
-  - Start a session first: lines 115-192
-  - More than one tenant: lines 193-202
-  - The FDA MCP informs; the browser pane shows: lines 203-213
-  - Open the thunk in the browser pane: lines 214-324
-  - Files: lines 325-355
-  - Offer numbered choices when you stop: lines 356-369
-  - Rules: lines 370-390
-  - Before finishing: lines 391-444
-- Build or change a thunk: lines 445-1302
-  - Keep the user in the loop while you build: lines 447-584
-  - Build order: lines 585-1079
-  - Read the design again, and edit only what you read: lines 1080-1111
-  - See what changed, and undo a change: lines 1112-1152
-  - Write readable directions and code: lines 1153-1302
-- Explain a thunk: lines 1303-1363
-- Troubleshoot or analyze a thunk: lines 1364-1375
-- Help articles for each task: lines 1376-1485
-  - Start here (first thunk in a session): lines 1378-1391
-  - Design the workflow: lines 1392-1406
-  - Write step AI instructions: lines 1407-1419
-  - Tools, connections and content: lines 1420-1437
-  - Kinds of thunk and how they are reached: lines 1438-1448
-  - Run and test: lines 1449-1467
-  - Diagnose a run: lines 1468-1485
+  - Start a session first: lines 115-197
+  - More than one tenant: lines 198-207
+  - The FDA MCP informs; the browser pane shows: lines 208-218
+  - Open the thunk in the browser pane: lines 219-329
+  - Files: lines 330-360
+  - Offer numbered choices when you stop: lines 361-374
+  - Rules: lines 375-395
+  - Before finishing: lines 396-449
+- Build or change a thunk: lines 450-1307
+  - Keep the user in the loop while you build: lines 452-589
+  - Build order: lines 590-1084
+  - Read the design again, and edit only what you read: lines 1085-1116
+  - See what changed, and undo a change: lines 1117-1157
+  - Write readable directions and code: lines 1158-1307
+- Explain a thunk: lines 1308-1368
+- Troubleshoot or analyze a thunk: lines 1369-1380
+- Help articles for each task: lines 1381-1490
+  - Start here (first thunk in a session): lines 1383-1396
+  - Design the workflow: lines 1397-1411
+  - Write step AI instructions: lines 1412-1424
+  - Tools, connections and content: lines 1425-1442
+  - Kinds of thunk and how they are reached: lines 1443-1453
+  - Run and test: lines 1454-1472
+  - Diagnose a run: lines 1473-1490
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -186,9 +186,14 @@ missing), `platform_gap` (Thunk.AI cannot do it), `platform_bug`, `docs`,
 user's answer or approval). Leave it out for `completed`.
 
 Record one intent per message, never one per sub-step. Write each
-`description` in your own words, with no secrets. The user's answer to a
-hand-back starts a new intent. Annotating changes nothing else: a work-log
-note still records the edits you make.
+`description` in your own words, with no secrets. Annotating changes nothing
+else: a work-log note still records the edits you make.
+
+The user's answer to a hand-back starts a new intent. Send
+`continuesPrevious: true` on its start, so the record shows it carries on
+the intent before it. Do the same for a follow-up on the same piece of work,
+such as a correction to what you just built. Leave it out when the message
+is a new request.
 
 ### More than one tenant
 
