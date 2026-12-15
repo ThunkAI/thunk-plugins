@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-395
   - Before finishing: lines 396-449
-- Build or change a thunk: lines 450-1307
-  - Keep the user in the loop while you build: lines 452-589
-  - Build order: lines 590-1084
-  - Read the design again, and edit only what you read: lines 1085-1116
-  - See what changed, and undo a change: lines 1117-1157
-  - Write readable directions and code: lines 1158-1307
-- Explain a thunk: lines 1308-1368
-- Troubleshoot or analyze a thunk: lines 1369-1380
-- Help articles for each task: lines 1381-1490
-  - Start here (first thunk in a session): lines 1383-1396
-  - Design the workflow: lines 1397-1411
-  - Write step AI instructions: lines 1412-1424
-  - Tools, connections and content: lines 1425-1442
-  - Kinds of thunk and how they are reached: lines 1443-1453
-  - Run and test: lines 1454-1472
-  - Diagnose a run: lines 1473-1490
+- Build or change a thunk: lines 450-1325
+  - Keep the user in the loop while you build: lines 452-603
+  - Build order: lines 604-1102
+  - Read the design again, and edit only what you read: lines 1103-1134
+  - See what changed, and undo a change: lines 1135-1175
+  - Write readable directions and code: lines 1176-1325
+- Explain a thunk: lines 1326-1386
+- Troubleshoot or analyze a thunk: lines 1387-1398
+- Help articles for each task: lines 1399-1508
+  - Start here (first thunk in a session): lines 1401-1414
+  - Design the workflow: lines 1415-1429
+  - Write step AI instructions: lines 1430-1442
+  - Tools, connections and content: lines 1443-1460
+  - Kinds of thunk and how they are reached: lines 1461-1471
+  - Run and test: lines 1472-1490
+  - Diagnose a run: lines 1491-1508
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -587,6 +587,20 @@ the user with nothing to read while you wait.
 - Give up after the step time limit (about five minutes of working time) and
   read `blocked` and the step history to see why.
 
+#### Poll a long call the way its reply says
+
+Some FDA MCP calls, such as running all of a custom tool's tests, take longer
+than about 20 seconds. Such a call returns a task with `status: "working"`
+and a `taskId` instead of the result, and keeps running. Its reply says which
+tool reads that task:
+
+- Poll the tool the reply names, with the `taskId` it returned. The general
+  task tool takes only the `taskId` and needs no thunk ID; a tool's own read
+  takes the thunk ID too.
+- Wait `pollIntervalMs` between reads, and post a status line while you wait.
+- Stop when `status` is `completed` (read `result`), `failed` (read `error`)
+  or `cancelled`. Don't start the call again while it is `working`.
+
 ### Build order
 
 **Open the Thunk.AI app beside the chat before you build.** Do this in the
@@ -862,7 +876,11 @@ For a new workflow or chat-app thunk:
      each the most specific type that fits ("Choosing a property type" in
      `schematized-state`): `NUMBER` for an amount or count,
      `CALENDAR_DATE` or `DATE` for a date, `YES_OR_NO` for a flag, `TEXT`
-     with an `enum` constraint for a fixed set of values, `FILE` or `IMAGE`
+     with an `enum` constraint for a fixed set of values (with
+     `constraints.enumColors` giving each value a color that fits its
+     meaning, one of gray, red, orange, yellow, green, teal, blue, indigo,
+     purple or pink, such as `{"Approved":"green","Rejected":"red"}`),
+     `FILE` or `IMAGE`
      for a document or picture (`file-and-image-property-types`),
      `REF` for a field that always shows another field's value
      (`constraints.refTargetName` is the property it points at;
