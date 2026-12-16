@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-395
   - Before finishing: lines 396-449
-- Build or change a thunk: lines 450-1325
-  - Keep the user in the loop while you build: lines 452-603
-  - Build order: lines 604-1102
-  - Read the design again, and edit only what you read: lines 1103-1134
-  - See what changed, and undo a change: lines 1135-1175
-  - Write readable directions and code: lines 1176-1325
-- Explain a thunk: lines 1326-1386
-- Troubleshoot or analyze a thunk: lines 1387-1398
-- Help articles for each task: lines 1399-1508
-  - Start here (first thunk in a session): lines 1401-1414
-  - Design the workflow: lines 1415-1429
-  - Write step AI instructions: lines 1430-1442
-  - Tools, connections and content: lines 1443-1460
-  - Kinds of thunk and how they are reached: lines 1461-1471
-  - Run and test: lines 1472-1490
-  - Diagnose a run: lines 1491-1508
+- Build or change a thunk: lines 450-1326
+  - Keep the user in the loop while you build: lines 452-610
+  - Build order: lines 611-1109
+  - Read the design again before you edit: lines 1110-1135
+  - See what changed, and undo a change: lines 1136-1176
+  - Write readable directions and code: lines 1177-1326
+- Explain a thunk: lines 1327-1387
+- Troubleshoot or analyze a thunk: lines 1388-1399
+- Help articles for each task: lines 1400-1509
+  - Start here (first thunk in a session): lines 1402-1415
+  - Design the workflow: lines 1416-1430
+  - Write step AI instructions: lines 1431-1443
+  - Tools, connections and content: lines 1444-1461
+  - Kinds of thunk and how they are reached: lines 1462-1472
+  - Run and test: lines 1473-1491
+  - Diagnose a run: lines 1492-1509
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -589,17 +589,24 @@ the user with nothing to read while you wait.
 
 #### Poll a long call the way its reply says
 
-Some FDA MCP calls, such as running all of a custom tool's tests, take longer
-than about 20 seconds. Such a call returns a task with `status: "working"`
-and a `taskId` instead of the result, and keeps running. Its reply says which
-tool reads that task:
+Some FDA MCP calls take longer than about 20 seconds: running all of a custom
+tool's tests, running test work items, regrading tests, a design review,
+creating or copying a thunk that is still initializing, or running one tool
+that is waiting on something outside, such as an approval. Such a call returns a
+task with `status: "working"` and a `taskId` instead of the result, and keeps
+running. Its reply names two tools that read that task:
 
-- Poll the tool the reply names, with the `taskId` it returned. The general
-  task tool takes only the `taskId` and needs no thunk ID; a tool's own read
-  takes the thunk ID too.
+- Poll the general task tool with the `taskId`. It needs no thunk ID. If your
+  tool list has no such tool, poll the other tool the reply names, the way the
+  reply says.
 - Wait `pollIntervalMs` between reads, and post a status line while you wait.
 - Stop when `status` is `completed` (read `result`), `failed` (read `error`)
   or `cancelled`. Don't start the call again while it is `working`.
+- `cancelled` with "A newer run replaced it." means a later run of the same
+  tests or review on the thunk took its place. Read that later run instead.
+- A tool run that is waiting on an approval stays `working` until someone
+  answers it, however long that takes. Keep polling, or tell the person what
+  the run is waiting for.
 
 ### Build order
 
@@ -1100,11 +1107,13 @@ when they work.
 When you change an existing thunk, apply the same idea: add any new steps and
 tool outlines first, then fill them in one at a time.
 
-### Read the design again, and edit only what you read
+### Read the design again before you edit
 
-A person in the app or another agent can change the thunk while you work.
-Pass back the versions you read, so that you re-read only what changed and do
-not overwrite someone else's edit.
+A person in the app or another agent can change the thunk while you work. An
+edit you make replaces whatever is there now, as an edit in the app does: the
+last change saved is the one that stays. So read again just before you change
+something, and pass back the version you read, so that you re-read only what
+changed.
 
 **Read again only what changed.** Reading the thunk's design returns
 `definitionVersion`. When you read the design again with the same choices
@@ -1117,20 +1126,12 @@ as test runs or row counts, come back on their own when they change, and so
 does the steps part when a step's `version` moves. If you pass different
 choices, or a `definitionVersion` that cannot be read, everything comes back.
 
-**Edit the step you read.** Each step you read has a `version`. When you
-update a step, send that number as `expectedVersion`. If someone changed a
-field that this change writes since you read it, this change is not saved;
-the other changes in the same request still run. Its result gives the step's
-`currentVersion`. Read the step again (see **Read again only what changed**),
-apply your change to what is there now, and send the new version. A change
-to other fields of the step does not stop your update. Without
-`expectedVersion`, your update replaces whatever is there now.
-
-The check covers what you set when you update a step and its settings:
-title, directions, statuses, inputs and outputs, model, and the schedule's
-query filter. Changes to a step's schedule, run and finish conditions,
-finish checks, whether it runs for test work items, and its tools are saved
-without the check, so read the step just before you make those.
+**Read a step just before you change it.** Nothing checks that a step is
+still as you read it, so an update made from an old read saves over a change
+someone made since. Read the step again (see **Read again only what
+changed**) just before you update it. This matters most when you change part
+of its directions: the text you find and replace must be the text that is
+there now.
 
 ### See what changed, and undo a change
 

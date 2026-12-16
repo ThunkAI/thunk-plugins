@@ -11,37 +11,37 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick the scenario first: lines 58-86
-- Common ground (all scenarios): lines 87-321
+- Common ground (all scenarios): lines 87-320
   - Target and window: lines 89-107
   - Record each intent: lines 108-115
-  - Read the design: lines 116-127
-  - Design checklist: lines 128-189
-  - Reading a run: lines 190-238
-  - Counting: lines 239-304
-  - When the cause is the platform: lines 305-321
-- Scenario A — Troubleshoot a specific problem: lines 322-363
-- Scenario B — Health check: lines 364-498
-  - B1. Operational metrics: lines 371-377
-  - B2. Stuck work: lines 378-389
-  - B3. Error rates and error diagnosis: lines 390-417
-  - B4. Result quality: lines 418-435
-  - B5. Design review: lines 436-444
-  - B6. Time analysis: lines 445-456
-  - B7. Cost: lines 457-464
-  - B8. Security: lines 465-477
-  - B9. Report: lines 478-498
-- Scenario C — Cleanup / review / upgrade: lines 499-822
-  - C1. Review: lines 511-524
-  - C2. Sort the findings, propose, then stop: lines 525-548
-  - C3. Mock the external effects: lines 549-607
-  - C4. Copy and swap in the mock: lines 608-643
-  - C5. Tests from real data: lines 644-673
-  - C6. Fix in the copy: lines 674-721
-  - C7. Run, grade, and compare models: lines 722-764
-  - C8. The pre-production checklist, hand over and clean up: lines 765-787
-  - C9. The report (required): lines 788-822
-- Rules: lines 823-835
-- The method articles: lines 836-844
+  - Read the design: lines 116-126
+  - Design checklist: lines 127-188
+  - Reading a run: lines 189-237
+  - Counting: lines 238-303
+  - When the cause is the platform: lines 304-320
+- Scenario A — Troubleshoot a specific problem: lines 321-362
+- Scenario B — Health check: lines 363-497
+  - B1. Operational metrics: lines 370-376
+  - B2. Stuck work: lines 377-388
+  - B3. Error rates and error diagnosis: lines 389-416
+  - B4. Result quality: lines 417-434
+  - B5. Design review: lines 435-443
+  - B6. Time analysis: lines 444-455
+  - B7. Cost: lines 456-463
+  - B8. Security: lines 464-476
+  - B9. Report: lines 477-497
+- Scenario C — Cleanup / review / upgrade: lines 498-821
+  - C1. Review: lines 510-523
+  - C2. Sort the findings, propose, then stop: lines 524-547
+  - C3. Mock the external effects: lines 548-606
+  - C4. Copy and swap in the mock: lines 607-642
+  - C5. Tests from real data: lines 643-672
+  - C6. Fix in the copy: lines 673-720
+  - C7. Run, grade, and compare models: lines 721-763
+  - C8. The pre-production checklist, hand over and clean up: lines 764-786
+  - C9. The report (required): lines 787-821
+- Rules: lines 822-834
+- The method articles: lines 835-843
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -120,10 +120,9 @@ usually too large to read inline — save it and slice it with
 `python3`/`jq`. For A read only what the problem step touches; for B and C
 read all of it with the **Design checklist**.
 When you read the design again with the same choices, pass the
-`definitionVersion` you got as `ifChangedSince`, and send each step's
-`version` as `expectedVersion` when you fix it
-(`build-thunks-with-the-builder-mcp`, **Read the design again, and edit only
-what you read**).
+`definitionVersion` you got as `ifChangedSince`, and read a step again just
+before you fix it (`build-thunks-with-the-builder-mcp`, **Read the design
+again before you edit**).
 
 ### Design checklist
 
