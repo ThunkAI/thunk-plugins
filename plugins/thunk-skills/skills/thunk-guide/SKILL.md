@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-395
   - Before finishing: lines 396-449
-- Build or change a thunk: lines 450-1326
+- Build or change a thunk: lines 450-1336
   - Keep the user in the loop while you build: lines 452-610
   - Build order: lines 611-1109
   - Read the design again before you edit: lines 1110-1135
   - See what changed, and undo a change: lines 1136-1176
-  - Write readable directions and code: lines 1177-1326
-- Explain a thunk: lines 1327-1387
-- Troubleshoot or analyze a thunk: lines 1388-1399
-- Help articles for each task: lines 1400-1509
-  - Start here (first thunk in a session): lines 1402-1415
-  - Design the workflow: lines 1416-1430
-  - Write step AI instructions: lines 1431-1443
-  - Tools, connections and content: lines 1444-1461
-  - Kinds of thunk and how they are reached: lines 1462-1472
-  - Run and test: lines 1473-1491
-  - Diagnose a run: lines 1492-1509
+  - Write readable directions and code: lines 1177-1336
+- Explain a thunk: lines 1337-1397
+- Troubleshoot or analyze a thunk: lines 1398-1409
+- Help articles for each task: lines 1410-1519
+  - Start here (first thunk in a session): lines 1412-1425
+  - Design the workflow: lines 1426-1440
+  - Write step AI instructions: lines 1441-1453
+  - Tools, connections and content: lines 1454-1471
+  - Kinds of thunk and how they are reached: lines 1472-1482
+  - Run and test: lines 1483-1501
+  - Diagnose a run: lines 1502-1519
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -1320,7 +1320,17 @@ or spreadsheet lookup. A new input field is required unless you set
 input, and the tool receives `null` when the caller leaves it out
 (`nullable` is for input fields only). Do not
 send both field operations in the same
-update, and do not mix a patch with `tool` or `codeEdits`. Read the
+update, and do not mix a patch with `tool` or `codeEdits`. To change
+several fields in one update, or to change a field's type or name, send
+`schemaFieldEdits` instead: a list of changes applied in order (`op`
+`add`, `remove`, `set` with a new `schema`, or `rename` with `newName`;
+`side` as above). Nothing is saved if one change is refused. Prefer
+`set` or `rename` to deleting and re-adding the tool or the field: the
+tool keeps its id and tests, a renamed field's Map I/O mappings on
+workflow steps and other AI tools move to the new name, and the update
+warns about every mapping a change affects, including one whose property
+no longer fits the field's new type. Send `guidanceEdits` in the same
+update when the instructions name the field. Read the
 current tool first, asking for the tool's definition with its
 implementation included.
 
