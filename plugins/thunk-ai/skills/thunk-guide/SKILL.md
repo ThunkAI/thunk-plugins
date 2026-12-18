@@ -28,7 +28,7 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-449
+- Common instructions: lines 79-457
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
   - Start a session first: lines 115-197
@@ -37,24 +37,24 @@ Contents (line numbers in this file):
   - Open the thunk in the browser pane: lines 219-329
   - Files: lines 330-360
   - Offer numbered choices when you stop: lines 361-374
-  - Rules: lines 375-395
-  - Before finishing: lines 396-449
-- Build or change a thunk: lines 450-1336
-  - Keep the user in the loop while you build: lines 452-610
-  - Build order: lines 611-1109
-  - Read the design again before you edit: lines 1110-1135
-  - See what changed, and undo a change: lines 1136-1176
-  - Write readable directions and code: lines 1177-1336
-- Explain a thunk: lines 1337-1397
-- Troubleshoot or analyze a thunk: lines 1398-1409
-- Help articles for each task: lines 1410-1519
-  - Start here (first thunk in a session): lines 1412-1425
-  - Design the workflow: lines 1426-1440
-  - Write step AI instructions: lines 1441-1453
-  - Tools, connections and content: lines 1454-1471
-  - Kinds of thunk and how they are reached: lines 1472-1482
-  - Run and test: lines 1483-1501
-  - Diagnose a run: lines 1502-1519
+  - Rules: lines 375-403
+  - Before finishing: lines 404-457
+- Build or change a thunk: lines 458-1365
+  - Keep the user in the loop while you build: lines 460-639
+  - Build order: lines 640-1138
+  - Read the design again before you edit: lines 1139-1164
+  - See what changed, and undo a change: lines 1165-1205
+  - Write readable directions and code: lines 1206-1365
+- Explain a thunk: lines 1366-1426
+- Troubleshoot or analyze a thunk: lines 1427-1438
+- Help articles for each task: lines 1439-1548
+  - Start here (first thunk in a session): lines 1441-1454
+  - Design the workflow: lines 1455-1469
+  - Write step AI instructions: lines 1470-1482
+  - Tools, connections and content: lines 1483-1500
+  - Kinds of thunk and how they are reached: lines 1501-1511
+  - Run and test: lines 1512-1530
+  - Diagnose a run: lines 1531-1548
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -374,6 +374,14 @@ done, the finish is `completed`.
 
 ### Rules
 
+- A step that is waiting for a person is that person's decision, not yours.
+  That covers finishing a step a person must finish, approving or rejecting
+  an action, answering the step's question, and replying in a work item's
+  conversation as its end user. When a work item stops at one, tell the user
+  what it is waiting for. For test work items, ask once per thunk in a
+  session whether you should act as the reviewer, as one of your numbered
+  choices when you stop (for example "Act as the reviewer for these test
+  items"). For a live work item, always ask, every time.
 - Never guess a slug. If one this guide names returns not-found, search the
   help center for its title instead. A new article becomes readable only after
   the next Thunk.AI release.
@@ -583,7 +591,10 @@ the user with nothing to read while you wait.
 - When you ran several test work items as one test run, read the test run
   every `pollIntervalMs` until it is `completed`, not the work items one by
   one. It shows each test's result for this run only (see **C7. Run, grade,
-  and compare models** in `analyze-a-thunk-with-the-builder-mcp`).
+  and compare models** in `analyze-a-thunk-with-the-builder-mcp`). While it
+  runs, it already lists the tests that finished, with their results, and
+  names the ones still running, so you can start on a failure, or cancel a
+  run that is clearly failing, before it ends.
 - Give up after the step time limit (about five minutes of working time) and
   read `blocked` and the step history to see why.
 
@@ -600,13 +611,31 @@ running. Its reply names two tools that read that task:
   tool list has no such tool, poll the other tool the reply names, the way the
   reply says.
 - Wait `pollIntervalMs` between reads, and post a status line while you wait.
-- Stop when `status` is `completed` (read `result`), `failed` (read `error`)
-  or `cancelled`. Don't start the call again while it is `working`.
+- Stop when `status` is `completed` or `cancelled`. Don't start the call
+  again while it is `working`.
+- When the general task tool reads `completed`, check `result.isError`
+  first. When it is `true`, the work failed: the reason is in
+  `result.error.message`. Tell the person it failed and why, and don't
+  report it as a success. Otherwise read the rest of `result`.
+- The other tool the reply names can still read `failed` for the same
+  work, with the reason in `error`.
 - `cancelled` with "A newer run replaced it." means a later run of the same
   tests or review on the thunk took its place. Read that later run instead.
 - A tool run that is waiting on an approval stays `working` until someone
   answers it, however long that takes. Keep polling, or tell the person what
   the run is waiting for.
+- To stop a regrade, a design review, a tool test run, a tool run or a test
+  run the person no longer wants, cancel its task with the general cancel tool and
+  the same `taskId`. Then keep polling: it reads `cancelled` once the work
+  has stopped, or `completed` if it finished first. A regrade stops before
+  the next work item, a design review before its next check, and a tool test
+  run before its next case. A tool run stops its code and web requests; a
+  call to an AI model or an MCP server that was already sent finishes, and
+  its answer is dropped. A test run stops each test work item in its
+  current step, and reads `working` for about three minutes while they
+  settle. Cancelling doesn't undo anything the tool already sent to another
+  system. A tool run that is waiting on an approval or a reply can't be
+  cancelled yet.
 
 ### Build order
 

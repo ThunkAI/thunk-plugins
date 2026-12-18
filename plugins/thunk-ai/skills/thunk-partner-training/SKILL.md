@@ -55,6 +55,7 @@ Each module ends with three to five questions under **Check**. Ask them one or t
 
 - Name every lab thunk `Lab <module number>: <what it is>` and put it in the `Partner training` folder.
 - Use Test Mode and mock or made-up data; never connect a lab to a real system of the partner's or a client's.
+- While Test Mode is on, every work item is a test work item. A step marked **Skip this step for test work items** is skipped for all of them, so an approval on that step never happens. Point this out when a lab has such a step.
 - Several labs build on earlier ones (module 3 builds from the module 2 brief; later modules change the module 3 thunk). If an earlier lab is missing, offer to build a small stand-in so the module can go on, and note it.
 - At the end of the course, offer to delete the lab thunks, or keep them for reference.
 

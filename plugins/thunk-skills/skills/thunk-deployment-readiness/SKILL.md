@@ -50,7 +50,7 @@ Work through the checklist group by group and record, for each line, one of: **M
 
 Give the user a readiness report before you change anything:
 
-- A one-line verdict: **Ready**, or **Not ready** with the number of lines not met. Any critical design review finding, such as **Test mode on**, makes it Not ready.
+- A one-line verdict: **Ready**, or **Not ready** with the number of lines not met. Any critical design review finding, such as **Test mode on**, makes it Not ready. When that finding names steps a person approves or finishes, say that those steps are skipped for every work item while Test Mode is on, so nobody approves them.
 - The checklist, group by group, each line with its status and, for Not met and Needs you, what you saw and what you propose. Use the checklist's own wording so the user can find each line in `move-a-thunk-into-production`.
 - Design review findings that are not on the checklist, under **Design**.
 

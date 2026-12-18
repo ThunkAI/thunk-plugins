@@ -2,7 +2,7 @@
   "mcpServers": {
     "thunk-fda-prod": {
       "type": "http",
-      "url": "https://postern.thunk.ai/api/builder/mcp"
+      "url": "https://postern.thunk.ai/api/builder/mcp?output_schemas=true"
     }
   }
 }

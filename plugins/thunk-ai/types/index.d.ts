@@ -9,8 +9,7 @@ export type Thunk = {
 // What the pane knows about the person's thunks: nothing yet (Claude has not listed them in
 // this or an earlier session), or the last unfiltered list Claude ran and when.
 export type Account =
-  | { kind: "unknown" }
-  | { kind: "ready"; thunks: Thunk[]; listedAt: number };
+  { kind: "unknown" } | { kind: "ready"; thunks: Thunk[]; listedAt: number };
 
 // The thunk the person is working on; the name when the pane knows it.
 export type CurrentThunk = { id: string; name?: string };

@@ -318,15 +318,13 @@ function listedThunks(
     return items
       .filter((item) => cleanId(item.thunkId))
       .slice(0, SHOWN)
-      .map(
-        (item): Thunk => ({
-          id: cleanId(item.thunkId) ?? "",
-          name: cleanName(item.name) ?? "Untitled thunk",
-          url: String(item.url),
-          phase: String(item.productionMode ?? ""),
-          folder: String(item.folderPath ?? "/"),
-        }),
-      );
+      .map((item): Thunk => ({
+        id: cleanId(item.thunkId) ?? "",
+        name: cleanName(item.name) ?? "Untitled thunk",
+        url: String(item.url),
+        phase: String(item.productionMode ?? ""),
+        folder: String(item.folderPath ?? "/"),
+      }));
   } catch {
     return undefined;
   }
@@ -481,8 +479,7 @@ export const register: Register = (on) => {
     const chipHidden = (await $.store.get("isChipHidden")) === true;
     await update($, isChipHidden, () => chipHidden);
     const cached = (await $.store.get("thunks")) as
-      | { thunks: Thunk[]; listedAt: number }
-      | undefined;
+      { thunks: Thunk[]; listedAt: number } | undefined;
     if (cached && Array.isArray(cached.thunks)) {
       await showThunks($, cached.thunks, cached.listedAt);
     }

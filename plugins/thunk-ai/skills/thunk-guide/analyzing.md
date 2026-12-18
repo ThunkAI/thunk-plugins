@@ -30,18 +30,18 @@ Contents (line numbers in this file):
   - B7. Cost: lines 456-463
   - B8. Security: lines 464-476
   - B9. Report: lines 477-497
-- Scenario C — Cleanup / review / upgrade: lines 498-821
+- Scenario C — Cleanup / review / upgrade: lines 498-827
   - C1. Review: lines 510-523
   - C2. Sort the findings, propose, then stop: lines 524-547
   - C3. Mock the external effects: lines 548-606
   - C4. Copy and swap in the mock: lines 607-642
   - C5. Tests from real data: lines 643-672
   - C6. Fix in the copy: lines 673-720
-  - C7. Run, grade, and compare models: lines 721-763
-  - C8. The pre-production checklist, hand over and clean up: lines 764-786
-  - C9. The report (required): lines 787-821
-- Rules: lines 822-834
-- The method articles: lines 835-843
+  - C7. Run, grade, and compare models: lines 721-769
+  - C8. The pre-production checklist, hand over and clean up: lines 770-792
+  - C9. The report (required): lines 793-827
+- Rules: lines 828-840
+- The method articles: lines 841-849
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -720,16 +720,22 @@ exists, then check the returned step.
 
 ### C7. Run, grade, and compare models
 
-- `skipForTestWorkItems` applies only to automated re-runs, not a test item's
-  first run, so a human-approval step still parks it: finish it with
-  a work-item step `finish`, or re-run from that step
-  (`fromStepTitle`) after fixing its condition.
+- `skipForTestWorkItems` skips the step for a test work item on any run,
+  first run included. While `treatAllRowsAsTest` is on, every work item is a
+  test work item, so the step is skipped for all of them, approvals included.
+  A human-approval step without the switch still parks a test item: finish it
+  with a work-item step `finish` when the user has asked you to act as the
+  reviewer (see **Rules** in `build-thunks-with-the-builder-mcp`), or re-run
+  from that step (`fromStepTitle`) after fixing its condition.
 - **Run a set of tests in one call:** start one test run with a `filter`
   (for example, the name contains "CORE"), or with `workItemIds`; it re-runs
   each matching test work item. Then read the test run every
   `pollIntervalMs` until it is `completed`: it returns one row per test with
   passed, failed (with the failing assertions and why) or did not finish
-  (with where it stopped). Don't re-run the tests one by one while it runs.
+  (with where it stopped). While it is still working, the rows that finished
+  are already there and the rest read running, so you can look into a
+  failure, or cancel the run, early. Don't re-run the tests one by one while
+  it runs.
 - Tests grade when the workflow finishes. Read results from the `Tests`
   property (a work-item query projection) or the work item's state. Count
   passes in **assertions**, not just items (e.g. 120 of 124 checks on 23
