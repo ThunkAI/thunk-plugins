@@ -33,10 +33,10 @@ Contents (line numbers in this file):
   - Benchmarks: lines 149-168
 - Blueprint: lines 169-190
 - Write the brief: lines 191-208
-- Hand off: lines 209-219
-- Show visuals: lines 220-263
-- Rules: lines 264-275
-- Public sources: lines 276-288
+- Hand off: lines 209-221
+- Show visuals: lines 222-265
+- Rules: lines 266-277
+- Public sources: lines 278-290
 
 This guide is for AI agents (such as Claude, Codex or Copilot) that help a **business leader** think through agentic AI automation for their organization: a head of operations, finance, HR, IT, quality, customer service or a line of business. The leader may know exactly what they want automated, or may only know that "we should be doing something with AI agents".
 
@@ -216,6 +216,8 @@ End the turn that delivers the brief by offering the next steps that fit the lea
 - **Share it internally first** with the process owner and IT, using the brief and its diagrams.
 
 Building the thunk, including any test data or stand-ins for the leader's systems, is part of that build, not something you do in this conversation.
+
+**When the leader asks to see their own cases run** before there is a thunk ("run this morning's three notices through it"), say that only a built thunk can run them. Offer the build: finish the brief, then the Forward Deployed Agent builds the thunk and runs those cases as test work items (**Build it now with the Forward Deployed Agent**, only when the FDA MCP's tools are available; otherwise the other choices). If you work one of their cases through a rule in this conversation to explain it, say first, in plain words, that this is your own working in this conversation, not a Thunk.AI run, and don't show its result as the thunk's.
 
 ## Show visuals
 

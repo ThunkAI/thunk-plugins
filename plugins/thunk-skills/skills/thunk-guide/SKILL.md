@@ -28,7 +28,7 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-457
+- Common instructions: lines 79-459
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
   - Start a session first: lines 115-197
@@ -38,23 +38,23 @@ Contents (line numbers in this file):
   - Files: lines 330-360
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
-  - Before finishing: lines 404-457
-- Build or change a thunk: lines 458-1365
-  - Keep the user in the loop while you build: lines 460-639
-  - Build order: lines 640-1138
-  - Read the design again before you edit: lines 1139-1164
-  - See what changed, and undo a change: lines 1165-1205
-  - Write readable directions and code: lines 1206-1365
-- Explain a thunk: lines 1366-1426
-- Troubleshoot or analyze a thunk: lines 1427-1438
-- Help articles for each task: lines 1439-1548
-  - Start here (first thunk in a session): lines 1441-1454
-  - Design the workflow: lines 1455-1469
-  - Write step AI instructions: lines 1470-1482
-  - Tools, connections and content: lines 1483-1500
-  - Kinds of thunk and how they are reached: lines 1501-1511
-  - Run and test: lines 1512-1530
-  - Diagnose a run: lines 1531-1548
+  - Before finishing: lines 404-459
+- Build or change a thunk: lines 460-1381
+  - Keep the user in the loop while you build: lines 462-644
+  - Build order: lines 645-1154
+  - Read the design again before you edit: lines 1155-1180
+  - See what changed, and undo a change: lines 1181-1221
+  - Write readable directions and code: lines 1222-1381
+- Explain a thunk: lines 1382-1442
+- Troubleshoot or analyze a thunk: lines 1443-1454
+- Help articles for each task: lines 1455-1564
+  - Start here (first thunk in a session): lines 1457-1470
+  - Design the workflow: lines 1471-1485
+  - Write step AI instructions: lines 1486-1498
+  - Tools, connections and content: lines 1499-1516
+  - Kinds of thunk and how they are reached: lines 1517-1527
+  - Run and test: lines 1528-1546
+  - Diagnose a run: lines 1547-1564
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -441,6 +441,8 @@ done, the finish is `completed`.
   another thunk (`content-folders`)?
 - Are the workflow's inputs and outputs marked (`interface` in the
   design), and does the form show the fields a case needs?
+- If the FDA MCP lets me write the README, does every thunk I built or
+  changed have one that still describes it?
 - Before I called the thunk ready for use, did I run the design review and
   fix, or tell the user about, what it found?
 - After the first result, did I offer the ways new cases can reach the
@@ -544,6 +546,9 @@ Thunk.AI, explain it in a few words.
     checked against it.
 
 #### Wait for a run
+
+To start, re-run or create several work items, do it in one call that
+takes them all, not one call per work item.
 
 Running or re-running a work item through the FDA MCP (or creating one
 that starts on its own) returns at once while the work item keeps running. Don't
@@ -1084,6 +1089,17 @@ For a new workflow or chat-app thunk:
    that file in one call, started in the same call. Keep the script and the
    file, so you can create the same work items again when you need to repeat
    a test.
+
+   **Write the README once the main path passes.** When the FDA MCP lets
+   you write the thunk's README, write it as soon as the first build passes
+   its tests, before you report the build done. Say what the thunk is for,
+   what a new work item brings in, how work flows through its steps, and
+   who acts at each one: the AI, a person who approves or replies, or
+   another system. Keep it high level, and link each part to its step or
+   tool with the links the design section `readme` lists, rather than
+   copying the definition. People read it on the thunk's How it works page.
+   When a later change alters what it describes, update it in the same
+   change.
 7. **Harden it when the design is nearly complete.** Once the main path
    passes and the steps and tools have stopped changing, add test work items
    for the edge and failure cases: the edge of the range, missing data, bad
