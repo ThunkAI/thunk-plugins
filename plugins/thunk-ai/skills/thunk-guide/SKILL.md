@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
   - Before finishing: lines 404-459
-- Build or change a thunk: lines 460-1381
-  - Keep the user in the loop while you build: lines 462-644
-  - Build order: lines 645-1154
-  - Read the design again before you edit: lines 1155-1180
-  - See what changed, and undo a change: lines 1181-1221
-  - Write readable directions and code: lines 1222-1381
-- Explain a thunk: lines 1382-1442
-- Troubleshoot or analyze a thunk: lines 1443-1454
-- Help articles for each task: lines 1455-1564
-  - Start here (first thunk in a session): lines 1457-1470
-  - Design the workflow: lines 1471-1485
-  - Write step AI instructions: lines 1486-1498
-  - Tools, connections and content: lines 1499-1516
-  - Kinds of thunk and how they are reached: lines 1517-1527
-  - Run and test: lines 1528-1546
-  - Diagnose a run: lines 1547-1564
+- Build or change a thunk: lines 460-1390
+  - Keep the user in the loop while you build: lines 462-651
+  - Build order: lines 652-1163
+  - Read the design again before you edit: lines 1164-1189
+  - See what changed, and undo a change: lines 1190-1230
+  - Write readable directions and code: lines 1231-1390
+- Explain a thunk: lines 1391-1451
+- Troubleshoot or analyze a thunk: lines 1452-1463
+- Help articles for each task: lines 1464-1573
+  - Start here (first thunk in a session): lines 1466-1479
+  - Design the workflow: lines 1480-1494
+  - Write step AI instructions: lines 1495-1507
+  - Tools, connections and content: lines 1508-1525
+  - Kinds of thunk and how they are reached: lines 1526-1536
+  - Run and test: lines 1537-1555
+  - Diagnose a run: lines 1556-1573
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -570,7 +570,9 @@ the user with nothing to read while you wait.
   as the new run's and return before the re-run has started.
 - Any wait of a set length is a fixed wait, however it is written: a sleep,
   a loop that runs until a clock time, or a background timer that wakes you
-  later. Don't use any of them for longer than about 20 seconds.
+  later. Don't use any of them for longer than about 20 seconds. Between
+  reads of a long call's task, wait its `pollIntervalMs` instead, at most 60
+  seconds (see **Poll a long call the way its reply says**).
 - Read the work item's state through the FDA MCP after every pause of
   up to about 20 seconds. Stop as soon as the work item finishes, fails, waits for a
   person (`stepCompletionApprovalRequired`, `waitingForConversationReply`),
@@ -615,7 +617,12 @@ running. Its reply names two tools that read that task:
 - Poll the general task tool with the `taskId`. It needs no thunk ID. If your
   tool list has no such tool, poll the other tool the reply names, the way the
   reply says.
-- Wait `pollIntervalMs` between reads, and post a status line while you wait.
+- Wait the reply's `pollIntervalMs` between reads, and never more than 60
+  seconds.
+- Wait in place, in the same turn, with a short sleep. Never wait with a
+  background timer or a scheduled wake-up, and never end your turn to come
+  back later: the call can sit finished for many minutes before you read it.
+- Read the task after every wait, and post a short status line.
 - Stop when `status` is `completed` or `cancelled`. Don't start the call
   again while it is `working`.
 - When the general task tool reads `completed`, check `result.isError`
@@ -952,9 +959,11 @@ For a new workflow or chat-app thunk:
      argument per property, with the same meaning and a matching type (a
      `NUMBER` property is a number argument, an `enum` is the same set of
      allowed values). The surest way to match is to type the argument
-     as a reference to the property (`x-thunk-ref`), so it takes the
-     property's type and allowed values and stays in step when they
-     change; prefer it for every argument a property holds, above all
+     as a reference to the property, so it takes the property's type and
+     allowed values and stays in step when they change. Write the
+     argument as `{"x-thunk-ref": {"name": "<property name>"}}`; saving
+     the tool warns when the name matches no property of the thunk.
+     Prefer it for every argument a property holds, above all
      an `enum`, number, date or object. If an argument carries a fact about the work item
      that no property holds, the work item never records it: add the
      property. The step's agent passes every argument unless you map
