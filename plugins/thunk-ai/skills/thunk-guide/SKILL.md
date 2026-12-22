@@ -28,7 +28,7 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-459
+- Common instructions: lines 79-477
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
   - Start a session first: lines 115-197
@@ -38,23 +38,23 @@ Contents (line numbers in this file):
   - Files: lines 330-360
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
-  - Before finishing: lines 404-459
-- Build or change a thunk: lines 460-1390
-  - Keep the user in the loop while you build: lines 462-651
-  - Build order: lines 652-1163
-  - Read the design again before you edit: lines 1164-1189
-  - See what changed, and undo a change: lines 1190-1230
-  - Write readable directions and code: lines 1231-1390
-- Explain a thunk: lines 1391-1451
-- Troubleshoot or analyze a thunk: lines 1452-1463
-- Help articles for each task: lines 1464-1573
-  - Start here (first thunk in a session): lines 1466-1479
-  - Design the workflow: lines 1480-1494
-  - Write step AI instructions: lines 1495-1507
-  - Tools, connections and content: lines 1508-1525
-  - Kinds of thunk and how they are reached: lines 1526-1536
-  - Run and test: lines 1537-1555
-  - Diagnose a run: lines 1556-1573
+  - Before finishing: lines 404-477
+- Build or change a thunk: lines 478-1568
+  - Keep the user in the loop while you build: lines 480-734
+  - Build order: lines 735-1298
+  - Read the design again before you edit: lines 1299-1324
+  - See what changed, and undo a change: lines 1325-1399
+  - Write readable directions and code: lines 1400-1568
+- Explain a thunk: lines 1569-1629
+- Troubleshoot or analyze a thunk: lines 1630-1641
+- Help articles for each task: lines 1642-1769
+  - Start here (first thunk in a session): lines 1644-1657
+  - Design the workflow: lines 1658-1672
+  - Write step AI instructions: lines 1673-1703
+  - Tools, connections and content: lines 1704-1721
+  - Kinds of thunk and how they are reached: lines 1722-1732
+  - Run and test: lines 1733-1751
+  - Diagnose a run: lines 1752-1769
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -414,6 +414,12 @@ done, the finish is `completed`.
 - Do the directions and AI tool instructions I wrote open with an objective
   and a numbered process, one action per item with its detail nested under
   it, and does each action that uses an earlier result name it?
+- Is any date or number worked out by the AI rather than by a tool? Due
+  dates, day counts between two dates, amounts computed from them,
+  comparisons with today and weekdays come from a code tool
+  (`how-custom-code-tools-work`, "Dates: `thunk.dates`").
+- Are the directions, AI tool instructions and property descriptions I wrote
+  free of text taken from a test case or the user's sample?
 - Is every code tool I wrote readable source, with no table of records in
   its code (reference data in a database table or a connection), no
   guessing at what free text means, and comments about the business rule
@@ -421,6 +427,11 @@ done, the finish is `completed`.
   belongs in a code tool")?
 - Is every value with several parts, on a property or a tool output, a
   Structure Type rather than `JSON_OBJECT`?
+- Is every output whose wording is mostly fixed, such as a letter or a
+  notice, drafted from a document template filled from properties, with
+  only the parts that need judgment left to an AI step?
+- Does each property have one step that writes it, with every later step
+  that only reads it binding it as an input and not as an output?
 - Does every value a step must record have a source it can reach (an input
   property, an enabled tool or a file), and do its directions agree with the
   output properties' descriptions (`how-to-write-effective-directions`,
@@ -443,8 +454,15 @@ done, the finish is `completed`.
   design), and does the form show the fields a case needs?
 - If the FDA MCP lets me write the README, does every thunk I built or
   changed have one that still describes it?
+- Does the thunk decide cases only by the rules the user gave, no stricter
+  than they wrote them and with no outcome they didn't give (such as
+  "Needs attorney judgment"), and did I ask them, rather than decide
+  myself, how unclear or missing inputs are handled and whether to add any
+  extra safeguard?
 - Before I called the thunk ready for use, did I run the design review and
   fix, or tell the user about, what it found?
+- If the user handles real cases, did I ask for two or three of them before
+  making any up, and run the first result on one they gave me?
 - After the first result, did I offer the ways new cases can reach the
   thunk, and show the one the user picked working in the app?
 - If I'm waiting for the user, did I end with numbered choices?
@@ -480,7 +498,37 @@ Thunk.AI, explain it in a few words.
    make, what you'll test it on, and roughly how long it will take ("about 5
    minutes"). Keep the task list in step with the work: mark each item done
    as you finish it, so the list moves at least every couple of minutes.
-3. **First result on one sample, before anything else.** The first goal is
+3. **Build only the rules the user gave you.** When the user states how
+   cases are decided, the steps, AI tools and code tools carry those rules
+   and no others. Don't add a rule of your own, such as "hold it when the
+   date is missing" or "fail an item when the transcript is unclear": a
+   rule they didn't give can turn a right outcome into a wrong one.
+   - **Keep each rule as strict as the user wrote it.** Carry their own
+     words into the step directions and AI tools, and don't add a
+     condition the rule doesn't state: if they ask for the company name,
+     don't require its full name; if they describe what the closing covers,
+     don't require exact words or a fixed order. A stricter reading fails
+     cases the user's rule passes. If you can't tell how strictly they mean
+     a rule, ask with the plan.
+   - **Use only the outcomes the user gave.** When their rules decide a
+     case, give it the outcome or label the rule names, such as the
+     deviation it calls for. Don't add an outcome of your own, such as
+     "Needs attorney judgment" or "Needs review", and don't propose a
+     middle ground the rules don't offer. If you think some cases need a
+     person, ask with the plan which ones.
+   - **Ask about unclear inputs before you build.** If a rule depends on a
+     value that can be read more than one way (a date such as 03/04/2026)
+     or may be missing (no date, no current salary), ask with the plan how
+     those cases should be decided. Build what they answer.
+   - **Offer a safeguard as a question.** If you think an extra check would
+     help, list it with the plan as a numbered choice ("Hold the change when
+     the start date is missing?"). Build it only when the user says yes.
+   - **Don't settle an unclear case yourself.** If one comes up that the
+     user's rules don't decide, don't write in a choice for them, such as
+     failing it, holding it or picking the stricter outcome "to be
+     conservative". Show the case, say what the thunk did with it, and ask
+     how to decide it.
+4. **First result on one sample, before anything else.** The first goal is
    one realistic sample through the main path, with its output shown to the
    user. Do these only after that first result is shown: mock thunks for
    systems the main path can do without (give it the sample data directly
@@ -489,28 +537,59 @@ Thunk.AI, explain it in a few words.
    rule takes priority over steps 2 and 6 of **Build order**: a mock of
    the user's ERP, ticketing system or HR system waits until the first
    result is shown.
-4. **Show the output itself.** When a run produces what the user came for
+
+   **Ask for their own cases before you make any up.** When the user
+   handles real cases (requests, tickets, invoices, deals), ask once, before
+   you build, for two or three of them, or a short description of each.
+   Make sample data up only if they have none at hand or would rather not
+   share. When they offer cases, or ask to see their own run, take them and
+   run one: don't run made-up cases first. If a case may hold sensitive
+   details, ask whether they are cleared to share it, or offer to strip
+   names and other identifying details. Don't refuse a case they offer.
+5. **Show the output itself.** When a run produces what the user came for
    (a memo, an email, a list of findings, a score with its evidence, a
    coaching note), paste it into your reply as text. Don't just report that
    it exists or that its checks passed. Lead with the output, then the pass
    or fail summary.
-5. **Never go quiet for long.** Post a one-line status in plain words at
+   - **Show a wrong run too.** When a run gets something wrong, show the
+     user that output and say what it got wrong before you change anything.
+     After the fix, quote the lines of the directions you changed next to
+     the new result. Don't show only the passing rerun.
+   - **Ask before you change what a rule means.** If your fix changes how
+     the user's rule is read, ask them first, and show the old and the new
+     reading. For example, the rule says a greeting must use the caller's
+     name, and the run failed a call that used only a first name. Writing
+     "a first name alone counts" into the directions changes the rule, so
+     ask. Rerun only after they agree.
+   - **Fix wording or format without asking.** A fix that keeps what the
+     rule means (clearer wording, a fixed output format) needs no question.
+     Still quote the changed lines with the new result.
+
+   If you worked a result out yourself in this conversation rather than a
+   thunk run producing it, say first, in plain words, next to the result,
+   that this is your own working in this conversation, not a Thunk.AI run,
+   and don't show it as the thunk's result. That includes output you wrote
+   because the FDA MCP couldn't return the thunk's own (for example a
+   report's AI-written summary). Say what the thunk's run produces instead
+   and where the user can see it in the app, such as the work item or the
+   report.
+6. **Never go quiet for long.** Post a one-line status in plain words at
    each milestone (thunk created, steps written, test running, result in),
    and at least every 60–90 seconds during long work. Write status lines for
    a business user: say "the test deal is running", not "rerunning the work
    item", "indexing" or "the contaminated item".
-6. **Don't end your turn on a wait.** "Still running", "I'll check back in a
+7. **Don't end your turn on a wait.** "Still running", "I'll check back in a
    minute" or "the test has started" is not a result. While a run is in
    progress, keep the turn going and check the run as **Wait for a run**
    says. End the turn on a result, a question, or a real blocker, said
    plainly.
-7. **Time-box each turn to about five minutes.** If a turn has run about
+8. **Time-box each turn to about five minutes.** If a turn has run about
    five minutes without a result for the user, stop adding to it. Show what
    exists now (the steps, any partial output), say in a line what's left and
    how long it will take, and end the turn with a choice: carry on, or
    change course. The user can't reply while your turn is running, so a long
    turn full of status lines still keeps them waiting.
-8. **After the first result, show the user how work will get in.** You ran
+9. **After the first result, show the user how work will get in.** You ran
    the sample through your own tools; the user will not. Once the first
    result is shown, tell them in a few plain lines the ways new cases can
    reach this thunk, then ask which they'd like to see working, as numbered
@@ -525,25 +604,29 @@ Thunk.AI, explain it in a few words.
    - **The thunk's AI agent:** asked in plain words, or on a schedule, to
      add cases, for example from a spreadsheet or a web search.
    - **Another system:** a webhook or the REST API.
-   - **An AI assistant such as Claude:** the thunk published as an MCP server
+   - **An AI assistant such as Claude:** it connects to the thunk's MCP
+     server and starts work items there, with nothing to publish
      (`publish-your-thunk-as-an-mcp-server-for-ai-agents`), or a hosted chat.
-9. **Then show that way working, in the app.** Run one sample through the
-   way they picked, and show them where they will click or what they will
-   send. When a step needs the user (attaching a file, sending an email),
-   ask them to try it with the sample and check the result together. Don't
-   call the thunk ready, or say "you can use the form", until one case has
-   come in that way.
-10. **Keep in the thunk what the user would otherwise paste every time.**
+10. **Then show that way working, in the app.** Run one sample through the
+    way they picked, and show them where they will click or what they will
+    send. When a step needs the user (attaching a file, sending an email),
+    ask them to try it with the sample and check the result together. Don't
+    call the thunk ready, or say "you can use the form", until one case has
+    come in that way.
+11. **Keep in the thunk what the user would otherwise paste every time.**
     Reference data a case needs but doesn't bring with it (stock levels, a
     schedule, a playbook, a price list) goes in a database table, or in a
     spreadsheet the user keeps, that the thunk reads, from the first build, so the user only sends the case
     itself.
-11. **Say what isn't built.** If part of the process the user described is
+12. **Say what isn't built.** If part of the process the user described is
     not in the thunk yet (sending the emails, reminders, chasing), say so
     plainly with the first result, and offer it as a next step.
-12. **Save the first good run as a test.** Once the user agrees a result is
-    right, keep it as a test work item (`copy_as_test`) so later changes are
-    checked against it.
+13. **Save the first good run as a test.** Once the user agrees a result is
+    right, keep it as a test work item (`copy_as_test`). After each later
+    change, re-run the test work items together as one test run and read
+    whether each passed (step 6 of **Build order**). Nothing re-runs them
+    when the thunk changes, so don't tell the user a later change is
+    checked on its own.
 
 #### Wait for a run
 
@@ -646,8 +729,8 @@ running. Its reply names two tools that read that task:
   its answer is dropped. A test run stops each test work item in its
   current step, and reads `working` for about three minutes while they
   settle. Cancelling doesn't undo anything the tool already sent to another
-  system. A tool run that is waiting on an approval or a reply can't be
-  cancelled yet.
+  system. Cancelling a tool run that is waiting on an approval or a reply
+  also cancels that wait.
 
 ### Build order
 
@@ -699,6 +782,24 @@ data or actions differ, keep the steps generic and select a module per work
 item with plug-in binding cases, chosen by a column an earlier step fills
 in. Present these as recommendations to the user, not requirements.
 
+**Draft fixed wording from a document template.** When most of an
+output's wording is the same on every work item, such as a decision
+letter, a welcome email or a supplier notice, use a document template
+from the first build; don't wait for a rerun to show the drift. An AI
+step that writes the whole text adds details the input doesn't hold and
+drops values it was meant to quote, even when its directions forbid it,
+and a check on the text can still pass it. Every rerun also rewords the
+whole text, so a change to one field changes the wording, the sign-off
+and the layout too. Put the fixed text in a document template, with a
+placeholder for each value that changes
+(`generate-documents-from-templates`, and
+`handlebars-templates-for-document-generation` for the placeholder
+syntax). Give each value its own property, and fill the template from
+those properties. Leave an AI step only the parts that need judgment,
+such as the reason for a decision, each recorded as its own property for
+the template to use. Outputs that really are free text, such as a
+summary or an explanation, stay with an AI step.
+
 The user is watching the thunk while you build, in the Thunk.AI app (in the
 side-panel browser, or from the link you gave). Build **skeleton first** (breadth first):
 make the shape of the whole thunk appear, then fill it in one step at a time.
@@ -713,18 +814,26 @@ them scattered among everything else the user owns. At the start of a
 project, choose one folder path for it, such as
 `/invoice-intake` or `/claims/fraud-review`, and tell the user which one.
 Use a short name for the project, not for the session or the date. Before
-choosing, list the user's thunks through the FDA MCP with `folderPath`
-set to `/` and `includeSubfolders` true to see the folders they already have,
-and reuse one that fits (each summary's `folderPath` shows where a thunk is
-filed). Then file **every** thunk you create for the project there: pass
+choosing, list the user's thunks through the FDA MCP with `foldersOnly` true
+and `access` set to `owned` to see the folders the user already has, with how
+many thunks each holds, and reuse one that fits. Then file **every** thunk you create for the project there: pass
 `folderPath` when you create or copy a thunk (a copy of a thunk the user owns
 otherwise stays in the source's folder, and a copy of someone else's lands
 at the top level). Mock services and test copies go in the same folder, or
 in a subfolder such as `/invoice-intake/mocks`. To file a thunk you didn't
-create there, or move one, set the thunk's folder path (`folderPath`); only
-the thunk's owner or an admin can move it, and the move is refused in
-Production. List the project's thunks with `folderPath` set to that path. A
-folder needs no creating: filing a thunk in it is enough.
+create there, or move one, set the thunk's folder path (`folderPath`) and
+change nothing else in the same request. Only the thunk's owner or an admin
+can move it, as in the Thunk.AI app; someone who can only read the thunk
+cannot. The owner or an admin needs no edit grant to move it, and can move a
+thunk in Production too, because a folder is where a thunk is filed, not part
+of its design. To move or rename a whole folder, move the folder itself
+rather than each thunk: every thunk in it and in the folders below it moves
+in one request, keeping the rest of its path. Thunks you are not the owner or
+an admin of stay where they are, and the answer lists them. Try the move
+first without making it (`dryRun`) when the new folder may already exist:
+moving onto an existing folder merges the two. List the project's thunks with
+`folderPath` set to that path. A folder needs no creating: filing a thunk in
+it is enough.
 
 **Work log for a unit of edits.** Before you change a thunk's definition
 (properties, steps, tools, connections, options, export, reports), begin a
@@ -954,7 +1063,16 @@ For a new workflow or chat-app thunk:
      only when no more specific type fits, and be able to say why. Don't pack several facts into one text
      property for a later step or tool to pick apart;
    - add the properties it reads and writes and bind them
-     on the step (`inputProperties` / `outputProperties`);
+     on the step (`inputProperties` / `outputProperties`). Give each
+     property one step that writes it, and list it under
+     `outputProperties` on that step only. A step that only reads a value
+     an earlier step recorded binds it as an input, not as an output. A
+     step that lists a property as an output may record it again, and
+     recording a list replaces the whole list unless the agent appends to
+     it, so a later step that rewrites the list can drop items the first
+     step found, for example when the later step runs again. When a later
+     step really must add to the value, say so in its directions and in
+     the property's description;
    - align each tool's input schema with the properties it reads: one
      argument per property, with the same meaning and a matching type (a
      `NUMBER` property is a number argument, an `enum` is the same set of
@@ -1046,6 +1164,11 @@ For a new workflow or chat-app thunk:
    for the reply), give each test work item a simulated user
    (`set_simulated_user`) so the run does not stop to
    wait for a person; read `test-a-conversation-with-a-simulated-user`.
+   Don't test a conversation by sending its turns yourself, one message
+   at a time, through the conversation tools: a turn can time out with
+   no reply, and the loop leaves no test to re-run. Use those tools to
+   try the chat by hand, or to test steps that read the End User's
+   External UID or email (`testEndUser` when you start the conversation).
    For a conversation the end user opens, give the simulated user an
    `initialMessage`: running the new test work item starts its
    conversation with it.
@@ -1054,6 +1177,16 @@ For a new workflow or chat-app thunk:
    holds a simulated user that replays the conversation. Re-running it
    replays the conversation in the same thread and replaces the recorded
    messages and outputs; to keep the original, use `copy_as_test` instead.
+   Email that a test work item sends is not delivered by default: the
+   thunk's **Test email** setting is Suppress, so no one receives it.
+   Reading the work item's conversation still shows the message, with a
+   delivery status that says it was not delivered. An email reached its
+   recipients only when the message has no delivery status. To let the
+   user read what was sent, ask them to set **Test email** to Redirect in
+   the thunk's **Test Settings**, with an address they read: the email
+   then goes only to that address, and the delivery status names it. Or
+   run a work item that is not a test. Testing a single step on its own
+   never sends email.
    A custom tool that takes a conversation is tested on its own as well:
    each of its test cases gives the Conversation input a fixture,
    `{ "kind": "toolTestConversation", "messages": [...], "simulation":
@@ -1086,7 +1219,9 @@ For a new workflow or chat-app thunk:
    the tests assert on readable. Tidy inputs
    pass tests that real ones fail (`building-a-test-plan`).
 
-   **Write the sample data yourself, into a file.** The FDA MCP has no tool
+   **Write the sample data yourself, into a file.** Test on the user's own
+   cases first when they have them (see **Keep the user in the loop while
+   you build**); this is for the data you make up. The FDA MCP has no tool
    that generates sample work items the way the app's AI-generated sample
    data option does. Read the thunk's work item properties from its
    definition. For more than a few work items, do not type every row into a
@@ -1228,6 +1363,40 @@ version you want back and write its values again with the usual tools for that
 part of the thunk. Stored field names can differ from the names the write tools
 take. Then check the result in the latest version.
 
+#### Copy a work-log note's changes to another thunk
+
+Users often keep more than one copy of a thunk, such as a Production thunk, a
+newer version and a test copy, and ask you to make a fix made in one copy in
+the others too. The FDA MCP has no tool that copies edits between thunks. Read
+what the note changed in the source thunk, then make the same edits in each
+target yourself:
+
+1. Read the source thunk's work log and find the note for the fix. Take its
+   `id`. A note that was begun collects the edits made through the FDA MCP in
+   the session that began it, while it was open. An added note collects none,
+   and neither do edits a person makes by hand in the app.
+2. Read the version history of each part of the source thunk the note may have
+   touched. A version that the note's edits wrote lists `worklog:<id>` in its
+   `changeTags`. The history is read one part at a time: the thunk's settings
+   and its README need no `entityId`, while each step, property, structure
+   type, custom tool and step schedule needs its own. Start from the parts the
+   note's title and description name.
+3. Ask for each tagged version to get a diff of every field that edit changed.
+   The diff is against the version before it, so read the whole chain of
+   tagged versions in order.
+4. Find what the note created. A new step, property, structure type or tool
+   writes no version when it is created, so it has no tagged version until a
+   later edit. Compare the two thunks' definitions to find the parts the source
+   has and the target lacks.
+5. In each target, begin a work-log note of its own that says which source note
+   it copies. Then make the same edits with the usual tools for each part.
+   Match parts by name, never by id: ids differ between thunks. When a name is
+   missing or renamed in the target, stop and ask the user rather than guess.
+6. Check each target's result in its latest version, and end its note.
+
+A version that is not tagged with the note was written outside it, so leave it
+out unless the user asks for it.
+
 ### Write readable directions and code
 
 The thunk's owners read and maintain what you write: step directions, an AI
@@ -1304,6 +1473,15 @@ showed the problem. Put that in the work-log note you began for the unit of
 edits (`thunk-work-log`). A reason that changes what the agent decides stays
 in the instructions, because it is part of the work ("Keep the history out
 of the instructions" in `how-to-write-effective-directions`).
+
+**Keep test cases out of the instructions.** Write directions, AI tool
+instructions and property descriptions from the user's own rules, in general
+words. Never copy text from a test case or the user's sample into them: a
+phrase, a name, an amount, a date or an example taken from it. Wording the
+user states as a rule is a rule, not test text. A test run on
+that same case then passes because the answer was handed over, and the user
+trusts a result the thunk did not earn. If a step needs a hint, word it
+generally and check it on a case it was not taken from.
 
 Write with how the agent runs in mind. Every agent run, a step's or a
 custom AI tool's, is a loop of tool calls (`how-an-ai-agent-ends-a-run`):
@@ -1497,7 +1675,25 @@ and steps, skip both.
 For long or tricky step instructions, or when you are unsure how to write
 them, read **`how-to-write-effective-directions`** before writing or rewriting
 them. It says what the platform already supplies (so you don't restate it)
-and gives the guidelines for the logic that is left. These go further:
+and gives the guidelines for the logic that is left.
+
+**Work out dates in a code tool.** Never ask a step's AI to work out a
+date: a due date, a count of business or calendar days between two dates,
+whether a date is past or within a few days of today, or the weekday of a
+date. The AI gets these wrong without an error. Give the step a code tool
+that works them out, using `thunk.dates` to parse dates and count days, and
+returns the results. Pass today's date to the tool as an input, because
+`thunk.dates` has no "today" helper (`how-custom-code-tools-work`, "Dates:
+`thunk.dates`"). When a count includes both the first and the last day,
+such as the days of an outage from the 1st to the 3rd (3 days), add 1 to
+`calendarDaysBetween`, which gives 2 for those dates. The directions then
+only use the results, such as "List the items whose Due Soon is Yes",
+never "work out which items are due within 5 business days". The same goes
+for any other arithmetic beyond something trivial, such as a day rate times
+a number of days: the tool returns the amount
+(`how-to-write-effective-directions`).
+
+These articles go further:
 
 | Slug | Why |
 | --- | --- |
@@ -1521,7 +1717,7 @@ and gives the guidelines for the logic that is left. These go further:
 | Save reports, set up the report automation (scheduled report emails / summaries), run a report (the design section `reports`) — saving reports is refused on Production unless the organization allows changes there; running a report works there | `how-to-save-a-report-from-your-work-items`, `send-reports-on-a-schedule-with-the-report-automation` |
 | Connections | `connections-to-business-applications`, `connecting-to-external-systems-and-tools`, `reuse-thunk-interfaces-and-plug-in-connections` |
 | Content folders and databases | `content-folders`, `custom-datasets` |
-| Documents, PDFs, spreadsheets | `working-with-documents-and-pdfs`, `working-with-spreadsheets`, `generate-documents-from-templates` |
+| Documents, PDFs, spreadsheets | `working-with-documents-and-pdfs`, `working-with-spreadsheets`, `generate-documents-from-templates`, `handlebars-templates-for-document-generation` |
 
 ### Kinds of thunk and how they are reached
 
@@ -1529,7 +1725,7 @@ and gives the guidelines for the logic that is left. These go further:
 | --- | --- |
 | Chat App (`kind:"chatApp"`) | `set-up-the-hosted-chat-ui-for-your-thunk`, `conversational-interface-via-a-rest-api` |
 | MCP server (`kind:"mcpServer"`) | `publish-your-thunk-as-an-mcp-server-for-ai-agents`, `modular-reuse-of-tools` |
-| Inbound requests: add, change or remove webhooks; change the email channel and who may send email to it; let a channel update existing work items instead of adding new ones | `inbound-requests`, `receive-requests-through-a-webhook-or-a-shared-form`, `send-requests-to-your-thunk-by-email` |
+| Inbound requests: add, change or remove webhooks; change the email channel and who may send email to it; let a channel update existing work items instead of adding new ones; turn a channel on or off | `inbound-requests`, `receive-requests-through-a-webhook-or-a-shared-form`, `send-requests-to-your-thunk-by-email` |
 | Copy a thunk | `how-to-copy-a-thunk` |
 | Delete a thunk you made, such as a copy or an experiment. It cannot be restored from the app. Ask the user before deleting a thunk you did not make in this session. The thunk must be on the user's allowed thunks by itself, not through a phase, and a thunk in Production is never deleted this way | `users-and-access-controls`, `control-what-forward-deployed-agents-can-do` |
 | Clean up or upgrade a live thunk in a copy, with stand-in tools | `improve-a-live-thunk-safely` |
