@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
   - Before finishing: lines 404-477
-- Build or change a thunk: lines 478-1568
+- Build or change a thunk: lines 478-1576
   - Keep the user in the loop while you build: lines 480-734
-  - Build order: lines 735-1298
-  - Read the design again before you edit: lines 1299-1324
-  - See what changed, and undo a change: lines 1325-1399
-  - Write readable directions and code: lines 1400-1568
-- Explain a thunk: lines 1569-1629
-- Troubleshoot or analyze a thunk: lines 1630-1641
-- Help articles for each task: lines 1642-1769
-  - Start here (first thunk in a session): lines 1644-1657
-  - Design the workflow: lines 1658-1672
-  - Write step AI instructions: lines 1673-1703
-  - Tools, connections and content: lines 1704-1721
-  - Kinds of thunk and how they are reached: lines 1722-1732
-  - Run and test: lines 1733-1751
-  - Diagnose a run: lines 1752-1769
+  - Build order: lines 735-1306
+  - Read the design again before you edit: lines 1307-1332
+  - See what changed, and undo a change: lines 1333-1407
+  - Write readable directions and code: lines 1408-1576
+- Explain a thunk: lines 1577-1637
+- Troubleshoot or analyze a thunk: lines 1638-1649
+- Help articles for each task: lines 1650-1777
+  - Start here (first thunk in a session): lines 1652-1665
+  - Design the workflow: lines 1666-1680
+  - Write step AI instructions: lines 1681-1711
+  - Tools, connections and content: lines 1712-1729
+  - Kinds of thunk and how they are reached: lines 1730-1740
+  - Run and test: lines 1741-1759
+  - Diagnose a run: lines 1760-1777
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -1004,7 +1004,15 @@ For a new workflow or chat-app thunk:
    Classifier tools are in preview and are not available on every account.
    When classifier is not offered, use an `ai` tool instead.
    Leave the output out of a later update to keep it; `{}` or `[]` clears
-   it. A `documentTemplate` or `spreadsheetLookup` tool's output is set by
+   it. When you run a code tool and the value its code returns does not fit its
+   declared output, the finished run's result has an `outputContract` with three
+   lists of field names: `missing` (declared but not returned, required or
+   not), `wrongType` (returned with a value the field's type does not accept)
+   and `undeclared` (returned but not declared). The run still succeeds, so
+   read it: fix the code or the declared output, and run the tool again until
+   it is gone. A run of several requests at once, a cached result, or a run that
+   waited on other long-running work has no `outputContract`, so its absence
+   there does not mean the output fits. A `documentTemplate` or `spreadsheetLookup` tool's output is set by
    its type, so you cannot declare one; the design still returns it, and an
    update that sends it back unchanged is accepted. The design returns each tool's `outputSchema`, `batchInvoke` and
    `batchConcurrency`, and with `includeToolImpl`, for an `ai` or `code`

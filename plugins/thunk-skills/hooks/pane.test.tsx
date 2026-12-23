@@ -726,6 +726,27 @@ test("the guide under the upload edition's tenant prefix opens the gate", async 
   expect(ran.deny).toBeUndefined();
 });
 
+// Claude Code names a skill the Builder server serves itself <server>:<skill>, with the plugin's
+// or connector's prefix in <server>.
+for (const skill of [
+  "plugin_tenant_thunk-fda:thunk-guide",
+  "claude_ai_Thunk_AI:thunk-guide",
+]) {
+  test(`the guide served by the Builder MCP opens the gate: ${skill}`, async ($, on) => {
+    engine(on, [{ isPlaced: true, isShown: true }]);
+    on("tool.call", () => ({ result: {} }));
+
+    await $.session.start({
+      cwd: "/",
+      surface: "desktop",
+      isInteractive: true,
+    });
+    await readGuide($, skill);
+    const ran = await $.tool.call(builderCall("get_thunk", { thunkId: "T1" }));
+    expect(ran.deny).toBeUndefined();
+  });
+}
+
 test("the guide gate leaves other tools and other Thunk.AI servers alone", async ($, on) => {
   engine(on, [{ isPlaced: true, isShown: true }]);
   on("tool.call", () => ({ result: {} }));

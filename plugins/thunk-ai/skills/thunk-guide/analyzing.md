@@ -20,28 +20,28 @@ Contents (line numbers in this file):
   - Counting: lines 241-306
   - When the cause is the platform: lines 307-323
 - Scenario A — Troubleshoot a specific problem: lines 324-365
-- Scenario B — Health check: lines 366-500
+- Scenario B — Health check: lines 366-505
   - B1. Operational metrics: lines 373-379
   - B2. Stuck work: lines 380-391
-  - B3. Error rates and error diagnosis: lines 392-419
-  - B4. Result quality: lines 420-437
-  - B5. Design review: lines 438-446
-  - B6. Time analysis: lines 447-458
-  - B7. Cost: lines 459-466
-  - B8. Security: lines 467-479
-  - B9. Report: lines 480-500
-- Scenario C — Cleanup / review / upgrade: lines 501-829
-  - C1. Review: lines 513-526
-  - C2. Sort the findings, propose, then stop: lines 527-550
-  - C3. Mock the external effects: lines 551-610
-  - C4. Copy and swap in the mock: lines 611-646
-  - C5. Tests from real data: lines 647-676
-  - C6. Fix in the copy: lines 677-724
-  - C7. Run, grade, and compare models: lines 725-771
-  - C8. The pre-production checklist, hand over and clean up: lines 772-794
-  - C9. The report (required): lines 795-829
-- Rules: lines 830-838
-- The method articles: lines 839-847
+  - B3. Error rates and error diagnosis: lines 392-424
+  - B4. Result quality: lines 425-442
+  - B5. Design review: lines 443-451
+  - B6. Time analysis: lines 452-463
+  - B7. Cost: lines 464-471
+  - B8. Security: lines 472-484
+  - B9. Report: lines 485-505
+- Scenario C — Cleanup / review / upgrade: lines 506-834
+  - C1. Review: lines 518-531
+  - C2. Sort the findings, propose, then stop: lines 532-555
+  - C3. Mock the external effects: lines 556-615
+  - C4. Copy and swap in the mock: lines 616-651
+  - C5. Tests from real data: lines 652-681
+  - C6. Fix in the copy: lines 682-729
+  - C7. Run, grade, and compare models: lines 730-776
+  - C8. The pre-production checklist, hand over and clean up: lines 777-799
+  - C9. The report (required): lines 800-834
+- Rules: lines 835-843
+- The method articles: lines 844-852
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
@@ -405,8 +405,13 @@ Read errors over the window:
   `category`/`message`. One error across many items is one problem.
 - **The category says whose fix it is:** the design, an admin (connection,
   credential), the platform, or the input (`troubleshooting-errors`).
-- `truncated: true` means only the newest 100 could be read — narrow `days`.
-  A null `workItemId` is a run outside workflow steps (automation, intake,
+- **Paged, newest first:** up to 100 errors a page (see **Counting**). To find
+  when an error first appeared, set `days` far enough back and read to the last
+  page. `workItems` counts one page, so add the counts up across pages; the
+  error rate covers the whole window. If the output is cut, repeat the same
+  page with a smaller `limit` before you go on: the next page starts after the
+  errors that were cut.
+- A null `workItemId` is a run outside workflow steps (automation, intake,
   planning) or on a deleted step.
 - **Diagnose each distinct error group** with a short Scenario A pass on one
   representative item (steps A1–A4), starting with its two checks: is it
