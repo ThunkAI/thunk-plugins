@@ -28,7 +28,7 @@ article per call, not the whole table.
 
 Contents (line numbers in this file):
 - Pick your path: lines 62-78
-- Common instructions: lines 79-477
+- Common instructions: lines 79-480
   - How to read an article: lines 83-97
   - The FDA MCP and its tools: lines 98-114
   - Start a session first: lines 115-197
@@ -38,23 +38,23 @@ Contents (line numbers in this file):
   - Files: lines 330-360
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
-  - Before finishing: lines 404-477
-- Build or change a thunk: lines 478-1576
-  - Keep the user in the loop while you build: lines 480-734
-  - Build order: lines 735-1306
-  - Read the design again before you edit: lines 1307-1332
-  - See what changed, and undo a change: lines 1333-1407
-  - Write readable directions and code: lines 1408-1576
-- Explain a thunk: lines 1577-1637
-- Troubleshoot or analyze a thunk: lines 1638-1649
-- Help articles for each task: lines 1650-1777
-  - Start here (first thunk in a session): lines 1652-1665
-  - Design the workflow: lines 1666-1680
-  - Write step AI instructions: lines 1681-1711
-  - Tools, connections and content: lines 1712-1729
-  - Kinds of thunk and how they are reached: lines 1730-1740
-  - Run and test: lines 1741-1759
-  - Diagnose a run: lines 1760-1777
+  - Before finishing: lines 404-480
+- Build or change a thunk: lines 481-1605
+  - Keep the user in the loop while you build: lines 483-737
+  - Build order: lines 738-1335
+  - Read the design again before you edit: lines 1336-1361
+  - See what changed, and undo a change: lines 1362-1436
+  - Write readable directions and code: lines 1437-1605
+- Explain a thunk: lines 1606-1666
+- Troubleshoot or analyze a thunk: lines 1667-1678
+- Help articles for each task: lines 1679-1806
+  - Start here (first thunk in a session): lines 1681-1694
+  - Design the workflow: lines 1695-1709
+  - Write step AI instructions: lines 1710-1740
+  - Tools, connections and content: lines 1741-1758
+  - Kinds of thunk and how they are reached: lines 1759-1769
+  - Run and test: lines 1770-1788
+  - Diagnose a run: lines 1789-1806
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -454,6 +454,9 @@ done, the finish is `completed`.
   design), and does the form show the fields a case needs?
 - If the FDA MCP lets me write the README, does every thunk I built or
   changed have one that still describes it?
+- If the FDA MCP lets me write the Spec, does every thunk I built have one
+  with the rules the user agreed to, did each change of behaviour start
+  there, and is every rule carried out by a step or tool?
 - Does the thunk decide cases only by the rules the user gave, no stricter
   than they wrote them and with no outcome they didn't give (such as
   "Needs attorney judgment"), and did I ask them, rather than decide
@@ -760,6 +763,32 @@ reusing one tab, and keeping the pane on the change you are making. In the
 Codex desktop app, follow `show-a-thunk-in-the-codex-desktop-app` instead.
 With no side-panel browser, give the app's link and follow **With no
 side-panel browser**.
+
+**Write the thunk's Spec before its first step.** This applies when the
+FDA MCP lets you write a thunk's Spec. The Spec is the page that says what
+the thunk should do: the user's operating procedure, their policies, and the
+rules you agreed with them. Once those become steps and tools, nothing else
+keeps them, and the next person or agent cannot tell a rule from an accident.
+
+- Write down what the user told you and what you agreed, before you build:
+  what the thunk should do, for whom and why; the rules; what is out of
+  scope; and what is still open. Send it with the call that creates the
+  thunk.
+- Start each rule on its own line with a short number (R1, R2), and give its
+  reason. Keep a rule's number when the rule changes, and never reuse the
+  number of one you removed.
+- Write rules the user gave or agreed to. Put your own guesses under open
+  questions and ask.
+- Say what should happen, not which step does it. That is the README's job.
+- The steps never read the Spec. Every rule still has to be in the
+  directions, code or settings of the step or tool that carries it out.
+
+**When you change what a thunk does, change its Spec first.** Read the
+Spec, change the rule, then change the steps and tools that carry it out,
+and name the rule in your work-log note. When you fix a thunk that does not do
+what its Spec says, leave the Spec as it is. Never rewrite the Spec just
+to match what was built: if the two differ and you don't know which is right,
+ask the user.
 
 **Build skeleton first, then test it right away.** Lay out the whole thunk
 early (its steps, and an outline of its tools), breadth first, then fill it
@@ -1333,8 +1362,8 @@ there now.
 ### See what changed, and undo a change
 
 Thunk.AI keeps earlier versions of a thunk's settings, its steps, properties,
-structure types, custom tools, step schedules and README. The thunk's Owner
-and Admins can read them with the FDA MCP's version history tool. It lists the
+structure types, custom tools, step schedules, README and Spec. The thunk's
+Owner and Admins can read them with the FDA MCP's version history tool. It lists the
 versions newest first and says who made each change, when, and which fields
 changed. Ask for one version to get its full
 content and a line-by-line diff against the version before it.
@@ -1366,7 +1395,7 @@ does not re-check everything a normal change would, such as a model that is no
 longer available or code that does not parse, so review the thunk's design
 afterwards.
 
-For the thunk's settings, properties, structure types and README, read the
+For the thunk's settings, properties, structure types, README and Spec, read the
 version you want back and write its values again with the usual tools for that
 part of the thunk. Stored field names can differ from the names the write tools
 take. Then check the result in the latest version.
@@ -1386,7 +1415,7 @@ target yourself:
 2. Read the version history of each part of the source thunk the note may have
    touched. A version that the note's edits wrote lists `worklog:<id>` in its
    `changeTags`. The history is read one part at a time: the thunk's settings
-   and its README need no `entityId`, while each step, property, structure
+   its README and its Spec need no `entityId`, while each step, property, structure
    type, custom tool and step schedule needs its own. Start from the parts the
    note's title and description name.
 3. Ask for each tagged version to get a diff of every field that edit changed.

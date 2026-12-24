@@ -18,9 +18,11 @@ Spec kinds (the "kind" field) and their fields:
              quadrants: [top-left, top-right, bottom-left, bottom-right] names; items: [{label,
              x, y, note?}] with x and y from 1 to 5. Items are numbered, with a key beside.
   blueprint  What we would build: one thunk. workItem; channels: [..]; steps: [{label, kind,
-             does?, when?, uses?: [connection]}] with kind ai, review, approval or human;
-             when ("the request names salary") marks a step that runs only for some work
-             items: it is drawn dashed, with "Only when ..." on it;
+             does?, when?, ends?, uses?: [connection]}] with kind ai, review, approval or
+             human; when ("the request names salary") marks a step that runs only for some
+             work items: it is drawn dashed, with "Only when ..." on it; ends ("Held for the
+             branch") marks a step after which a work item goes no further: it says so in the
+             step, and the arrow to the next step comes from the step before it;
              connections: [..]; state: [..] (the properties each work item holds); people:
              [{role, does}]; outputs?: [..].
   compare    Old way and new way. left/right: {title, items: [..], emphasis?}; the right column is
@@ -253,6 +255,41 @@ def crossings(drawn, pos, names):
     return out
 
 
+LINE_GAP = 4  # px: lines this close read as one line
+
+
+def shared_lines(a, b, pts, drawn):
+    """How many places a link from a to b would be mistaken for another link in drawn.
+
+    Links out of one step may share a line until they part, and links into one step once they
+    meet. Any other two links must not run along the same line, and may cross only in mid-line:
+    a crossing at a corner reads as a junction, so work seems to turn onto the other link."""
+    def segments(points):
+        return [(p, q) for p, q in zip(points, points[1:]) if p != q]
+
+    def within(v, lo_hi, slack):
+        return min(lo_hi) - slack <= v <= max(lo_hi) + slack
+    count = 0
+    for a2, b2, pts2 in drawn:
+        if a2 == a or b2 == b:
+            continue
+        for (x1, y1), (x2, y2) in segments(pts):
+            for (u1, v1), (u2, v2) in segments(pts2):
+                flat, flat2 = abs(y1 - y2) < 1, abs(v1 - v2) < 1
+                if flat == flat2:  # parallel: the same line, over a stretch both cover
+                    apart = abs(y1 - v1) if flat else abs(x1 - u1)
+                    p, q = ((x1, x2), (u1, u2)) if flat else ((y1, y2), (v1, v2))
+                    count += apart <= LINE_GAP and min(max(p), max(q)) - max(min(p), min(q)) > 0
+                else:  # they cross: at a corner of either, it reads as a junction
+                    cx, cy = (u1, y1) if flat else (x1, v1)
+                    if (within(cx, (x1, x2), LINE_GAP) and within(cy, (y1, y2), LINE_GAP)
+                            and within(cx, (u1, u2), LINE_GAP) and within(cy, (v1, v2), LINE_GAP)):
+                        corners = pts[1:-1] + pts2[1:-1]
+                        count += any(abs(cx - x) <= LINE_GAP and abs(cy - y) <= LINE_GAP
+                                     for x, y in corners)
+    return count
+
+
 MAX_LINK_LABEL = 72  # px of 12px text: two or three words
 
 
@@ -329,6 +366,9 @@ def draw_flow(spec):
             by += boxes[sid]["h"] + 10
     # Channels: just inside the top and bottom edge of every lane, where no box reaches.
     channels = sorted([lane_y[ln] + 8 for ln in lane_ids] + [lane_y[ln] + lane_h[ln] - 8 for ln in lane_ids])
+    # Each has a second line further from the edge, still clear of the boxes, for a link that
+    # would otherwise run along another one.
+    channels += [lane_y[ln] + 15 for ln in lane_ids] + [lane_y[ln] + lane_h[ln] - 15 for ln in lane_ids]
     # Links first, so boxes and labels sit on top of them.
     labels = []
     fan_out = {}  # forward links per step: where a step branches, a dot marks the split
@@ -349,7 +389,24 @@ def draw_flow(spec):
     def route(a, b, pts, dash=False):
         svg.poly(pts, dash=dash)
         drawn.append((a, b, pts))
-    for k, link in enumerate(spec.get("links", [])):
+
+    trunks = {}  # step -> the x where its forward links turn, so its branches share one trunk
+
+    def best(a, b, routes):
+        """The route that crosses no box and shares no line with another link, else the least bad;
+        among equals, the one listed first."""
+        names_ = {sid: sid for sid in pos}
+        return min(routes, key=lambda pts: (len(crossings([(a, b, pts)], pos, names_)),
+                                            shared_lines(a, b, pts, drawn)))
+
+    def fixed(link):
+        """Links with only one way to go come first, so the others can keep clear of them."""
+        ca, cb = boxes[link["from"]]["col"], boxes[link["to"]]["col"]
+        if cb == ca:
+            return True
+        (ax, ay, aw, ah), (bx, by_, _, bh) = pos[link["from"]], pos[link["to"]]
+        return cb > ca and abs(ay + ah / 2 - by_ - bh / 2) < 1 and clear_between(ax + aw, bx, ay + ah / 2)
+    for k, link in sorted(enumerate(spec.get("links", [])), key=lambda kl: not fixed(kl[1])):
         a, b = link["from"], link["to"]
         ax, ay, aw, ah = pos[a]
         bx, by_, bw, bh = pos[b]
@@ -359,26 +416,33 @@ def draw_flow(spec):
         if cb > ca:  # forward: out the right side, through the gaps, never across a box
             # Branches from one step share a trunk just right of it; each branch's label sits on
             # its own last stretch into its target, so no label is on a line it shares.
-            g1 = ax + aw + (16 if labelled else gap_x / 2)
+            turn = ax + aw + (16 if labelled else gap_x / 2)
+            turns = [turn, turn - 8, turn + 8]
+            if a in trunks:
+                turns.sort(key=lambda x: x != trunks[a])
             if abs(am - bm) < 1 and clear_between(ax + aw, bx, am):  # nothing in the way: straight
                 pts = [(ax + aw, am), (bx, bm)]
                 if label:  # near the target, unless another link joins this line before it
                     tw = (text_width(label, 12) + 10) / 2
                     labels.append((label, ax + aw + 14 + tw if fan_in[b] > 1 else bx - tw - 14, bm))
             elif cb == ca + 1:
-                pts = [(ax + aw, am), (g1, am), (g1, bm), (bx, bm)]
-                labels.append((label, (g1 + bx) / 2, bm))
+                pts = best(a, b, [[(ax + aw, am), (g, am), (g, bm), (bx, bm)] for g in turns])
+                labels.append((label, (pts[1][0] + bx) / 2, bm))
             else:
-                g2 = bx - 8 if labelled else bx - gap_x / 2
-                ch = min(channels, key=lambda cy: abs(cy - am) + abs(cy - bm))
-                pts = [(ax + aw, am), (g1, am), (g1, ch), (g2, ch), (g2, bm), (bx, bm)]
+                ends = [bx - 8, bx - 15] if labelled else [bx - gap_x / 2 + d for d in (0, 8, -8)]
+                near = sorted(channels, key=lambda cy: abs(cy - am) + abs(cy - bm))
+                pts = best(a, b, [[(ax + aw, am), (g, am), (g, cy), (e, cy), (e, bm), (bx, bm)]
+                                  for cy in near for g in turns for e in ends])
+                g2, ch = pts[3]
                 drops.setdefault((b, g2), []).append(ch)
                 if label:
                     labels.append((label, g2 - (text_width(label, 12) + 10) / 2 - 14, ch))
             route(a, b, pts)
+            if len(pts) > 2:
+                trunks.setdefault(a, pts[1][0])
             arrivals.setdefault(b, []).append(pts[-2][0])
             if fan_out[a] > 1 and len(pts) > 2:
-                svg.add(f'<circle cx="{g1:.1f}" cy="{am:.1f}" r="3.5" fill="{C["walnut"]}"/>')
+                svg.add(f'<circle cx="{pts[1][0]:.1f}" cy="{am:.1f}" r="3.5" fill="{C["walnut"]}"/>')
         elif cb == ca:  # same column: a straight arrow, down left of centre or up right of it
             lo, hi = min(ay, by_), max(ay + ah, by_ + bh)
             blocked = any(sid not in (a, b) and x == ax and lo < y < hi for sid, (x, y, w, h) in pos.items())
@@ -397,14 +461,21 @@ def draw_flow(spec):
                 labels.append((label, ax + aw / 2 + 14, (ay + by_ + bh) / 2))
         else:  # backward, a rework loop: out the bottom, along the lane's bottom edge, into the target
             # It leaves and enters 42px right of centre, clear of the same-column links (14px either side).
-            lane_bottom = lane_y[boxes[a]["lane"]] + lane_h[boxes[a]["lane"]] - 8 - 4 * (k % 2)
+            edge = lane_y[boxes[a]["lane"]] + lane_h[boxes[a]["lane"]]
             tx = bx + bw / 2 + 42
-            end = by_ + bh if by_ + bh <= lane_bottom else by_
-            route(a, b, [(ax + aw / 2 + 42, ay + ah), (ax + aw / 2 + 42, lane_bottom), (tx, lane_bottom), (tx, end)], dash=True)
+            pts = best(a, b, [[(ax + aw / 2 + 42, ay + ah), (ax + aw / 2 + 42, yb), (tx, yb),
+                               (tx, by_ + bh if by_ + bh <= yb else by_)]
+                              for yb in (edge - 8, edge - 13, edge - 18)])
+            lane_bottom = pts[1][1]
+            route(a, b, pts, dash=True)
             if label:  # by the target end, so it reads with the step the work goes back to
                 labels.append((label, tx + (text_width(label, 12) + 10) / 2 + 8, lane_bottom))
     names = {s["id"]: s.get("label", s["id"]) for s in steps}
     ADVICE.extend(crossings(drawn, pos, names))  # a safety net: the routing above should avoid them
+    for n, (a, b, pts) in enumerate(drawn):
+        if shared_lines(a, b, pts, drawn[:n]):
+            ADVICE.append(f"the link from {names[a]!r} to {names[b]!r} runs along or meets another link, "
+                          "so it is unclear which goes where; move a step to another column, or use fewer links")
     for (sid, x), heights in drops.items():  # links sharing one vertical stretch: a dot where each joins
         bm = pos[sid][1] + pos[sid][3] / 2
         for side in ([h for h in heights if h < bm], [h for h in heights if h > bm]):
@@ -528,6 +599,13 @@ def draw_blueprint(spec):
     for s in steps:
         if s.get("kind", "ai") not in STEP_KINDS:
             raise ValueError(f"step {s.get('label')!r} has kind {s.get('kind')!r}; use one of {', '.join(STEP_KINDS)}")
+    for s in steps[:-1]:  # without a condition, no work item would ever reach the next step
+        if s.get("ends") and not s.get("when"):
+            raise ValueError(f"step {s.get('label')!r} has ends but no when, so nothing reaches the steps after it; "
+                             "say when it runs, or make it the last step")
+    if len(steps) > 1 and steps[0].get("ends"):
+        ADVICE.append(f"the first step, {steps[0].get('label')!r}, ends the work item, so the arrow to the second "
+                      "step seems to come from it; put the step that checks for this first")
     channels = spec.get("channels", [])
     conns = spec.get("connections", [])
     state = spec.get("state", [])
@@ -564,6 +642,7 @@ def draw_blueprint(spec):
         lab = wrap(s.get("label", ""), 15, box_w - 24, 3, bold=True)
         when = wrap(only_when(s["when"]), 12, box_w - 24, 3, bold=True) if s.get("when") else []
         does = wrap(s.get("does", ""), 12, box_w - 24, 6) if s.get("does") else []
+        ends = wrap("Ends here: " + str(s["ends"]), 12, box_w - 24, 3, bold=True) if s.get("ends") else []
         chips, cx, rows = [], 0, 1
         for u in s.get("uses", []):
             w = min(text_width(u, 11) + 14, box_w - 24)
@@ -572,11 +651,12 @@ def draw_blueprint(spec):
             chips.append((u, cx, rows, w))
             cx += w + 5
         h = 44 + len(lab) * 18 + len(when) * 15 + len(does) * 15 + (rows * 21 + 6 if chips else 0)
-        return lab, when, does, chips, h
+        h += len(ends) * 15 + 6 if ends else 0
+        return lab, when, does, chips, ends, h
 
     sx0 = 40 + side_w + 50
     rows = [steps[i:i + per_row] for i in range(0, len(steps), per_row)]
-    heights = [max(layout(s)[4] for s in row) for row in rows]
+    heights = [max(layout(s)[-1] for s in row) for row in rows]
     body_top = y + 10
     svg.text(sx0, body_top - 2, f"The workflow plan: one work item = {spec.get('workItem', 'one request')}", 15, weight=600)
     ry = body_top + 14
@@ -585,7 +665,7 @@ def draw_blueprint(spec):
         for j, s in enumerate(row):
             x = sx0 + j * (box_w + gap)
             fill, tc, tag = STEP_KINDS[s.get("kind", "ai")]
-            lab, when, does, chips, _ = layout(s)
+            lab, when, does, chips, ends, _ = layout(s)
             svg.rect(x, ry, box_w, rh, fill, C["walnut"], rx=12, dash=bool(when), sw=2 if when else 1.5)
             svg.text(x + 12, ry + 20, f"{len(pos) + 1}  ·  {tag}", 12, tc, 600)
             ty = ry + 44
@@ -601,16 +681,26 @@ def draw_blueprint(spec):
                 cy = ty + (r - 1) * 21 - 4
                 svg.rect(x + 12 + cx, cy, w, 17, C["parchment"], C["walnut"], rx=8, sw=0.8)
                 svg.text(x + 12 + cx + w / 2, cy + 12.5, u if text_width(u, 11) + 14 <= w else u[:20] + "…", 11, anchor="middle")
+            for i, line in enumerate(ends):
+                svg.text(x + 12, ry + rh - 10 - (len(ends) - 1 - i) * 15, line, 12, tc, 600)
             pos.append((x, ry, box_w, rh))
         ry += rh + 40
     body_bottom = ry - 40
-    for a, b in zip(pos, pos[1:]):
-        ax, ay, aw, ah = a
-        bx, by, bw, bh = b
-        if by == ay:
+    for n in range(1, len(pos)):
+        before = n - 1  # the step whose work items go on to this one: not one that ends them
+        while before > 0 and steps[before].get("ends"):
+            before -= 1
+        ax, ay, aw, ah = pos[before]
+        bx, by, bw, bh = pos[n]
+        if before < n - 1 and by == ay:  # past the steps that end: under them, in the row's gap
+            # It comes in left of centre and runs higher than the arrow to the next row, which
+            # may leave the same box, so the two never touch.
+            low, into = ay + ah + 11, bx + bw / 2 - 50
+            svg.poly([(ax + aw / 2, ay + ah), (ax + aw / 2, low), (into, low), (into, by + bh)])
+        elif by == ay:
             svg.arrow(ax + aw, ay + ah / 2, bx, by + bh / 2)
         else:  # next row: down from the last box, back to the first
-            svg.poly([(ax + aw / 2, ay + ah), (ax + aw / 2, ay + ah + 20), (bx + bw / 2, ay + ah + 20), (bx + bw / 2, by)])
+            svg.poly([(ax + aw / 2, ay + ah), (ax + aw / 2, ay + ah + 24), (bx + bw / 2, ay + ah + 24), (bx + bw / 2, by)])
 
     def column(x, title, entries, fill):
         svg.text(x, body_top - 2, title, 15, weight=600)
@@ -660,7 +750,8 @@ def draw_blueprint(spec):
     desc = spec.get("description") or (
         f"A thunk for {spec.get('workItem', 'each request')}. Steps: "
         + "; ".join(f"{i + 1}. {s.get('label')} ({STEP_KINDS[s.get('kind', 'ai')][2]}"
-                    + (", o" + only_when(s["when"])[1:] if s.get("when") else "") + ")" for i, s in enumerate(steps))
+                    + (", o" + only_when(s["when"])[1:] if s.get("when") else "")
+                    + (f"; ends here: {s['ends']}" if s.get("ends") else "") + ")" for i, s in enumerate(steps))
         + (". Connections: " + ", ".join(conns) if conns else "") + ".")
     return svg.render(width, height, spec.get("title", "Blueprint"), desc)
 
@@ -874,8 +965,8 @@ CONCEPTS = {
             {"label": "Build and test", "items": [
                 "Real past cases become tests", "The Forward Deployed Agent builds the thunk",
                 "Run the tests until they pass"]},
-            {"label": "Prove it", "duration": "2-3 month POC", "items": [
-                "Review the design and the results", "Run with approval gates on", "Measure before and after"]},
+            {"label": "Prove it", "duration": "2-3 months", "items": [
+                "A proof of concept on real cases", "Review the design and the results", "Run with approval gates on", "Measure before and after"]},
             {"label": "Widen", "duration": "ongoing", "items": [
                 "Remove gates the evidence supports", "Publish to employees' agents",
                 "Reuse connections and tools in the next process"]},
