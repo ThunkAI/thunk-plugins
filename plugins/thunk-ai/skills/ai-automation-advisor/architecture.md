@@ -115,7 +115,7 @@ The single-tenant private instance of the Thunk.AI service differs from the publ
    5. PostgreSQL Compatible DB -> Amazon RDS (PostgreSQL)
    6. Redis Compatible KV Store -> Amazon ElastiCache (Redis)
    7. Load Balancer -> Elastic Load Balancing (ELB)
-3. The OpenAI GPT-4.o LLM is replaced by the Claude Sonnet LLM hosted on AWS Bedrock
+3. The OpenAI LLMs are replaced by the Claude Sonnet LLM hosted on AWS Bedrock
 4. The perimeter services originally hosted in CloudFlare are moved to AWS-equivalents.
 5. Third-party monitoring services are removed or replaced by AWS-internal monitoring services.
 6. The end-user authentication models allowed by the service are configured to whatever is allowed and appropriate in the customer's environment.

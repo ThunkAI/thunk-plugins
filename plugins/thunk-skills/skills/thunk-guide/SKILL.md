@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
   - Before finishing: lines 404-480
-- Build or change a thunk: lines 481-1605
-  - Keep the user in the loop while you build: lines 483-737
-  - Build order: lines 738-1335
-  - Read the design again before you edit: lines 1336-1361
-  - See what changed, and undo a change: lines 1362-1436
-  - Write readable directions and code: lines 1437-1605
-- Explain a thunk: lines 1606-1666
-- Troubleshoot or analyze a thunk: lines 1667-1678
-- Help articles for each task: lines 1679-1806
-  - Start here (first thunk in a session): lines 1681-1694
-  - Design the workflow: lines 1695-1709
-  - Write step AI instructions: lines 1710-1740
-  - Tools, connections and content: lines 1741-1758
-  - Kinds of thunk and how they are reached: lines 1759-1769
-  - Run and test: lines 1770-1788
-  - Diagnose a run: lines 1789-1806
+- Build or change a thunk: lines 481-1609
+  - Keep the user in the loop while you build: lines 483-738
+  - Build order: lines 739-1339
+  - Read the design again before you edit: lines 1340-1365
+  - See what changed, and undo a change: lines 1366-1440
+  - Write readable directions and code: lines 1441-1609
+- Explain a thunk: lines 1610-1670
+- Troubleshoot or analyze a thunk: lines 1671-1682
+- Help articles for each task: lines 1683-1810
+  - Start here (first thunk in a session): lines 1685-1698
+  - Design the workflow: lines 1699-1713
+  - Write step AI instructions: lines 1714-1744
+  - Tools, connections and content: lines 1745-1762
+  - Kinds of thunk and how they are reached: lines 1763-1773
+  - Run and test: lines 1774-1792
+  - Diagnose a run: lines 1793-1810
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -688,7 +688,8 @@ the user with nothing to read while you wait.
   runs, it already lists the tests that finished, with their results, and
   names the ones still running, so you can start on a failure, or cancel a
   run that is clearly failing, before it ends.
-- Give up after the step time limit (about five minutes of working time) and
+- Give up after the step time limit (about five minutes of working time
+  unless the thunk or step sets another) and
   read `blocked` and the step history to see why.
 
 #### Poll a long call the way its reply says
@@ -802,7 +803,10 @@ nearly finished design.
 In short: make each step a meaningful part of
 the business process, small enough to finish within the step time limit
 (by default, about five minutes of active working time per run,
-counting the model's work and its tool calls); give each step
+counting the model's work and its tool calls; for work that is one piece and
+needs longer, raise the step's `timeLimitMs` step setting, or the thunk's
+`stepTimeLimitMs` setting for every step, both in milliseconds and no higher
+than the maximum the admins allow); give each step
 only the tools it needs, and package a self-contained piece of AI work as a
 custom AI tool; put each external system behind its own MCP-server thunk
 with a business-level interface, reached through a plug-in connection; and

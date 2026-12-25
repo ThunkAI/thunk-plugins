@@ -31,20 +31,20 @@ Contents (line numbers in this file):
 - How to run the conversation: lines 86-103
 - Discover: lines 104-145
   - Show close scenarios: lines 136-145
-- Consult: lines 146-215
+- Consult: lines 146-216
   - Where agentic AI is: lines 150-156
   - The options: lines 157-168
   - What Thunk.AI recommends, and why: lines 169-178
-  - Benchmarks: lines 179-194
-  - What the AI costs to run: lines 195-209
-  - How to measure it: lines 210-215
-- Answer architecture questions: lines 216-236
-- Blueprint: lines 237-258
-- Write the brief: lines 259-284
-- Hand off: lines 285-297
-- Show visuals: lines 298-341
-- Rules: lines 342-353
-- Public sources: lines 354-368
+  - Benchmarks: lines 179-195
+  - What the AI costs to run: lines 196-210
+  - How to measure it: lines 211-216
+- Answer architecture questions: lines 217-237
+- Blueprint: lines 238-259
+- Write the brief: lines 260-285
+- Hand off: lines 286-298
+- Show visuals: lines 299-342
+- Rules: lines 343-354
+- Public sources: lines 355-369
 
 This guide is for AI agents (such as Claude, Codex or Copilot) that help a **business leader** think through agentic AI automation for their organization: a head of operations, finance, HR, IT, quality, customer service or a line of business, or the technical leader (a CIO, an architect, a head of security) who has to approve it. The leader may know exactly what they want automated, or may only know that "we should be doing something with AI agents".
 
@@ -188,6 +188,7 @@ Thunk.AI publishes benchmarks at www.thunk.ai/learn/benchmarks. In each, the sam
 | Field equipment maintenance (Dec 2026) | 50 cases | gpt-5.1 | Weighted score | 79.6 | 97.6 |
 | Invoice processing (Sept 2025) | about 100 real invoices | | Overall weighted fidelity | not run | 97.3% |
 
+- GPT-4.1 and gpt-5-mini have been retired since these runs. Quote the model as the one that was run, and don't suggest it for a new thunk.
 - In the IT benchmark, the model on its own took wrong automated actions on 14% of tickets and escalated 1%. In Thunk.AI it escalated 6% to a person and got 93 of the other 94 right. So 99% is the share of the tickets the AI handled itself: say that when you quote it.
 - The drug safety, AML and maintenance results are one run per setup. The page has more models for some benchmarks, and a customer service benchmark.
 - When the leader asks how the cases were graded or anything else the page does not say, say you don't know and point them to the page or the Thunk.AI team. Don't draw your own conclusions from the numbers.
