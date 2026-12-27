@@ -18,11 +18,16 @@ Spec kinds (the "kind" field) and their fields:
              quadrants: [top-left, top-right, bottom-left, bottom-right] names; items: [{label,
              x, y, note?}] with x and y from 1 to 5. Items are numbered, with a key beside.
   blueprint  What we would build: one thunk. workItem; channels: [..]; steps: [{label, kind,
-             does?, when?, ends?, uses?: [connection]}] with kind ai, review, approval or
-             human; when ("the request names salary") marks a step that runs only for some
-             work items: it is drawn dashed, with "Only when ..." on it; ends ("Held for the
-             branch") marks a step after which a work item goes no further: it says so in the
-             step, and the arrow to the next step comes from the step before it;
+             does?, when?, or?, and?, rejected?, ends?, uses?: [connection]}] with kind ai,
+             review, approval or human; when ("the request names salary") marks a step that
+             runs only for some work items: it is drawn dashed, with "Only when ..." on it.
+             or: true makes a step an alternative to the one before it, and and: true makes it
+             run at the same time: they share a column, headed "One of these" or "All of
+             these". Among alternatives at most one has no when; it reads "Otherwise".
+             rejected ("Returned to the requester with the reason") draws the path out of a
+             step where a person or a rule can say no; ends ("Held for the branch") marks a
+             step after which a work item goes no further: it says so in the step, and the
+             arrow to the next step comes from the step before it;
              connections: [..]; state: [..] (the properties each work item holds); people:
              [{role, does}]; outputs?: [..].
   compare    Old way and new way. left/right: {title, items: [..], emphasis?}; the right column is
@@ -293,6 +298,32 @@ def shared_lines(a, b, pts, drawn):
 MAX_LINK_LABEL = 72  # px of 12px text: two or three words
 
 
+def label_spot(label, x, y, own, others, boxes):
+    """Where to centre a link label: (x, y), or a clearer point on the link it names.
+
+    own is that link's points, others the other links' points, boxes the rectangles the label
+    must not cover (steps and the labels already placed). A label hiding a line that is not
+    its own makes the reader follow the wrong link."""
+    half = (text_width(label, 12) + 10) / 2
+
+    def covered(cx, cy):
+        left, right, top, bottom = cx - half, cx + half, cy - 9, cy + 8
+        lines = sum(
+            left < max(x1, x2) and min(x1, x2) < right and top < max(y1, y2) and min(y1, y2) < bottom
+            for pts in others for (x1, y1), (x2, y2) in zip(pts, pts[1:]))
+        return lines + 2 * sum(left < bx + bw and bx < right and top < by + bh and by < bottom
+                               for bx, by, bw, bh in boxes)
+    spots = [(x, y)]
+    for (x1, y1), (x2, y2) in zip(own, own[1:]):
+        length = abs(x2 - x1) + abs(y2 - y1)
+        for step in range(12, int(length) - 11, 6):
+            cx, cy = x1 + (x2 - x1) * step / length, y1 + (y2 - y1) * step / length
+            # On a flat stretch the whole label must stay on it, or it reads as a neighbour's.
+            if abs(y2 - y1) >= 1 or min(x1, x2) + half <= cx <= max(x1, x2) - half:
+                spots.append((cx, cy))
+    return min(spots, key=lambda p: (covered(*p), abs(p[0] - x) + abs(p[1] - y)))
+
+
 def draw_flow(spec):
     lanes = need(spec, "lanes", "flow")
     steps = need(spec, "steps", "flow")
@@ -413,6 +444,7 @@ def draw_flow(spec):
         am, bm = ay + ah / 2, by_ + bh / 2
         ca, cb = boxes[a]["col"], boxes[b]["col"]
         label = link_labels.get(k)
+        labelled_before = len(labels)
         if cb > ca:  # forward: out the right side, through the gaps, never across a box
             # Branches from one step share a trunk just right of it; each branch's label sits on
             # its own last stretch into its target, so no label is on a line it shares.
@@ -470,6 +502,8 @@ def draw_flow(spec):
             route(a, b, pts, dash=True)
             if label:  # by the target end, so it reads with the step the work goes back to
                 labels.append((label, tx + (text_width(label, 12) + 10) / 2 + 8, lane_bottom))
+        for i in range(labelled_before, len(labels)):
+            labels[i] = (*labels[i], drawn[-1][2])
     names = {s["id"]: s.get("label", s["id"]) for s in steps}
     ADVICE.extend(crossings(drawn, pos, names))  # a safety net: the routing above should avoid them
     for n, (a, b, pts) in enumerate(drawn):
@@ -498,9 +532,14 @@ def draw_flow(spec):
         svg.lines(x + w / 2, by + 22, b["lab"], 14, tc, 600 if b["mark"] in ("ai", "pain") else 400)
         for i, line in enumerate(b["note"]):
             svg.text(x + w / 2, by + 22 + len(b["lab"]) * 17.5 + i * 15, line, 12, tc, anchor="middle", italic=True)
-    for label, lx, ly in labels:
+    placed = []  # the rectangles of the labels drawn so far
+    for label, lx, ly, own in labels:
         if label:
+            lx, ly = label_spot(label, lx, ly, own, [pts for _, _, pts in drawn if pts is not own],
+                                list(pos.values()) + placed)
             svg.tag(lx, ly, label)
+            w = text_width(label, 12) + 10
+            placed.append((lx - w / 2, ly - 9, w, 17))
     used = [MARKS[m][::2] for m in ("ai", "human", "system", "wait", "pain")
             if any(b["mark"] == m for b in boxes.values())]
     height = height_body + 16
@@ -599,11 +638,42 @@ def draw_blueprint(spec):
     for s in steps:
         if s.get("kind", "ai") not in STEP_KINDS:
             raise ValueError(f"step {s.get('label')!r} has kind {s.get('kind')!r}; use one of {', '.join(STEP_KINDS)}")
-    for s in steps[:-1]:  # without a condition, no work item would ever reach the next step
-        if s.get("ends") and not s.get("when"):
-            raise ValueError(f"step {s.get('label')!r} has ends but no when, so nothing reaches the steps after it; "
-                             "say when it runs, or make it the last step")
-    if len(steps) > 1 and steps[0].get("ends"):
+    # Each column of the drawing holds one step, or several that are either/or ("or") or run at
+    # the same time ("and").
+    columns = []  # [(None | "or" | "and", [step indexes])]
+    for i, step in enumerate(steps):
+        how = "or" if step.get("or") else "and" if step.get("and") else None
+        if not how:
+            columns.append((None, [i]))
+            continue
+        if step.get("or") and step.get("and"):
+            raise ValueError(f"step {step.get('label')!r} has both or and and; use one")
+        if not columns:
+            raise ValueError(f"the first step, {step.get('label')!r}, has {how}, but there is no step before it")
+        before, members = columns[-1]
+        if before not in (None, how):
+            raise ValueError(f"step {step.get('label')!r} has {how}, but the steps before it are joined with {before}")
+        columns[-1] = (how, members + [i])
+    for how, members in columns:
+        if how == "and" and len({bool(steps[i].get("ends")) for i in members}) > 1:
+            raise ValueError(f"the steps that run together with {steps[members[0]].get('label')!r} must all have "
+                             "ends or none: work cannot both stop and go on")
+        if how == "or" and sum(not steps[i].get("when") for i in members) > 1:
+            raise ValueError(f"of the either/or steps with {steps[members[0]].get('label')!r}, only one may "
+                             "have no when (it is drawn as Otherwise); say when the others run")
+
+    def stops(members):
+        return all(steps[i].get("ends") for i in members)
+
+    def always(how, members):
+        """True when every work item runs one of this column's ending steps."""
+        unconditional = [not steps[i].get("when") for i in members]
+        return stops(members) and any(unconditional)
+    for how, members in columns[:-1]:  # otherwise no work item would ever reach the next step
+        if always(how, members):
+            raise ValueError(f"step {steps[members[0]].get('label')!r} has ends but no when, so nothing reaches "
+                             "the steps after it; say when it runs, or make it the last step")
+    if len(columns) > 1 and stops(columns[0][1]):
         ADVICE.append(f"the first step, {steps[0].get('label')!r}, ends the work item, so the arrow to the second "
                       "step seems to come from it; put the step that checks for this first")
     channels = spec.get("channels", [])
@@ -615,8 +685,9 @@ def draw_blueprint(spec):
         for u in s.get("uses", []):
             if u not in conns:
                 raise ValueError(f"step {s.get('label')!r} uses {u!r}, which is not in connections")
-    per_row = min(4, len(steps))
+    per_row = min(4, len(columns))
     box_w, gap = 178, 40
+    reject_x = 56  # a rejection box starts here, right of where arrows pass under its step
     side_w = 190
     inner = per_row * box_w + (per_row - 1) * gap
     width = 40 + side_w + 50 + inner + 50 + side_w + 40
@@ -637,10 +708,11 @@ def draw_blueprint(spec):
             px += w + 12
         y += 52
 
-    def layout(s):
+    def layout(s, how):
         """The parts of a step box, top to bottom, and its height."""
         lab = wrap(s.get("label", ""), 15, box_w - 24, 3, bold=True)
-        when = wrap(only_when(s["when"]), 12, box_w - 24, 3, bold=True) if s.get("when") else []
+        cond = only_when(s["when"]) if s.get("when") else "Otherwise" if how == "or" else ""
+        when = wrap(cond, 12, box_w - 24, 3, bold=True) if cond else []
         does = wrap(s.get("does", ""), 12, box_w - 24, 6) if s.get("does") else []
         ends = wrap("Ends here: " + str(s["ends"]), 12, box_w - 24, 3, bold=True) if s.get("ends") else []
         chips, cx, rows = [], 0, 1
@@ -652,55 +724,107 @@ def draw_blueprint(spec):
             cx += w + 5
         h = 44 + len(lab) * 18 + len(when) * 15 + len(does) * 15 + (rows * 21 + 6 if chips else 0)
         h += len(ends) * 15 + 6 if ends else 0
-        return lab, when, does, chips, ends, h
+        # A person rejects; an AI step or a task just may not succeed.
+        lead = "If rejected: " if s.get("kind") in ("review", "approval") else "If it fails: "
+        no = wrap(lead + str(s["rejected"]), 12, box_w - reject_x - 16, 6) if s.get("rejected") else []
+        return lab, when, does, chips, ends, h, no, len(no) * 15 + 12
+
+    def stack_height(how, members):
+        total = 0
+        for i in members:
+            parts = layout(steps[i], how)
+            total += parts[5] + (16 + parts[7] if parts[6] else 0) + 10
+        return total - 10 + (26 if how else 0)  # a frame's heading and padding
+
+    def draw_step(i, number, how, x, y, h):
+        step = steps[i]
+        fill, tc, tag = STEP_KINDS[step.get("kind", "ai")]
+        lab, when, does, chips, ends, _, no, no_h = layout(step, how)
+        dash = bool(when)
+        svg.rect(x, y, box_w, h, fill, C["walnut"], rx=12, dash=dash, sw=2 if dash else 1.5)
+        svg.text(x + 12, y + 20, f"{number}  ·  {tag}", 12, tc, 600)
+        ty = y + 44
+        svg.lines(x + 12, ty, lab, 15, tc, 600, "start", 1.2)
+        ty += len(lab) * 18
+        for line in when:
+            svg.text(x + 12, ty, line, 12, tc, 600, italic=True)
+            ty += 15
+        for line in does:
+            svg.text(x + 12, ty, line, 12, tc, italic=True)
+            ty += 15
+        for u, cx, r, w in chips:  # the connections this step uses, as small tags
+            cy = ty + (r - 1) * 21 - 4
+            svg.rect(x + 12 + cx, cy, w, 17, C["parchment"], C["walnut"], rx=8, sw=0.8)
+            svg.text(x + 12 + cx + w / 2, cy + 12.5, u if text_width(u, 11) + 14 <= w else u[:20] + "…", 11, anchor="middle")
+        for n, line in enumerate(ends):
+            svg.text(x + 12, y + h - 10 - (len(ends) - 1 - n) * 15, line, 12, tc, 600)
+        if no:  # the rejection path: down out of the step into what happens instead
+            top = y + h + 16
+            svg.poly([(x + reject_x + 20, y + h), (x + reject_x + 20, top)])
+            svg.rect(x + reject_x, top, box_w - reject_x, no_h, C["white"], C["copper"], rx=8, sw=2)
+            for n, line in enumerate(no):
+                svg.text(x + reject_x + 8, top + 17 + n * 15, line, 12, C["ink"])
 
     sx0 = 40 + side_w + 50
-    rows = [steps[i:i + per_row] for i in range(0, len(steps), per_row)]
-    heights = [max(layout(s)[-1] for s in row) for row in rows]
+    rows = [columns[i:i + per_row] for i in range(0, len(columns), per_row)]
+    heights = [max(stack_height(*col) for col in row) for row in rows]
     body_top = y + 10
-    svg.text(sx0, body_top - 2, f"The workflow plan: one work item = {spec.get('workItem', 'one request')}", 15, weight=600)
+    svg.text(sx0, body_top - 2, f"The thunk's steps: one work item = {spec.get('workItem', 'one request')}", 15, weight=600)
     ry = body_top + 14
-    pos = []
+    pos = []  # per column: (x, y, w, h) of what arrows join, whether it leaves from the side, its row's bottom
+    number = 0
     for row, rh in zip(rows, heights):
-        for j, s in enumerate(row):
+        for j, (how, members) in enumerate(row):
             x = sx0 + j * (box_w + gap)
-            fill, tc, tag = STEP_KINDS[s.get("kind", "ai")]
-            lab, when, does, chips, ends, _ = layout(s)
-            svg.rect(x, ry, box_w, rh, fill, C["walnut"], rx=12, dash=bool(when), sw=2 if when else 1.5)
-            svg.text(x + 12, ry + 20, f"{len(pos) + 1}  ·  {tag}", 12, tc, 600)
-            ty = ry + 44
-            svg.lines(x + 12, ty, lab, 15, tc, 600, "start", 1.2)
-            ty += len(lab) * 18
-            for line in when:
-                svg.text(x + 12, ty, line, 12, tc, 600, italic=True)
-                ty += 15
-            for line in does:
-                svg.text(x + 12, ty, line, 12, tc, italic=True)
-                ty += 15
-            for u, cx, r, w in chips:  # the connections this step uses, as small tags
-                cy = ty + (r - 1) * 21 - 4
-                svg.rect(x + 12 + cx, cy, w, 17, C["parchment"], C["walnut"], rx=8, sw=0.8)
-                svg.text(x + 12 + cx + w / 2, cy + 12.5, u if text_width(u, 11) + 14 <= w else u[:20] + "…", 11, anchor="middle")
-            for i, line in enumerate(ends):
-                svg.text(x + 12, ry + rh - 10 - (len(ends) - 1 - i) * 15, line, 12, tc, 600)
-            pos.append((x, ry, box_w, rh))
-        ry += rh + 40
-    body_bottom = ry - 40
-    for n in range(1, len(pos)):
-        before = n - 1  # the step whose work items go on to this one: not one that ends them
-        while before > 0 and steps[before].get("ends"):
+            number += 1
+            if how:  # a frame holds the steps, and arrows join the frame
+                fh = stack_height(how, members)
+                svg.rect(x - 7, ry, box_w + 14, fh + 6, "none", C["walnut"], rx=14, dash=how == "or", sw=1)
+                svg.text(x, ry + 15, "One of these" if how == "or" else "All of these", 12, C["walnut"], 600)
+                cy = ry + 26
+                for k, i in enumerate(members):
+                    h = layout(steps[i], how)[5]
+                    draw_step(i, f"{number}{chr(ord('a') + k)}", how, x, cy, h)
+                    no = layout(steps[i], how)
+                    cy += h + (16 + no[7] if no[6] else 0) + 10
+                pos.append(((x - 7, ry, box_w + 14, fh + 6), True, ry + rh + 6, ry + 26 + 30))
+            else:
+                i = members[0]
+                parts = layout(steps[i], how)
+                # A plain step is as tall as the row's other plain steps, so their arrows line up.
+                h = parts[5] if parts[6] else max(layout(steps[c[1][0]], None)[5] for c in row
+                                                    if not c[0] and not steps[c[1][0]].get("rejected"))
+                draw_step(i, number, how, x, ry, h)
+                pos.append(((x, ry, box_w, h), bool(parts[6]), ry + rh + 6, ry + 30))
+        ry += rh + 46
+    body_bottom = ry - 46
+    lowest = body_bottom + (6 if any(how for how, _ in rows[-1]) else 0)  # a frame reaches a little lower
+    for n in range(1, len(columns)):
+        before = n - 1  # the column whose work items go on to this one: not one that ends them
+        while before > 0 and stops(columns[before][1]):
             before -= 1
-        ax, ay, aw, ah = pos[before]
-        bx, by, bw, bh = pos[n]
-        if before < n - 1 and by == ay:  # past the steps that end: under them, in the row's gap
+        (ax, ay, aw, ah), side, a_bottom, a_mid = pos[before]
+        (bx, by, bw, bh), _, b_bottom, b_mid = pos[n]
+        same_row = before // per_row == n // per_row
+        # Where an arrow may run down past what is under the column: its own bottom edge when
+        # nothing is there, else the gap to its right.
+        down = [(ax + aw, a_mid), (ax + aw + 9, a_mid)] if side else [(ax + aw / 2, ay + ah)]
+        dx = down[-1][0]
+        if same_row and before == n - 1:
+            y_at = min(a_mid, b_mid)
+            svg.arrow(ax + aw, y_at, bx, y_at)
+        elif same_row:  # past the columns that end: under them, in the row's gap
             # It comes in left of centre and runs higher than the arrow to the next row, which
             # may leave the same box, so the two never touch.
-            low, into = ay + ah + 11, bx + bw / 2 - 50
-            svg.poly([(ax + aw / 2, ay + ah), (ax + aw / 2, low), (into, low), (into, by + bh)])
-        elif by == ay:
-            svg.arrow(ax + aw, ay + ah / 2, bx, by + bh / 2)
-        else:  # next row: down from the last box, back to the first
-            svg.poly([(ax + aw / 2, ay + ah), (ax + aw / 2, ay + ah + 24), (bx + bw / 2, ay + ah + 24), (bx + bw / 2, by)])
+            low, into = a_bottom + 11, bx + min(39, bw / 2)
+            lowest = max(lowest, low)
+            svg.poly(down + [(dx, low), (into, low), (into, by + bh)])
+        elif n // per_row - before // per_row > 1:  # past a whole row: down the right margin
+            margin, above = sx0 + inner + 20, by - 22
+            svg.poly(down + [(dx, a_bottom + 24), (margin, a_bottom + 24), (margin, above),
+                             (bx + bw / 2, above), (bx + bw / 2, by)])
+        else:  # next row: down from the last column, back to the first
+            svg.poly(down + [(dx, a_bottom + 24), (bx + bw / 2, a_bottom + 24), (bx + bw / 2, by)])
 
     def column(x, title, entries, fill):
         svg.text(x, body_top - 2, title, 15, weight=600)
@@ -718,17 +842,17 @@ def draw_blueprint(spec):
     chan_pos, chan_bottom = column(40, "Work comes in", channels or ["A request"], C["white"])
     conn_bottom = column(sx0 + inner + 50, "Connections", conns, C["parchment"])[1] if conns else body_top
     if pos:
-        fx, fy, fw, fh = pos[0]
+        (fx, fy, fw, fh), _, _, first_mid = pos[0]
         for (cx, cy, cw, ch) in chan_pos.values():
-            svg.arrow(cx + cw, cy + ch / 2, fx, fy + fh / 2)
-    bottom = max(body_bottom, chan_bottom, conn_bottom) + 20
+            svg.arrow(cx + cw, cy + ch / 2, fx, first_mid)
+    bottom = max(lowest, chan_bottom, conn_bottom) + 20
     if outputs:
         for line in wrap("Results: " + "; ".join(outputs), 14, width - sx0 - 40, 3, bold=True):
             svg.text(sx0, bottom + 6, line, 14, C["blue"], 600)
             bottom += 20
         bottom += 8
     if state:
-        svg.text(40, bottom + 10, "Each work item holds (workflow state):", 15, weight=600)
+        svg.text(40, bottom + 10, "Kept for each work item:", 15, weight=600)
         x, y2 = 40, bottom + 26
         for prop in state:
             w = text_width(prop, 13) + 22
@@ -741,17 +865,27 @@ def draw_blueprint(spec):
         bottom = y2 + 30
     kinds = [k for k in ("ai", "review", "approval", "human") if any(s.get("kind", "ai") == k for s in steps)]
     entries = [(STEP_KINDS[k][0], STEP_KINDS[k][2]) for k in kinds]
-    if any(s.get("when") for s in steps):
+    if any(s.get("when") for s in steps) or any(how == "or" for how, _ in columns):
         entries.append((C["white"], "Dashed: only for some work items"))
     if conns:
         entries.append((C["parchment"], "Connection"))
     legend(svg, 40, bottom + 26, entries)
     height = bottom + 50
+    def told(i, number):
+        step = steps[i]
+        return (f"{number}. {step.get('label')} ({STEP_KINDS[step.get('kind', 'ai')][2]}"
+                + (", o" + only_when(step["when"])[1:] if step.get("when") else "")
+                + (f"; ends here: {step['ends']}" if step.get("ends") else "")
+                + (f"; if rejected: {step['rejected']}" if step.get("rejected") else "") + ")")
+    said = []
+    for n, (how, members) in enumerate(columns, 1):
+        if how:
+            said.append((" or " if how == "or" else " and at the same time ").join(
+                told(i, f"{n}{chr(ord('a') + k)}") for k, i in enumerate(members)))
+        else:
+            said.append(told(members[0], n))
     desc = spec.get("description") or (
-        f"A thunk for {spec.get('workItem', 'each request')}. Steps: "
-        + "; ".join(f"{i + 1}. {s.get('label')} ({STEP_KINDS[s.get('kind', 'ai')][2]}"
-                    + (", o" + only_when(s["when"])[1:] if s.get("when") else "")
-                    + (f"; ends here: {s['ends']}" if s.get("ends") else "") + ")" for i, s in enumerate(steps))
+        f"A thunk for {spec.get('workItem', 'each request')}. Steps: " + "; ".join(said)
         + (". Connections: " + ", ".join(conns) if conns else "") + ".")
     return svg.render(width, height, spec.get("title", "Blueprint"), desc)
 
