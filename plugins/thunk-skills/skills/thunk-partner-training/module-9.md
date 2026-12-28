@@ -19,7 +19,7 @@ About 1 hour.
 ### Lab
 
 1. With the partner, write a one-page proof-of-concept plan for the module 2 process: scope, the baseline to measure first, the measures (reliability on tests, share sent to people, cycle time, cost per case), the length, who decides, and what happens on success.
-2. Role play: you are the client's head of IT security. Ask four hard questions (where data is kept, what the AI can do on its own, who can change the thunk, what happens when a model is retired). The partner answers from the help articles. Give feedback.
+2. Before the role play, the partner finds out which deployment the client has and where its AI models are hosted (`thunk-ai-deployment-options`, `supported-ai-models-and-what-happens-when-they-change`). Then the role play: you are the client's head of IT security. Ask four hard questions (where data is kept, what the AI can do on its own, who can change the thunk, what happens when a model is retired). The partner answers from the help articles. Give feedback.
 3. List with the partner what the client's process owner must be able to do on their own after hand-over, and how they will learn it.
 
 ### Check

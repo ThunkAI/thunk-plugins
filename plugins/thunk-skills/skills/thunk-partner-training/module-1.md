@@ -18,10 +18,11 @@ About 1 hour.
 
 ### Lab
 
-1. Open the Sample **Process My Team's Expense Receipts** (list the Samples), in the browser pane if your host has one.
-2. Walk the partner through its design: each step, the properties it reads and writes, the tools it may call.
-3. Pick one of its finished work items and follow it step by step: its state, and each step's history. Ask the partner to predict what each step will do before you show it.
-4. Ask the partner to point at the place where a person reviews the result, and at the place where the AI could get it wrong.
+1. List the Samples and pick one with the partner that is close to their clients' work. Prefer one that does not depend on documents in its content folders.
+2. Copy it into the lab folder as `Lab 1: <Sample name>` (`how-to-copy-a-thunk`). Before running anything, turn on Test Mode in the copy, since a Sample's steps may send email, and check its data retention: if it deletes finished work items at once, raise the period in the copy, so the work item you run is not deleted. If it uses content folders, check that they arrived with their files.
+3. Open it in the browser pane if your host has one, and walk the partner through its design: each step, the properties it reads and writes, the tools it may call.
+4. Run one work item with made-up input and follow it step by step: its state, and each step's history. Ask the partner to predict what each step will do before you show it.
+5. Ask the partner to point at the place where a person reviews the result, and at the place where the AI could get it wrong.
 
 ### Check
 

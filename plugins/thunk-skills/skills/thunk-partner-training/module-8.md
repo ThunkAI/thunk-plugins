@@ -19,7 +19,7 @@ About 1.5 hours.
 ### Lab
 
 1. Run the deployment readiness check on `Lab 3`, following `check-deployment-readiness-with-the-fda-mcp`. Go through the report line by line with the partner.
-2. Fix two lines the partner picks. Leave the thunk in Testing: never move a lab thunk to Production.
+2. Fix two lines the partner picks. Leave the thunk in the phase it is in: never move a lab thunk to Production.
 3. Read the cost and time of the test runs and ask the partner to estimate the monthly cost for the volume in their module 2 brief.
 
 ### Check

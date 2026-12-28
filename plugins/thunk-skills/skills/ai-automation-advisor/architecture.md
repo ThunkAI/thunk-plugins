@@ -242,7 +242,7 @@ Source: [Access to Enterprise Data](https://info.thunk.ai/en/articles/10517902-a
 | Units of work that move through the Workflow Plan | Work items |
 | Documents the agent searches by meaning | Content folders (help article `content-folders`) |
 | A table of values the workflow looks up or updates exactly | A table in one of the thunk's databases |
-| Reference data that people keep in a spreadsheet | A Spreadsheet Lookup tool (help article `how-to-build-a-spreadsheet-lookup-tool`) |
+| Reference data that people keep in a spreadsheet | A table imported from it (see **Start from a spreadsheet**). When the spreadsheet must stay the system of record, a Spreadsheet Lookup tool (help article `how-to-build-a-spreadsheet-lookup-tool`) that reads it in place |
 | A record that already lives in another system | A connection (help article `connecting-to-external-systems-and-tools`) to that system |
 
 Before writing a lookup table into a custom code tool, or into AI instructions, put it in a table. The values stay editable without changing code, and every step uses the same copy.
