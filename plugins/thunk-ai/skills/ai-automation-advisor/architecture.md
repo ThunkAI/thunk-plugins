@@ -298,7 +298,7 @@ A write that must follow a rule, such as a refund whose amount is computed from 
 The CRM example in Reuse thunk interfaces and plug-in connections (help article `reuse-thunk-interfaces-and-plug-in-connections`) shows the whole pattern:
 
 1. Define an interface for the CRM tools the workflow needs, such as `find_account` and `get_account`, each with inputs and an output.
-2. Build an MCP server thunk from the interface. Its tools start with the right names and inputs, and you write their implementations, against a mock spreadsheet or the real CRM.
+2. Build an MCP server thunk from the interface. Its tools start with the right names and inputs, and you write their implementations, against made-up records in a database table or against the real CRM. See "Replace the live tools with stand-ins" in Improve a live thunk safely (help article `improve-a-live-thunk-safely`).
 3. On the workflow thunk, add a plug-in connection named `CRM` that requires the interface, and bind it to that server. The workflow's agent calls `find_account_crm` and `get_account_crm`.
 4. Later, bind `CRM` to a different implementation (the production CRM, or an adapter in front of a third-party server). The steps and their directions stay the same.
 

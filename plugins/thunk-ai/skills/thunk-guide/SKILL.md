@@ -45,16 +45,16 @@ Contents (line numbers in this file):
   - Read the design again before you edit: lines 1340-1365
   - See what changed, and undo a change: lines 1366-1440
   - Write readable directions and code: lines 1441-1609
-- Explain a thunk: lines 1610-1670
-- Troubleshoot or analyze a thunk: lines 1671-1682
-- Help articles for each task: lines 1683-1810
-  - Start here (first thunk in a session): lines 1685-1698
-  - Design the workflow: lines 1699-1713
-  - Write step AI instructions: lines 1714-1744
-  - Tools, connections and content: lines 1745-1762
-  - Kinds of thunk and how they are reached: lines 1763-1773
-  - Run and test: lines 1774-1792
-  - Diagnose a run: lines 1793-1810
+- Explain a thunk: lines 1610-1672
+- Troubleshoot or analyze a thunk: lines 1673-1684
+- Help articles for each task: lines 1685-1812
+  - Start here (first thunk in a session): lines 1687-1700
+  - Design the workflow: lines 1701-1715
+  - Write step AI instructions: lines 1716-1746
+  - Tools, connections and content: lines 1747-1764
+  - Kinds of thunk and how they are reached: lines 1765-1775
+  - Run and test: lines 1776-1794
+  - Diagnose a run: lines 1795-1812
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -1635,6 +1635,8 @@ numbered choices.
 3. **Show and explain one section at a time.** Navigate the pane to the view
    for that section (the URLs in **Show each change in the pane**), then
    explain it, mapping the platform concept to this thunk's configuration.
+   Where a picture is easier than text, such as the steps and their branches,
+   show it as a visual card in the chat.
    Keep the UI read-only: navigate and show, but never save, run, delete,
    publish or share anything there. With no browser pane, give the link to
    each section's view instead.
