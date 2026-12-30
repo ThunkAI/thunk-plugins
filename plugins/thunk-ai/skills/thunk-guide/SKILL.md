@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
   - Before finishing: lines 404-480
-- Build or change a thunk: lines 481-1609
-  - Keep the user in the loop while you build: lines 483-738
-  - Build order: lines 739-1339
-  - Read the design again before you edit: lines 1340-1365
-  - See what changed, and undo a change: lines 1366-1440
-  - Write readable directions and code: lines 1441-1609
-- Explain a thunk: lines 1610-1672
-- Troubleshoot or analyze a thunk: lines 1673-1684
-- Help articles for each task: lines 1685-1812
-  - Start here (first thunk in a session): lines 1687-1700
-  - Design the workflow: lines 1701-1715
-  - Write step AI instructions: lines 1716-1746
-  - Tools, connections and content: lines 1747-1764
-  - Kinds of thunk and how they are reached: lines 1765-1775
-  - Run and test: lines 1776-1794
-  - Diagnose a run: lines 1795-1812
+- Build or change a thunk: lines 481-1617
+  - Keep the user in the loop while you build: lines 483-746
+  - Build order: lines 747-1347
+  - Read the design again before you edit: lines 1348-1373
+  - See what changed, and undo a change: lines 1374-1448
+  - Write readable directions and code: lines 1449-1617
+- Explain a thunk: lines 1618-1680
+- Troubleshoot or analyze a thunk: lines 1681-1692
+- Help articles for each task: lines 1693-1820
+  - Start here (first thunk in a session): lines 1695-1708
+  - Design the workflow: lines 1709-1723
+  - Write step AI instructions: lines 1724-1754
+  - Tools, connections and content: lines 1755-1772
+  - Kinds of thunk and how they are reached: lines 1773-1783
+  - Run and test: lines 1784-1802
+  - Diagnose a run: lines 1803-1820
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -635,6 +635,14 @@ Thunk.AI, explain it in a few words.
 
 To start, re-run or create several work items, do it in one call that
 takes them all, not one call per work item.
+
+When you create work items, give each one an `idempotencyKey`: a new
+random value, such as a UUID, for each work item. If the call times out or
+fails, send it again with the same keys. You get back the work items the
+first call made, and only the missing ones are created, so nothing runs
+twice. A new work item needs a new key: the same key with different data
+or tests is refused. Rows in a CSV file cannot carry a key; use JSON Lines
+when you need one.
 
 Running or re-running a work item through the FDA MCP (or creating one
 that starts on its own) returns at once while the work item keeps running. Don't

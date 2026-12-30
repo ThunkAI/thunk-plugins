@@ -14,51 +14,51 @@ Contents (line numbers in this file):
   - What Thunk.AI is: lines 67-75
   - Three layers, plus the agents that work across them: lines 76-85
   - The enterprise requirements the platform is built for: CHARMS: lines 86-96
-- The application model: lines 97-155
+- The application model: lines 97-154
   - A thunk, concretely: lines 99-111
   - Steps are units of AI logic, and the control flow is not the AI's: lines 112-121
   - Inside a step: bindings make the context explicit: lines 122-131
-  - Tools: the only way the agent acts: lines 132-147
-  - Modularity: the parts are reusable: lines 148-155
-- How work runs: lines 156-233
-  - The agent loop, inside the AI Guardian: lines 158-166
-  - Bounds on every run: lines 167-180
-  - Long-running work: suspend and resume: lines 181-189
-  - Choosing the model, at three levels: lines 190-204
-  - Getting work in: lines 205-218
-  - Reaching business systems: lines 219-226
-  - Spending fewer tokens on the same answer: lines 227-233
-- Security and deployment: lines 234-284
-  - Deployment options: lines 236-245
-  - Identity: who the AI is when it acts: lines 246-252
-  - Identity: users, roles and keys: lines 253-263
-  - Defending the agent: lines 264-275
-  - Data protection and compliance: lines 276-284
-- From prototype to production, and after: lines 285-337
-  - Environments: lines 287-293
-  - Versions and change control: lines 294-300
-  - Testing: the intent, made executable: lines 301-313
-  - Seeing what happened, at every level: lines 314-323
-  - Agentic operation: lines 324-329
-  - Where Thunk.AI is not the right tool: lines 330-337
-- Why it is reliable: lines 338-578
-  - The core question: what defines the intent of an agentic application?: lines 340-351
-  - Our answer: the application model is THE representation of intent: lines 352-368
-  - What AI reliability means: execution matched intent: lines 369-381
-  - Four sources of divergence: lines 382-392
-  - A better model fixes only part of one category: lines 393-405
-  - Seven mechanisms across the three pillars: lines 406-419
-  - Mechanism 1: Decompose — express the intent at the right granularity: lines 420-433
-  - Mechanism 1: Decompose — deterministic control flow: lines 434-445
-  - Mechanism 2: Constrain — what the LLM is allowed to say: lines 446-460
-  - Mechanism 2: Constrain — what the LLM is allowed to do: lines 461-475
-  - Mechanism 2: Constrain — what the LLM is allowed to know: lines 476-487
-  - Mechanism 3: Determinize — take rule-following away from the LLM: lines 488-499
-  - Mechanism 4: Verify — the AI Guardian checks every response: lines 500-515
-  - Mechanism 5: Escalate — hand off instead of guessing: lines 516-529
-  - Mechanism 6: Test and evaluate — the intent, made executable: lines 530-543
-  - Mechanism 7: Operate and improve — agentic operation: lines 544-557
-  - What the platform does for you, and what the designer controls: lines 558-578
+  - Tools: the only way the agent acts: lines 132-146
+  - Modularity: the parts are reusable: lines 147-154
+- How work runs: lines 155-232
+  - The agent loop, inside the AI Guardian: lines 157-165
+  - Bounds on every run: lines 166-179
+  - Long-running work: suspend and resume: lines 180-188
+  - Choosing the model, at three levels: lines 189-203
+  - Getting work in: lines 204-217
+  - Reaching business systems: lines 218-225
+  - Spending fewer tokens on the same answer: lines 226-232
+- Security and deployment: lines 233-283
+  - Deployment options: lines 235-244
+  - Identity: who the AI is when it acts: lines 245-251
+  - Identity: users, roles and keys: lines 252-262
+  - Defending the agent: lines 263-274
+  - Data protection and compliance: lines 275-283
+- From prototype to production, and after: lines 284-336
+  - Environments: lines 286-292
+  - Versions and change control: lines 293-299
+  - Testing: the intent, made executable: lines 300-312
+  - Seeing what happened, at every level: lines 313-322
+  - Agentic operation: lines 323-328
+  - Where Thunk.AI is not the right tool: lines 329-336
+- Why it is reliable: lines 337-577
+  - The core question: what defines the intent of an agentic application?: lines 339-350
+  - Our answer: the application model is THE representation of intent: lines 351-367
+  - What AI reliability means: execution matched intent: lines 368-380
+  - Four sources of divergence: lines 381-391
+  - A better model fixes only part of one category: lines 392-404
+  - Seven mechanisms across the three pillars: lines 405-418
+  - Mechanism 1: Decompose — express the intent at the right granularity: lines 419-432
+  - Mechanism 1: Decompose — deterministic control flow: lines 433-444
+  - Mechanism 2: Constrain — what the LLM is allowed to say: lines 445-459
+  - Mechanism 2: Constrain — what the LLM is allowed to do: lines 460-474
+  - Mechanism 2: Constrain — what the LLM is allowed to know: lines 475-486
+  - Mechanism 3: Determinize — take rule-following away from the LLM: lines 487-498
+  - Mechanism 4: Verify — the AI Guardian checks every response: lines 499-514
+  - Mechanism 5: Escalate — hand off instead of guessing: lines 515-528
+  - Mechanism 6: Test and evaluate — the intent, made executable: lines 529-542
+  - Mechanism 7: Operate and improve — agentic operation: lines 543-556
+  - What the platform does for you, and what the designer controls: lines 557-577
 
 From two of Thunk.AI's presentations for architects and technical evaluators. Where a help article says something different, the help article is right. Something marked "in preview" is not generally available: say so whenever you mention it.
 
@@ -104,7 +104,7 @@ Every layer reads and writes the same artifact, the application model. Nothing i
 | **Work item** | One case moving through the plan (an invoice, a ticket, an adverse-event report) | A workflow instance |
 | **Workflow state** | Typed properties every work item carries: name, description, type, allowed values, required flags | A schema for the instance's state |
 | **AI Instructions** | Per step: guidance (directions, examples), context (bound input properties), constraints (tools, outputs) | A function's body, signature and permissions |
-| **AI Tools** | Built-in libraries, connections, and custom tools (AI, code, API, database, template, lookup) | The functions the step may call |
+| **AI Tools** | Built-in libraries, connections, and custom tools (AI, code, API, template, lookup) | The functions the step may call |
 | **Content Folders, Databases** | Curated documents (searched by RAG) and the thunk's own tables | Reference data and a scoped data store |
 | **People and roles** | Owner, Admin, Participant, End User | Access control |
 | **Tests** | Test work items with rule and AI-graded assertions | The test suite |
@@ -134,11 +134,10 @@ Steps share nothing except work-item state. There is no shared transcript to lea
 | Kind | What it is | Typical use |
 | --- | --- | --- |
 | **Built-in libraries** | Web search, documents, spreadsheets, email, conversations, files | General capabilities, enabled per step |
-| **Connections** | Google Workspace, Microsoft 365 / SharePoint, SQL databases, REST APIs (OpenAPI), any MCP server | Business systems |
+| **Connections** | Google Workspace, Microsoft 365 / SharePoint, REST APIs (OpenAPI), any MCP server | Business systems |
 | **Custom AI Tool** | A self-contained piece of AI logic with its own instructions, tools and typed inputs and outputs | One judgment, reused by several steps |
 | **Custom Code Tool** | A JavaScript function in a sandbox, with typed input and output, able to call other tools | Rules, calculations, parsing: same input, same answer |
 | **Custom API Tool** | A configured HTTP call, with OAuth | One endpoint of a system with no connector |
-| **Custom DB Tool** | A configured query against a database connection | A fixed lookup or update |
 | **Document Template Tool** | A document filled from a fixed template | Letters, reports, forms |
 | **Spreadsheet Lookup Tool** | Matching rows from reference data, filtered by chosen columns | Price lists, code tables |
 | **Tool Wrapper** | A narrower version of a library or connection tool, with some arguments fixed | Least privilege |
@@ -220,7 +219,7 @@ Bulk work (an import of hundreds of rows, reindexing a folder) is admitted in bo
 
 - **MCP client** — any MCP server, over Streamable HTTP or SSE, with OAuth. Tool schemas are made **strict** where the schema allows it, so the model cannot send malformed arguments even to a third-party tool.
 - **REST APIs** — from an OpenAPI spec or configured by hand; OAuth 2.0 authorization code (with PKCE) and client credentials.
-- **SQL databases** — through a database connection and the Custom DB Tool.
+- **SQL databases** — through the database's own MCP server, or by importing the data into a Thunk.AI database.
 - **Google Workspace and Microsoft 365** — files, mail, calendars, SharePoint, through delegated connections.
 - **Credentials follow the thunk.** Connections resolve from the thunk owner's account, so a thunk moved into a shared Testing or Production environment keeps working without reconfiguring.
 
