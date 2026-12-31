@@ -318,33 +318,33 @@ Every phase has visuals: the general ideas (concept visuals), and the same kinds
 
 | Diagram | Draw it as | When |
 | --- | --- | --- |
-| How work flows today | A flowchart with a `subgraph` for each role or team | End of the first round of **Discover**, then again whenever you learn something new |
-| The opportunity map | A `quadrantChart`, with a table of the candidates | When there are two or more candidate processes |
-| The blueprint | A flowchart of the steps, with an explanation on each box | In **Blueprint** |
-| How work will flow with the thunk | A flowchart with the same `subgraph`s as today's | In **Blueprint**, after the blueprint |
-| Architecture choices | An `options` block, each option with its own flowchart, benefits and costs | When the leader has a real choice to make (where it runs, how it connects, one thunk or several) |
-| The rollout | A flowchart or `timeline` | In **Write the brief**, if the leader wants a plan |
+| How work flows today | A `flow` with a `lane` for each role or team | End of the first round of **Discover**, then again whenever you learn something new |
+| The opportunity map | A `quadrant`, with a table of the candidates | When there are two or more candidate processes |
+| The blueprint | A `flow` of the steps, with an explanation on each box | In **Blueprint** |
+| How work will flow with the thunk | A `flow` with the same lanes as today's | In **Blueprint**, after the blueprint |
+| Architecture choices | An `options` block, each option with its own steps and links, benefits and costs | When the leader has a real choice to make (where it runs, how it connects, one thunk or several) |
+| The rollout | A `stages` block | In **Write the brief**, if the leader wants a plan |
 
 Mark estimates in diagrams as you do in the brief: write "(est.)" after any number or claim the leader has not confirmed.
 
+**Architecture visuals.** When the question is how the platform works, where it runs, how it reaches their systems, whose access the AI uses or why it is reliable, show the matching picture from the help article `thunk-architecture-pictures`, read through the FDA MCP.
+
 You can also adapt a concept to the leader: the `five-crews` compare for their own team, or `journey` with their own dates.
 
-**How to show them.** Use the FDA MCP's visual card: it puts the picture in the conversation as a card the leader can click. It needs a Builder session, so start one (purpose `other`) once first. Don't draw the same thing again with another tool or in text. A card holds several blocks: a diagram, options to choose from, a table, key figures and text.
+**How to show them.** Use the FDA MCP's visual card: it puts the picture in the conversation as a card the leader can click. It needs a Builder session, so start one (purpose `other`) once first. Don't draw the same thing again with another tool or in text. You say what the picture means and the card draws it: you write no diagram code and pick no colours. A card holds several blocks: a flow, layers, stages, a 2x2 quadrant, options to choose from, a table, key figures and text.
 
-- In a flowchart, give every box a short label and a short id, and add an explanation for the ids the leader may want to know about: the card opens it on click.
-- Mark the kind of each box with these classes, and define the ones you use at the end of the diagram:
-
-  `classDef ai fill:#626C3B,color:#F6EBD4` (AI agent step), `classDef human fill:#E8AF3B,color:#403011` (person, review or approval), `classDef system fill:#EFE0C2,color:#403011` (business system), `classDef pain fill:#CC914D,color:#403011` (pain point), `classDef strong fill:#204C8E,color:#FFFDF7` (the one thing to emphasize).
+- In a flow, give every step a short label and a short id, and add an explanation where the leader may want to know more: the card opens it on click.
+- Mark the kind of each step: `agent` (an AI agent's step), `person` (a person, review or approval), `system` (a business system), `pain` (a pain point) or `end` (where the path ends). Set `emphasis` on the one thing to stress.
 - Keep labels on arrows to two or three words ("unclear", "agency").
-- Every branch ends somewhere: at a step, or at an end box such as "Rejected" or "Sent to Legal". Give a waiting step a way out: a link back to the step that picks the work up again.
+- Every branch ends somewhere: at a step, or at an `end` step such as "Rejected" or "Sent to Legal". Give a waiting step a way out: a link back to the step that picks the work up again.
 - Keep a diagram to what reads on one screen, about a dozen boxes; put detail in the explanations.
 - A choice the leader makes on a card comes back as their next message.
-- Where the card does not show (a terminal, for example), say the same thing in words, and save the diagram's Mermaid source in a file for them.
+- Where the card does not show (a terminal, for example), say the same thing in words.
 
 Before you show a personalized diagram, check it, box by box:
 
 - Every box, lane, connection and document is something the leader gave, or says "(proposed)" or "(est.)" on that item itself: one note on the title does not cover them.
-- Each `subgraph` is named for a role or team ("Owner", "AP clerks"), never "You", because the leader's colleagues will read the diagram too.
+- Each `lane` is named for a role or team ("Owner", "AP clerks"), never "You", because the leader's colleagues will read the diagram too.
 - Every review or approval says what happens on a "no": a link back to a named step, or to an end box ("back to Draft with the reviewer's note").
 - The blueprint, the flow with the thunk and the brief have the same steps, reviews and approvals, in the same order. Steps that are alternatives or run side by side are not drawn as one after another: draw them as branches, and label each alternative's arrow with its condition.
 

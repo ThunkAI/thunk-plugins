@@ -11,19 +11,17 @@ export type Thunk = {
 export type Account =
   { kind: "unknown" } | { kind: "ready"; thunks: Thunk[]; listedAt: number };
 
-// The thunk the person is working on; the name when the pane knows it.
-export type CurrentThunk = { id: string; name?: string };
+// The thunk the person chose with a command: its id, its name, or both. A thunk they named that
+// Claude has not listed has only what they typed, as `name`.
+export type CurrentThunk = { id?: string; name?: string };
 
-export type NextStep = { label: string; prompt: string };
+// A button's label and the request it sends.
+export type Request = { label: string; prompt: string };
 
 declare module "claude-code" {
   interface PluginState {
     "thunk-ai": {
       account: Account;
-      isNew: boolean;
-      next: NextStep | null;
-      isPaneOpen: boolean;
-      isChipHidden: boolean;
       current: CurrentThunk | null;
       guideRead: boolean;
     };

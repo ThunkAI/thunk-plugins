@@ -67,28 +67,30 @@ Five general pictures, drawn from Thunk.AI's published guides. Each block below 
  "title": "The Token-Powered Operating System",
  "blocks": [
   {
-   "type": "diagram",
-   "mermaid": "flowchart TB\npeople[\"A few people steering\"]:::human\n  agents[\"Employees and their agents\"]\n  skills[\"Skills, tools and workflows\"]\n  runtime[\"Common runtime: Thunk.AI\"]:::strong\n  data[\"Data and content systems\"]:::system\n  agents --> skills --> runtime --> data\n  people -.-> runtime\nclassDef ai fill:#626C3B,stroke:#626C3B,color:#F6EBD4\nclassDef human fill:#E8AF3B,stroke:#8D6348,color:#403011\nclassDef system fill:#EFE0C2,stroke:#8D6348,color:#403011\nclassDef pain fill:#CC914D,stroke:#8D6348,color:#403011\nclassDef strong fill:#204C8E,stroke:#204C8E,color:#FFFDF7",
-   "explanations": [
+   "type": "layers",
+   "items": [
     {
-     "id": "people",
-     "text": "They set the intent, approve at the gates, review the tests and judge the results."
+     "label": "A few people steering",
+     "kind": "person",
+     "explanation": "They set the intent, approve at the gates, review the tests and judge the results."
     },
     {
-     "id": "agents",
-     "text": "Claude, Copilot, ChatGPT, chat, email and forms."
+     "label": "Employees and their agents",
+     "explanation": "Claude, Copilot, ChatGPT, chat, email and forms."
     },
     {
-     "id": "skills",
-     "text": "Each thunk's tools, workflow requests and plugins."
+     "label": "Skills, tools and workflows",
+     "explanation": "Each thunk's tools, workflow requests and plugins."
     },
     {
-     "id": "runtime",
-     "text": "Application model, workflow engine, AI Guardian, testing, monitoring and governance."
+     "label": "Common runtime: Thunk.AI",
+     "emphasis": true,
+     "explanation": "Application model, workflow engine, AI Guardian, testing, monitoring and governance."
     },
     {
-     "id": "data",
-     "text": "Systems of record, databases, documents and SaaS apps."
+     "label": "Data and content systems",
+     "kind": "system",
+     "explanation": "Systems of record, databases, documents and SaaS apps."
     }
    ]
   },
@@ -107,8 +109,51 @@ Five general pictures, drawn from Thunk.AI's published guides. Each block below 
  "title": "The Options for Agentic Automation",
  "blocks": [
   {
-   "type": "diagram",
-   "mermaid": "quadrantChart\n  title Where each approach usually lands\n  x-axis \"Engineers build it\" --> \"Process owners build it\"\n  y-axis \"Demo-grade\" --> \"Production-grade\"\n  quadrant-1 \"Reliable, owned by the business\"\n  quadrant-2 \"Reliable, slow and costly\"\n  quadrant-3 \"Hard to build and trust\"\n  quadrant-4 \"Easy to start, hard to trust\"\n  \"1 Custom code\": [0.16, 0.55]\n  \"2 Vendor engineers\": [0.2, 0.7]\n  \"3 Developer tools\": [0.35, 0.35]\n  \"4 Copilots\": [0.82, 0.18]\n  \"5 Thunk.AI\": [0.85, 0.9]"
+   "type": "quadrant",
+   "title": "Where each approach usually lands",
+   "axes": {
+    "x": [
+     "Engineers build it",
+     "Process owners build it"
+    ],
+    "y": [
+     "Demo-grade",
+     "Production-grade"
+    ]
+   },
+   "quadrants": [
+    "Reliable, owned by the business",
+    "Reliable, slow and costly",
+    "Hard to build and trust",
+    "Easy to start, hard to trust"
+   ],
+   "points": [
+    {
+     "label": "1 Custom code",
+     "x": 0.16,
+     "y": 0.55
+    },
+    {
+     "label": "2 Vendor engineers",
+     "x": 0.2,
+     "y": 0.7
+    },
+    {
+     "label": "3 Developer tools",
+     "x": 0.35,
+     "y": 0.35
+    },
+    {
+     "label": "4 Copilots",
+     "x": 0.82,
+     "y": 0.18
+    },
+    {
+     "label": "5 Thunk.AI",
+     "x": 0.85,
+     "y": 0.9
+    }
+   ]
   },
   {
    "type": "table",
@@ -164,36 +209,80 @@ Five general pictures, drawn from Thunk.AI's published guides. Each block below 
    "text": "A thunk is an AI workflow that runs one business process, step by step, for each work item. Here the work item is one expense receipt. Click a box."
   },
   {
-   "type": "diagram",
-   "mermaid": "flowchart LR\nin[\"A receipt arrives\"]\n  read[\"Read the receipt\"]:::ai\n  check[\"Check the policy\"]:::ai\n  review[\"Review exceptions\"]:::human\n  file[\"File the expense\"]:::ai\n  policy[(\"Policy documents\")]:::system\n  finance[(\"Finance system\")]:::system\n  in --> read --> check\n  check -->|within policy| file\n  check -->|out of policy| review --> file\n  check -.- policy\n  file -.- finance\nclassDef ai fill:#626C3B,stroke:#626C3B,color:#F6EBD4\nclassDef human fill:#E8AF3B,stroke:#8D6348,color:#403011\nclassDef system fill:#EFE0C2,stroke:#8D6348,color:#403011\nclassDef pain fill:#CC914D,stroke:#8D6348,color:#403011\nclassDef strong fill:#204C8E,stroke:#204C8E,color:#FFFDF7",
-   "explanations": [
+   "type": "flow",
+   "steps": [
     {
      "id": "in",
-     "text": "By email, an upload or form, or an employee's agent."
+     "label": "A receipt arrives",
+     "explanation": "By email, an upload or form, or an employee's agent."
     },
     {
      "id": "read",
-     "text": "The AI agent extracts vendor, date, amount and category into the work item."
+     "label": "Read the receipt",
+     "kind": "agent",
+     "explanation": "The AI agent extracts vendor, date, amount and category into the work item."
     },
     {
      "id": "check",
-     "text": "The AI agent compares it with the expense policy."
+     "label": "Check the policy",
+     "kind": "agent",
+     "explanation": "The AI agent compares it with the expense policy."
     },
     {
      "id": "review",
-     "text": "Only when it is out of policy: a person decides whether to allow it."
+     "label": "Review exceptions",
+     "kind": "person",
+     "explanation": "Only when it is out of policy: a person decides whether to allow it."
     },
     {
      "id": "file",
-     "text": "The AI agent records it and tells the employee."
+     "label": "File the expense",
+     "kind": "agent",
+     "explanation": "The AI agent records it and tells the employee."
     },
     {
      "id": "policy",
-     "text": "A connection the policy check reads."
+     "label": "Policy documents",
+     "kind": "system",
+     "explanation": "A connection the policy check reads."
     },
     {
      "id": "finance",
-     "text": "A connection the filing step writes to."
+     "label": "Finance system",
+     "kind": "system",
+     "explanation": "A connection the filing step writes to."
+    }
+   ],
+   "links": [
+    {
+     "from": "in",
+     "to": "read"
+    },
+    {
+     "from": "read",
+     "to": "check"
+    },
+    {
+     "from": "check",
+     "to": "file",
+     "label": "within policy"
+    },
+    {
+     "from": "check",
+     "to": "review",
+     "label": "out of policy"
+    },
+    {
+     "from": "review",
+     "to": "file"
+    },
+    {
+     "from": "check",
+     "to": "policy"
+    },
+    {
+     "from": "file",
+     "to": "finance"
     }
    ]
   },
@@ -235,28 +324,30 @@ Five general pictures, drawn from Thunk.AI's published guides. Each block below 
  "title": "From Idea to Production",
  "blocks": [
   {
-   "type": "diagram",
-   "mermaid": "flowchart LR\nchoose[\"Choose\"] --> redesign[\"Redesign\"] --> build[\"Build and test\"] --> prove[\"Prove it: 2-3 months\"]:::strong --> widen[\"Widen: ongoing\"]\nclassDef ai fill:#626C3B,stroke:#626C3B,color:#F6EBD4\nclassDef human fill:#E8AF3B,stroke:#8D6348,color:#403011\nclassDef system fill:#EFE0C2,stroke:#8D6348,color:#403011\nclassDef pain fill:#CC914D,stroke:#8D6348,color:#403011\nclassDef strong fill:#204C8E,stroke:#204C8E,color:#FFFDF7",
-   "explanations": [
+   "type": "stages",
+   "items": [
     {
-     "id": "choose",
-     "text": "Pick a process people depend on, name the person who steers it, and agree what success looks like."
+     "label": "Choose",
+     "explanation": "Pick a process people depend on, name the person who steers it, and agree what success looks like."
     },
     {
-     "id": "redesign",
-     "text": "Start from the outcome, not today's steps, and decide which decisions need a person."
+     "label": "Redesign",
+     "explanation": "Start from the outcome, not today's steps, and decide which decisions need a person."
     },
     {
-     "id": "build",
-     "text": "Real past cases become tests, the Forward Deployed Agent builds the thunk, and the tests run until they pass."
+     "label": "Build and test",
+     "explanation": "Real past cases become tests, the Forward Deployed Agent builds the thunk, and the tests run until they pass."
     },
     {
-     "id": "prove",
-     "text": "A proof of concept on real cases: review the design and results, run with approval gates on, measure before and after."
+     "label": "Prove it",
+     "value": "2-3 months",
+     "emphasis": true,
+     "explanation": "A proof of concept on real cases: review the design and results, run with approval gates on, measure before and after."
     },
     {
-     "id": "widen",
-     "text": "Remove gates the evidence supports, publish to employees' agents, and reuse connections and tools in the next process."
+     "label": "Widen",
+     "value": "ongoing",
+     "explanation": "Remove gates the evidence supports, publish to employees' agents, and reuse connections and tools in the next process."
     }
    ]
   },

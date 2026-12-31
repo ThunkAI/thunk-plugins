@@ -39,22 +39,22 @@ Contents (line numbers in this file):
   - Offer numbered choices when you stop: lines 361-374
   - Rules: lines 375-403
   - Before finishing: lines 404-480
-- Build or change a thunk: lines 481-1617
+- Build or change a thunk: lines 481-1620
   - Keep the user in the loop while you build: lines 483-746
-  - Build order: lines 747-1347
-  - Read the design again before you edit: lines 1348-1373
-  - See what changed, and undo a change: lines 1374-1448
-  - Write readable directions and code: lines 1449-1617
-- Explain a thunk: lines 1618-1680
-- Troubleshoot or analyze a thunk: lines 1681-1692
-- Help articles for each task: lines 1693-1820
-  - Start here (first thunk in a session): lines 1695-1708
-  - Design the workflow: lines 1709-1723
-  - Write step AI instructions: lines 1724-1754
-  - Tools, connections and content: lines 1755-1772
-  - Kinds of thunk and how they are reached: lines 1773-1783
-  - Run and test: lines 1784-1802
-  - Diagnose a run: lines 1803-1820
+  - Build order: lines 747-1350
+  - Read the design again before you edit: lines 1351-1376
+  - See what changed, and undo a change: lines 1377-1451
+  - Write readable directions and code: lines 1452-1620
+- Explain a thunk: lines 1621-1685
+- Troubleshoot or analyze a thunk: lines 1686-1697
+- Help articles for each task: lines 1698-1825
+  - Start here (first thunk in a session): lines 1700-1713
+  - Design the workflow: lines 1714-1728
+  - Write step AI instructions: lines 1729-1759
+  - Tools, connections and content: lines 1760-1777
+  - Kinds of thunk and how they are reached: lines 1778-1788
+  - Run and test: lines 1789-1807
+  - Diagnose a run: lines 1808-1825
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -860,8 +860,10 @@ and `access` set to `owned` to see the folders the user already has, with how
 many thunks each holds, and reuse one that fits. Then file **every** thunk you create for the project there: pass
 `folderPath` when you create or copy a thunk (a copy of a thunk the user owns
 otherwise stays in the source's folder, and a copy of someone else's lands
-at the top level). Mock services and test copies go in the same folder, or
-in a subfolder such as `/invoice-intake/mocks`. To file a thunk you didn't
+at the top level). Mock services go in a `mocks` subfolder, such as
+`/invoice-intake/mocks`, copies made to try out changes in
+`/invoice-intake/experiments`, and replaced thunks the user wants to keep in
+`/invoice-intake/old`. To file a thunk you didn't
 create there, or move one, set the thunk's folder path (`folderPath`) and
 change nothing else in the same request. Only the thunk's owner or an admin
 can move it, as in the Thunk.AI app; someone who can only read the thunk
@@ -944,8 +946,9 @@ For a new workflow or chat-app thunk:
    connection to the thunk. These are the user's personal
    connections; a thunk assigned to a resource environment uses that
    environment's connections instead. Reach an outside system only through
-   a connection's tools: never build an API tool that makes its own HTTP
-   requests, and reach a database through its MCP server or REST API. When
+   a connection's tools. A custom tool cannot send a web request itself,
+   but a code tool can call a connection's tools. Reach a database the
+   same way, through its MCP server or REST API. When
    the workflow needs business-level operations on that system, put them
    in a module with a business-level interface, the same shape a mock of
    that system would have, and implement each
@@ -1644,7 +1647,9 @@ numbered choices.
    for that section (the URLs in **Show each change in the pane**), then
    explain it, mapping the platform concept to this thunk's configuration.
    Where a picture is easier than text, such as the steps and their branches,
-   show it as a visual card in the chat.
+   show it as a visual card in the chat: a `flow` for the steps, a `table`
+   for the work item's data. For how the platform itself works, the
+   help article `thunk-architecture-pictures` has ready-made cards.
    Keep the UI read-only: navigate and show, but never save, run, delete,
    publish or share anything there. With no browser pane, give the link to
    each section's view instead.

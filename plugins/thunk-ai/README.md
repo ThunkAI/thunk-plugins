@@ -15,9 +15,10 @@ connections to your business systems and human review where you need it.
   what blocks it), `ai-automation-advisor` (advise a business leader on agentic AI automation),
   and `thunk-partner-training` / `thunk-partner-credential` (the Thunk.AI solution partner course
   and exam).
-- **A Thunk.AI pane** (Claude Code and the desktop app's Code tab only) — a pane beside the chat
-  with a first-run welcome and things to try, and a suggested next step after Claude uses a
-  Thunk.AI tool. `/thunk` opens it.
+- **Thunk commands** (Claude Code and the desktop app's Code tab only) — `/thunk <name or id>`
+  opens a thunk; `/thunk-analyze`, `/thunk-explain`, `/thunk-debug`, `/thunk-improve`,
+  `/thunk-test`, `/thunk-build` and `/thunk-tour` ask for the common things; `/thunk-help` opens a
+  pane that lists them.
 - **A guide check** (Claude Code and the desktop app's Code tab only) — a Thunk.AI tool call made
   before Claude has loaded the `thunk-guide` skill is refused, with a note telling Claude to load
   the skill first. Once it is loaded, calls run as usual.
@@ -38,9 +39,8 @@ skills load twice.
 
 - The tools send what Claude passes them to Thunk.AI, and return your Thunk.AI data to Claude.
   Thunk.AI's [privacy policy](https://thunk.ai/legal/privacy-policy) applies.
-- The pane keeps, in this plugin's own store, up to 8 of your thunks from the last full thunk list
-  Claude fetched (id, name, link, phase and folder) and two settings: whether you have seen the
-  welcome, and whether you hid its button. The pane itself calls no server.
+- The plugin keeps, in its own store, up to 8 of your thunks from the last full thunk list
+  Claude fetched (id, name, link, phase and folder). The plugin itself calls no server.
 
 ## Help
 

@@ -8,7 +8,7 @@ About 1.5 hours.
 
 ### Objectives
 
-- Choose the right kind of tool for a job: a connection to a business system, an MCP server, an API tool, a code tool, an AI tool, a table in the thunk's databases or a spreadsheet lookup for reference data, a document template.
+- Choose the right kind of tool for a job: a connection to a business system, an MCP server, a code tool, an AI tool, a table in the thunk's databases or a spreadsheet lookup for reference data, a document template.
 - Keep exact work out of the model: lookups and calculations go in tools.
 - Stand in for a system that is not ready yet with a mock, and know how to swap the real one in.
 - Know how work arrives: by email, a webhook or form, the API, a chat app.
