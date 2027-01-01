@@ -15,10 +15,7 @@ description: >-
   review, debug or explain a thunk through the FDA MCP.
 ---
 
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `build-thunks-with-the-builder-mcp`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `analyze-a-thunk-with-the-builder-mcp` is `analyzing.md`; `show-a-thunk-in-the-claude-desktop-app` is `claude-desktop-app.md`; `show-a-thunk-in-the-codex-desktop-app` is `codex-desktop-app.md`.
-
+<!-- contents list, written by `yarn skills:package`: do not edit -->
 This file is longer than one read may return. A truncated read keeps the start and the end and
 drops the middle. If you see a "truncated" notice, you already have this guide and the end of
 the file: use the contents below to fetch only a dropped heading you still need. Each such read:
@@ -27,34 +24,35 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- Pick your path: lines 62-78
-- Common instructions: lines 79-480
-  - How to read an article: lines 83-97
-  - The FDA MCP and its tools: lines 98-114
-  - Start a session first: lines 115-197
-  - More than one tenant: lines 198-207
-  - The FDA MCP informs; the browser pane shows: lines 208-218
-  - Open the thunk in the browser pane: lines 219-329
-  - Files: lines 330-360
-  - Offer numbered choices when you stop: lines 361-374
-  - Rules: lines 375-403
-  - Before finishing: lines 404-480
-- Build or change a thunk: lines 481-1620
-  - Keep the user in the loop while you build: lines 483-746
-  - Build order: lines 747-1350
-  - Read the design again before you edit: lines 1351-1376
-  - See what changed, and undo a change: lines 1377-1451
-  - Write readable directions and code: lines 1452-1620
-- Explain a thunk: lines 1621-1685
-- Troubleshoot or analyze a thunk: lines 1686-1697
-- Help articles for each task: lines 1698-1825
-  - Start here (first thunk in a session): lines 1700-1713
-  - Design the workflow: lines 1714-1728
-  - Write step AI instructions: lines 1729-1759
-  - Tools, connections and content: lines 1760-1777
-  - Kinds of thunk and how they are reached: lines 1778-1788
-  - Run and test: lines 1789-1807
-  - Diagnose a run: lines 1808-1825
+- Pick your path: lines 60-76
+- Common instructions: lines 77-478
+  - How to read an article: lines 81-95
+  - The FDA MCP and its tools: lines 96-112
+  - Start a session first: lines 113-195
+  - More than one tenant: lines 196-205
+  - The FDA MCP informs; the browser pane shows: lines 206-216
+  - Open the thunk in the browser pane: lines 217-327
+  - Files: lines 328-358
+  - Offer numbered choices when you stop: lines 359-372
+  - Rules: lines 373-401
+  - Before finishing: lines 402-478
+- Build or change a thunk: lines 479-1618
+  - Keep the user in the loop while you build: lines 481-744
+  - Build order: lines 745-1348
+  - Read the design again before you edit: lines 1349-1374
+  - See what changed, and undo a change: lines 1375-1449
+  - Write readable directions and code: lines 1450-1618
+- Explain a thunk: lines 1619-1683
+- Troubleshoot or analyze a thunk: lines 1684-1695
+- Help articles for each task: lines 1696-1824
+  - Start here (first thunk in a session): lines 1698-1711
+  - Design the workflow: lines 1712-1726
+  - Write step AI instructions: lines 1727-1757
+  - Tools, connections and content: lines 1758-1775
+  - Kinds of thunk and how they are reached: lines 1776-1787
+  - Run and test: lines 1788-1806
+  - Diagnose a run: lines 1807-1824
+<!-- end of contents list -->
 
 This skill is for working on Thunk.AI thunks through the **Thunk.AI FDA MCP**. It covers a
 few different kinds of task, and each one has its own instructions.
@@ -67,7 +65,7 @@ few different kinds of task, and each one has its own instructions.
 | Explain what a thunk does, or teach the platform through one | Explain | **Explain a thunk** |
 | Find out why a work item or step failed or did the wrong thing | Troubleshoot | **Troubleshoot or analyze a thunk**: `analyzing.md`, Scenario A |
 | Check a thunk over, or clean it up, review or upgrade it | Analyze | **Troubleshoot or analyze a thunk**: `analyzing.md`, Scenarios B and C |
-| Check whether a thunk is ready for production, or fix what stops it | Readiness | The **thunk-deployment-readiness** skill (built from `check-deployment-readiness-with-the-fda-mcp`), after the **Common instructions** here |
+| Check whether a thunk is ready for production, or fix what stops it | Readiness | The **thunk-deployment-readiness** skill, after the **Common instructions** here |
 
 If you can't tell which path the user wants, ask, with the paths as numbered choices. Paths
 chain (a health check often ends in a troubleshoot or a cleanup, and a troubleshoot in a
@@ -129,8 +127,8 @@ is the app you run in (`desktop_app`, `terminal`, `web`, `ide` or `other`).
 its exact ID if one is given, else its name. Leave it out only if neither
 names a model. The
 instructions then name the guide to read for that purpose and the guides for
-the app you named. In Claude Cowork they also ask you to read the
-`thunk-guide` skill if you can; if you can't, carry on without it. Start the session with those
+the app you named. If they name a skill you cannot read,
+carry on with the help article named beside it. Start the session with those
 arguments, as the only Builder call in its turn, and wait for its result: you do not have its `sessionId` until it finishes. Read the
 instructions it returns and pass that exact `sessionId` to every other Builder
 call. Never guess one, fill one in, or send a placeholder such as `PENDING`.
@@ -232,13 +230,13 @@ user to watch. Make changes through the FDA MCP tools by default: they are
 faster and more reliable than the UI, and their results can be checked.
 
 **How you open and move the pane depends on the app you run in.** Before you
-open it, read the guide for your app through the FDA MCP:
+open it, read the file for your app, in this folder:
 
 - The Claude desktop app, or a cloud session linked to the user's computer
-  with the Claude browser-pane tools: `show-a-thunk-in-the-claude-desktop-app`.
+  with the Claude browser-pane tools: `claude-desktop-app.md`.
   It also says what to do at the start of a session, so the user approves the
   site and signs in once, up front.
-- The Codex desktop app: `show-a-thunk-in-the-codex-desktop-app`.
+- The Codex desktop app: `codex-desktop-app.md`.
 
 The instructions a Builder session returns name the guide for your app when you
 pass `agent` and `agentSurface`. With no side-panel browser, follow
@@ -289,8 +287,8 @@ If the page doesn't show the change after the call, navigate to the same URL
 again to reload it.
 
 Do this by **changing the URL only**, in the same tab, as the guide for your
-app describes (`show-a-thunk-in-the-claude-desktop-app` or
-`show-a-thunk-in-the-codex-desktop-app`). Never click through the app to get
+app describes (`claude-desktop-app.md` or
+`codex-desktop-app.md`). Never click through the app to get
 there. Navigate once per view, not once per call, and skip it if the pane is
 already there. Prefer a `url` the tool returned; otherwise build one on the
 thunk URL's host (`<host>` in the table). Either way, add `agentMode=true`
@@ -692,7 +690,7 @@ the user with nothing to read while you wait.
 - When you ran several test work items as one test run, read the test run
   every `pollIntervalMs` until it is `completed`, not the work items one by
   one. It shows each test's result for this run only (see **C7. Run, grade,
-  and compare models** in `analyze-a-thunk-with-the-builder-mcp`). While it
+  and compare models** in `analyzing.md`). While it
   runs, it already lists the tests that finished, with their results, and
   names the ones still running, so you can start on a failure, or cancel a
   run that is clearly failing, before it ends.
@@ -767,9 +765,9 @@ Claude desktop app (tools named `mcp__Claude_Browser__*` or
 5. When the first create call returns the thunk's `url`, navigate that same
    tab to it (**Open the thunk in the browser pane**).
 
-`show-a-thunk-in-the-claude-desktop-app` has the details: site approval,
+`claude-desktop-app.md` has the details: site approval,
 reusing one tab, and keeping the pane on the change you are making. In the
-Codex desktop app, follow `show-a-thunk-in-the-codex-desktop-app` instead.
+Codex desktop app, follow `codex-desktop-app.md` instead.
 With no side-panel browser, give the app's link and follow **With no
 side-panel browser**.
 
@@ -1025,7 +1023,7 @@ For a new workflow or chat-app thunk:
    tool keeps only thresholds and short lists of allowed values as constants.
    When a mock or a connection already holds the data, call its tools rather
    than copying the data into this thunk. The rules for good stand-ins are in
-   `improve-a-live-thunk-safely` and in `analyze-a-thunk-with-the-builder-mcp` (C3).
+   `improve-a-live-thunk-safely` and in `analyzing.md` (C3).
    Tell the user which systems are mocked.
 3. **Outline the tools.** Add each custom tool
    the design needs, with its final name, description, `intent`, input
@@ -1686,14 +1684,14 @@ other edit.
 ## Troubleshoot or analyze a thunk
 
 To analyze a thunk — often a customer's production thunk you must not edit —
-read the `analyze-a-thunk-with-the-builder-mcp` article through the FDA MCP before you start,
+read `analyzing.md`, in this folder, before you start,
 and follow it. It covers three scenarios: (A) troubleshooting one work item
 or step, (B) a health check, and (C) a cleanup / upgrade done in a mocked
 copy with tests from real data, a hand-over to the owner and a .docx report.
 It works only through this FDA MCP; when the cause is the platform, it
 files feedback and has the user raise a support ticket.
 
-In this skill that article is `analyzing.md`, in this folder: read it there. Troubleshooting is its Scenario A; a health check is B; a cleanup, review or upgrade is C.
+Troubleshooting is its Scenario A; a health check is B; a cleanup, review or upgrade is C.
 
 ## Help articles for each task
 
@@ -1781,6 +1779,7 @@ These articles go further:
 | --- | --- |
 | Chat App (`kind:"chatApp"`) | `set-up-the-hosted-chat-ui-for-your-thunk`, `conversational-interface-via-a-rest-api` |
 | MCP server (`kind:"mcpServer"`) | `publish-your-thunk-as-an-mcp-server-for-ai-agents`, `modular-reuse-of-tools` |
+| An app with its own screens (UI tools, in preview) | `ui-tools.md`, in this folder |
 | Inbound requests: add, change or remove webhooks; change the email channel and who may send email to it; let a channel update existing work items instead of adding new ones; turn a channel on or off | `inbound-requests`, `receive-requests-through-a-webhook-or-a-shared-form`, `send-requests-to-your-thunk-by-email` |
 | Copy a thunk | `how-to-copy-a-thunk` |
 | Delete a thunk you made, such as a copy or an experiment. It cannot be restored from the app. Ask the user before deleting a thunk you did not make in this session. The thunk must be on the user's allowed thunks by itself, not through a phase, and a thunk in Production is never deleted this way | `users-and-access-controls`, `control-what-forward-deployed-agents-can-do` |

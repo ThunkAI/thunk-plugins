@@ -1,7 +1,3 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `examples-of-useful-thunks`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `advise-on-ai-automation` is `SKILL.md`.
-
 Looking for ideas? These sample thunks show how AI agents carry out real business processes. Each one has a short video, and you can open the sample itself to see how it is built.
 
 The companies, people and data in the samples are made up unless a sample says otherwise, and many samples use stand-ins for business systems such as an order system or a service desk. To try one with your own cases, make a copy (help article `how-to-copy-a-thunk`).

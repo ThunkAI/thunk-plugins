@@ -1,7 +1,3 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `solution-partner-training-curriculum`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `train-a-solution-partner` is `SKILL.md`.
-
 ## Module 6: Testing
 
 About 1.5 hours.

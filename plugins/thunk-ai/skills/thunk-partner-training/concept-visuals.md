@@ -1,3 +1,19 @@
+<!-- contents list, written by `yarn skills:package`: do not edit -->
+This file is longer than one read may return. A truncated read keeps the start and the end and
+drops the middle. If you see a "truncated" notice, you already have this guide and the end of
+the file: use the contents below to fetch only a dropped heading you still need. Each such read:
+150 lines max. Do not page the whole file, and do not fetch several ranges in one turn. Slug
+tables of help articles are an index — read 1–3 articles per task through the FDA MCP, one
+article per call, not the whole table.
+
+Contents (line numbers in this file):
+- five-crews: lines 22-78
+- token-os: lines 79-120
+- options: lines 121-216
+- anatomy: lines 217-335
+- journey: lines 336-376
+<!-- end of contents list -->
+
 # Concept visuals
 
 Five general pictures, drawn from Thunk.AI's published guides. Each block below is ready to pass to the FDA MCP's

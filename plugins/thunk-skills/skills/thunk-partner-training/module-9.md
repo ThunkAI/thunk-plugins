@@ -1,7 +1,3 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `solution-partner-training-curriculum`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `train-a-solution-partner` is `SKILL.md`.
-
 ## Module 9: Delivering for a customer
 
 About 1 hour.
@@ -14,7 +10,7 @@ About 1 hour.
 
 ### Teach from
 
-`advise-on-ai-automation` (**Consult** and **Write the brief**), `enterprise-requirements-for-an-ai-agent-workflow-platform`, `safety-and-security-overview`, `thunk-ai-deployment-options`, `supported-ai-models-and-what-happens-when-they-change`, `control-what-forward-deployed-agents-can-do`.
+The **ai-automation-advisor** skill (**Consult** and **Write the brief**), `enterprise-requirements-for-an-ai-agent-workflow-platform`, `safety-and-security-overview`, `thunk-ai-deployment-options`, `supported-ai-models-and-what-happens-when-they-change`, `control-what-forward-deployed-agents-can-do`.
 
 ### Lab
 

@@ -1,7 +1,4 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help articles `thunk-ai-deployment-options`, `connecting-to-external-systems-and-tools`, `access-to-enterprise-data`, `custom-datasets`, `use-modularity-effectively-when-building-a-thunk`, `building-thunks-from-reusable-parts`, `publish-your-thunk-as-an-mcp-server-for-ai-agents`, `safety-and-security-overview`, `run-tools-with-each-end-users-own-credentials`, `token-costs-what-your-thunk-spends-on-ai`, `enterprise-requirements-for-an-ai-agent-workflow-platform`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `advise-on-ai-automation` is `SKILL.md`; `examples-of-useful-thunks` is `scenarios.md`.
-
+<!-- contents list, written by `yarn skills:package`: do not edit -->
 This file is longer than one read may return. A truncated read keeps the start and the end and
 drops the middle. If you see a "truncated" notice, you already have this guide and the end of
 the file: use the contents below to fetch only a dropped heading you still need. Each such read:
@@ -10,51 +7,52 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- Where it runs, and who runs it: lines 61-135
-  - The concept of cloud "tenants": lines 63-70
-  - Thunk.AI deployment options: lines 71-80
-  - Choice of AI models: lines 81-92
-  - Deployment scalability: lines 93-104
-  - Deployment in a private instance: lines 105-135
-- How it reaches your systems and data: lines 136-251
-  - How to choose a connection type: lines 138-202
-  - Narrow a connected tool with a Tool Wrapper: lines 203-208
-  - Configuring access from/to an "on-premise" private instance: lines 209-216
-  - Configuring access from/to a "public" multi-tenant instance: lines 217-237
-  - When to use a database: lines 238-251
-- One large thunk or several, and what to share between them: lines 252-393
-  - Why build in modules: lines 254-269
-  - Use a separate thunk for the module: lines 270-281
-  - Shape the interface around the business, not the vendor: lines 282-289
-  - Split by capability, and keep writes separate: lines 290-295
-  - Example: a CRM behind a plug-in connection: lines 296-306
-  - Steps are parts of the process: lines 307-314
-  - Tools are what the agent works with: lines 315-323
-  - Choose the kind of tool: lines 324-333
-  - When to use interchangeable modules: lines 334-347
-  - The unit: a tool: lines 348-360
-  - Composing tools within a thunk: lines 361-370
-  - Sharing tools across thunks: lines 371-374
-  - Agreeing on an interface: lines 375-378
-  - Offering tools to AI agents outside Thunk.AI: lines 379-384
-  - Working as a team: lines 385-393
-- How other AI agents use it: lines 394-426
-  - Choose what agents see: lines 403-413
-  - Share how agents connect: lines 414-426
-- Security, and whose access the AI uses: lines 427-529
-  - Platform mitigations of common risks: lines 431-444
-  - Principle of Least Privilege: Mitigating AI Manipulation Risks: lines 445-454
-  - Multi-Layered Input and Output Sanitization: Guarding Against AI Manipulation: lines 455-464
-  - Controlled Interaction with All Systems: Preventing Unauthorized AI Actions: lines 465-474
-  - Customer-Controlled LLM Integration: Enhancing Data Sovereignty: lines 475-482
-  - Commitment to Transparency: Addressing AI-Specific Concerns: lines 483-495
-  - Deployment Security: lines 496-505
-  - Run tools with each end user's own credentials: lines 506-511
-  - Who it applies to: lines 512-517
-  - What the end user sees: lines 518-529
-- What the AI runs cost: lines 530-558
-  - Concepts: lines 532-558
-- What to require of any platform: lines 559-638
+- Where it runs, and who runs it: lines 59-133
+  - The concept of cloud "tenants": lines 61-68
+  - Thunk.AI deployment options: lines 69-78
+  - Choice of AI models: lines 79-90
+  - Deployment scalability: lines 91-102
+  - Deployment in a private instance: lines 103-133
+- How it reaches your systems and data: lines 134-249
+  - How to choose a connection type: lines 136-200
+  - Narrow a connected tool with a Tool Wrapper: lines 201-206
+  - Configuring access from/to an "on-premise" private instance: lines 207-214
+  - Configuring access from/to a "public" multi-tenant instance: lines 215-235
+  - When to use a database: lines 236-249
+- One large thunk or several, and what to share between them: lines 250-391
+  - Why build in modules: lines 252-267
+  - Use a separate thunk for the module: lines 268-279
+  - Shape the interface around the business, not the vendor: lines 280-287
+  - Split by capability, and keep writes separate: lines 288-293
+  - Example: a CRM behind a plug-in connection: lines 294-304
+  - Steps are parts of the process: lines 305-312
+  - Tools are what the agent works with: lines 313-321
+  - Choose the kind of tool: lines 322-331
+  - When to use interchangeable modules: lines 332-345
+  - The unit: a tool: lines 346-358
+  - Composing tools within a thunk: lines 359-368
+  - Sharing tools across thunks: lines 369-372
+  - Agreeing on an interface: lines 373-376
+  - Offering tools to AI agents outside Thunk.AI: lines 377-382
+  - Working as a team: lines 383-391
+- How other AI agents use it: lines 392-424
+  - Choose what agents see: lines 401-411
+  - Share how agents connect: lines 412-424
+- Security, and whose access the AI uses: lines 425-527
+  - Platform mitigations of common risks: lines 429-442
+  - Principle of Least Privilege: Mitigating AI Manipulation Risks: lines 443-452
+  - Multi-Layered Input and Output Sanitization: Guarding Against AI Manipulation: lines 453-462
+  - Controlled Interaction with All Systems: Preventing Unauthorized AI Actions: lines 463-472
+  - Customer-Controlled LLM Integration: Enhancing Data Sovereignty: lines 473-480
+  - Commitment to Transparency: Addressing AI-Specific Concerns: lines 481-493
+  - Deployment Security: lines 494-503
+  - Run tools with each end user's own credentials: lines 504-509
+  - Who it applies to: lines 510-515
+  - What the end user sees: lines 516-527
+- What the AI runs cost: lines 528-556
+  - Concepts: lines 530-556
+- What to require of any platform: lines 557-636
+<!-- end of contents list -->
 
 Thunk.AI's help articles on architecture, grouped by the question a technical leader asks. Read the group you need.
 

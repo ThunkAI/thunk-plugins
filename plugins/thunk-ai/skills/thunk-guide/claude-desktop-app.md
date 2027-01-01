@@ -1,15 +1,11 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `show-a-thunk-in-the-claude-desktop-app`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `build-thunks-with-the-builder-mcp` is `SKILL.md`; `analyze-a-thunk-with-the-builder-mcp` is `analyzing.md`; `show-a-thunk-in-the-codex-desktop-app` is `codex-desktop-app.md`.
-
 This guide is for AI agents running in the **Claude desktop app** (or in a
 cloud session linked to the user's computer) that work on thunks through the
 **Thunk.AI FDA MCP**. It covers how to open a thunk in the app's browser
 pane and keep the pane on what you are working on. Why you show the thunk, and
 which view to show for each change, are in
-Building thunks with the FDA MCP (help article `build-thunks-with-the-builder-mcp`)
+`SKILL.md`
 (**Open the thunk in the browser pane**). For the Codex desktop app, read
-Showing a thunk in the Codex desktop app (help article `show-a-thunk-in-the-codex-desktop-app`)
+`codex-desktop-app.md`
 instead.
 
 ## At the start of a session
@@ -91,5 +87,5 @@ to the user's computer. This guide names them by the part after that prefix.
    retry, and don't switch to Claude in Chrome unless they ask.
 7. **Keep it current.** Navigate the same tab as you work, following
    **Show each change in the pane** in
-   Building thunks with the FDA MCP (help article `build-thunks-with-the-builder-mcp`). Don't open
+   `SKILL.md`. Don't open
    a new tab for each view.

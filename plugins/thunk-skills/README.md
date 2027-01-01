@@ -45,7 +45,7 @@ Run `/thunk-help` to see what you can do.
 
 | Path | What it is |
 | --- | --- |
-| `skills/` | The skills, built from help-center articles (not committed in thunk-web) |
+| `skills/` | The skills, one folder each |
 | `hooks/register.tsx` | The Claude Code hooks module: the thunk commands, bar, pane and guide gate |
 | `hooks/pane.test.tsx` | Its tests: `claude plugin test .` |
 | `types/index.d.ts` | The module's `$.state` contract |

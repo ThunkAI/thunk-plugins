@@ -1,7 +1,4 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `analyze-a-thunk-with-the-builder-mcp`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `build-thunks-with-the-builder-mcp` is `SKILL.md`; `show-a-thunk-in-the-claude-desktop-app` is `claude-desktop-app.md`; `show-a-thunk-in-the-codex-desktop-app` is `codex-desktop-app.md`.
-
+<!-- contents list, written by `yarn skills:package`: do not edit -->
 This file is longer than one read may return. A truncated read keeps the start and the end and
 drops the middle. If you see a "truncated" notice, you already have this guide and the end of
 the file: use the contents below to fetch only a dropped heading you still need. Each such read:
@@ -10,42 +7,43 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- Pick the scenario first: lines 58-86
-- Common ground (all scenarios): lines 87-323
-  - Target and window: lines 89-107
-  - Record each intent: lines 108-115
-  - Read the design: lines 116-126
-  - Design checklist: lines 127-188
-  - Reading a run: lines 189-240
-  - Counting: lines 241-306
-  - When the cause is the platform: lines 307-323
-- Scenario A — Troubleshoot a specific problem: lines 324-365
-- Scenario B — Health check: lines 366-505
-  - B1. Operational metrics: lines 373-379
-  - B2. Stuck work: lines 380-391
-  - B3. Error rates and error diagnosis: lines 392-424
-  - B4. Result quality: lines 425-442
-  - B5. Design review: lines 443-451
-  - B6. Time analysis: lines 452-463
-  - B7. Cost: lines 464-471
-  - B8. Security: lines 472-484
-  - B9. Report: lines 485-505
-- Scenario C — Cleanup / review / upgrade: lines 506-834
-  - C1. Review: lines 518-531
-  - C2. Sort the findings, propose, then stop: lines 532-555
-  - C3. Mock the external effects: lines 556-615
-  - C4. Copy and swap in the mock: lines 616-651
-  - C5. Tests from real data: lines 652-681
-  - C6. Fix in the copy: lines 682-729
-  - C7. Run, grade, and compare models: lines 730-776
-  - C8. The pre-production checklist, hand over and clean up: lines 777-799
-  - C9. The report (required): lines 800-834
-- Rules: lines 835-843
-- The method articles: lines 844-852
+- Pick the scenario first: lines 56-84
+- Common ground (all scenarios): lines 85-321
+  - Target and window: lines 87-105
+  - Record each intent: lines 106-113
+  - Read the design: lines 114-124
+  - Design checklist: lines 125-186
+  - Reading a run: lines 187-238
+  - Counting: lines 239-304
+  - When the cause is the platform: lines 305-321
+- Scenario A — Troubleshoot a specific problem: lines 322-363
+- Scenario B — Health check: lines 364-503
+  - B1. Operational metrics: lines 371-377
+  - B2. Stuck work: lines 378-389
+  - B3. Error rates and error diagnosis: lines 390-422
+  - B4. Result quality: lines 423-440
+  - B5. Design review: lines 441-449
+  - B6. Time analysis: lines 450-461
+  - B7. Cost: lines 462-469
+  - B8. Security: lines 470-482
+  - B9. Report: lines 483-503
+- Scenario C — Cleanup / review / upgrade: lines 504-832
+  - C1. Review: lines 516-529
+  - C2. Sort the findings, propose, then stop: lines 530-553
+  - C3. Mock the external effects: lines 554-613
+  - C4. Copy and swap in the mock: lines 614-649
+  - C5. Tests from real data: lines 650-679
+  - C6. Fix in the copy: lines 680-727
+  - C7. Run, grade, and compare models: lines 728-774
+  - C8. The pre-production checklist, hand over and clean up: lines 775-797
+  - C9. The report (required): lines 798-832
+- Rules: lines 833-841
+- The method articles: lines 842-850
+<!-- end of contents list -->
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that analyze thunks through the **Thunk.AI FDA MCP**.
 
-It follows on from `build-thunks-with-the-builder-mcp`, which says which help articles cover
+It follows on from `SKILL.md`, which says which help articles cover
 each kind of work (directions, schema, tools, tests, diagnosis) and
 how to open the thunk beside the conversation; those instructions apply here too. This guide is the procedure for analyzing a
 thunk through the FDA MCP; the help articles hold the method itself (what
@@ -108,7 +106,7 @@ same list.
 ### Record each intent
 
 Annotate each intent of an analysis as **Record each intent** in
-`build-thunks-with-the-builder-mcp` describes. Annotating writes nothing to the
+`SKILL.md` describes. Annotating writes nothing to the
 thunk, so it is fine on a thunk you must not change. A troubleshoot or health
 check that changes nothing is `completed`, with your findings in its
 `description`.
@@ -121,7 +119,7 @@ usually too large to read inline — save it and slice it with
 read all of it with the **Design checklist**.
 When you read the design again with the same choices, pass the
 `definitionVersion` you got as `ifChangedSince`, and read a step again just
-before you fix it (`build-thunks-with-the-builder-mcp`, **Read the design
+before you fix it (`SKILL.md`, **Read the design
 again before you edit**).
 
 ### Design checklist
@@ -447,7 +445,7 @@ next to B2–B4: a finding about a step you already saw failing is the one to
 fix first. If it is refused, don't skip it silently: when the user has not
 allowed you to run the thunk, give them the link in the refusal and wait for
 them; for any other refusal, tell them what it says. **Rules** in
-`build-thunks-with-the-builder-mcp` has the details.
+`SKILL.md` has the details.
 
 ### B6. Time analysis
 
@@ -564,7 +562,7 @@ copies can share them. Keep the recorded answers as rows in a database on
 that thunk (`custom-datasets`), one table per kind of record, and implement
 each tool as a short deterministic **code** tool that queries the tables; the
 answers never go into the code (see **Decide real or mock for each external
-system** in `build-thunks-with-the-builder-mcp` for the full pattern). Write the
+system** in `SKILL.md` for the full pattern). Write the
 rows into the tables yourself rather than linking a shared Google Sheet, so
 recorded customer data stays inside the mock thunk:
 
@@ -735,7 +733,7 @@ exists, then check the returned step.
   A human-approval step without the switch still parks a test item. Finish it
   with a work-item step `finish` only after the user said yes when you offered
   to act as the reviewer; a request to run the items through is not a yes (see
-  **Rules** in `build-thunks-with-the-builder-mcp`). Or re-run from that step
+  **Rules** in `SKILL.md`). Or re-run from that step
   (`fromStepTitle`) after fixing its condition.
 - **Run a set of tests in one call:** start one test run with a `filter`
   (for example, the name contains "CORE"), or with `workItemIds`; it re-runs

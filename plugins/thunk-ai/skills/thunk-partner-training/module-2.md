@@ -1,7 +1,3 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `solution-partner-training-curriculum`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `train-a-solution-partner` is `SKILL.md`.
-
 ## Module 2: Scoping with a customer
 
 About 1.5 hours.
@@ -14,15 +10,15 @@ About 1.5 hours.
 
 ### Teach from
 
-`advise-on-ai-automation` (read it whole: it is the method this module teaches), `intelligent-process-automation-for-human-workflows`, `examples-of-useful-thunks`.
+The **ai-automation-advisor** skill (read it whole: it is the method this module teaches), `intelligent-process-automation-for-human-workflows`, `examples-of-useful-thunks`.
 
 ### Lab
 
 A role play. You play a business leader at a made-up company in the partner's clients' industry (ask which one). Invent a believable organization and one messy process with real numbers, rules and exceptions, and keep your facts consistent. Do not volunteer what you are not asked.
 
-1. The partner runs discovery, following the **Discover** phase of `advise-on-ai-automation`. Answer as the leader would.
+1. The partner runs discovery, following the **Discover** phase of the **ai-automation-advisor** skill. Answer as the leader would.
 2. Step out of role after about ten exchanges and give feedback: what they found out, what they missed (each area in the **Discover** table), which questions were leading.
-3. The partner draws or describes the flow as it runs today and the thunk they would build (the **Blueprint** phase). If they have not built a thunk before, first draw and show the `anatomy` concept visual, as **Show visuals** in `advise-on-ai-automation` describes (this skill's folder has the same `concept-visuals.md`). Then they write the brief (the **Write the brief** phase). Save it as `lab-2-brief.md` in the working folder; module 3 builds from it.
+3. The partner draws or describes the flow as it runs today and the thunk they would build (the **Blueprint** phase). If they have not built a thunk before, first draw and show the `anatomy` concept visual, as **Show visuals** in the **ai-automation-advisor** skill describes (this skill's folder has the same `concept-visuals.md`). Then they write the brief (the **Write the brief** phase). Save it as `lab-2-brief.md` in the working folder; module 3 builds from it.
 
 ### Check
 

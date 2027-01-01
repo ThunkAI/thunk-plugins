@@ -1,7 +1,4 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI presentations. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `advise-on-ai-automation` is `SKILL.md`; `examples-of-useful-thunks` is `scenarios.md`.
-
+<!-- contents list, written by `yarn skills:package`: do not edit -->
 This file is longer than one read may return. A truncated read keeps the start and the end and
 drops the middle. If you see a "truncated" notice, you already have this guide and the end of
 the file: use the contents below to fetch only a dropped heading you still need. Each such read:
@@ -10,38 +7,39 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- Where applications are heading: lines 48-149
-  - The idea in brief: lines 50-60
-  - The New Way: Four of the Five Crews Are Tokens: lines 61-72
-  - The New Way: An Application Is Its Intent, Not Code: lines 73-90
-  - The New Application: Skills, Tools and Workflows: lines 91-102
-  - Where Thunk.AI fits: lines 103-116
-  - A day in the life of one application: lines 117-129
-  - Two Modes of AI Work: lines 130-139
-  - Requirements for "Application Mode" AI: lines 140-149
-- Choosing what to automate, and with what: lines 150-260
-  - Every decision scales with tokens or with headcount: lines 152-161
-  - Problems: reinvent the process, don't grease it: lines 162-174
-  - Technology: a few platforms, each hosting one kind of asset: lines 175-186
-  - Three tests for any platform: lines 187-196
-  - Reliable execution is the gating test: lines 197-216
-  - What to demand of the common runtime: lines 217-229
-  - Questions to ask any vendor: lines 230-241
-  - Six Challenges Limiting Enterprise AI Adoption: lines 242-251
-  - The Value of an AI Application Platform: lines 252-260
-- Who does what, and which decisions people keep: lines 261-296
-  - Who does what: lines 263-273
-  - The gates people keep: lines 274-287
-  - Building the team's skills: lines 288-296
-- Running a transformation, and managing its risk: lines 297-359
-  - Prove it fully in two transformations, then repeat: lines 299-311
-  - The path for each process: lines 312-323
-  - Measuring success: lines 324-338
-  - The risks, and how to manage them: lines 339-350
-  - What not to do: lines 351-359
-- Processes other teams start with: lines 360-379
-  - Thunk.AI in Action: Enterprise Workflows: lines 362-370
-  - The Full Suite: lines 371-379
+- Where applications are heading: lines 46-147
+  - The idea in brief: lines 48-58
+  - The New Way: Four of the Five Crews Are Tokens: lines 59-70
+  - The New Way: An Application Is Its Intent, Not Code: lines 71-88
+  - The New Application: Skills, Tools and Workflows: lines 89-100
+  - Where Thunk.AI fits: lines 101-114
+  - A day in the life of one application: lines 115-127
+  - Two Modes of AI Work: lines 128-137
+  - Requirements for "Application Mode" AI: lines 138-147
+- Choosing what to automate, and with what: lines 148-258
+  - Every decision scales with tokens or with headcount: lines 150-159
+  - Problems: reinvent the process, don't grease it: lines 160-172
+  - Technology: a few platforms, each hosting one kind of asset: lines 173-184
+  - Three tests for any platform: lines 185-194
+  - Reliable execution is the gating test: lines 195-214
+  - What to demand of the common runtime: lines 215-227
+  - Questions to ask any vendor: lines 228-239
+  - Six Challenges Limiting Enterprise AI Adoption: lines 240-249
+  - The Value of an AI Application Platform: lines 250-258
+- Who does what, and which decisions people keep: lines 259-294
+  - Who does what: lines 261-271
+  - The gates people keep: lines 272-285
+  - Building the team's skills: lines 286-294
+- Running a transformation, and managing its risk: lines 295-357
+  - Prove it fully in two transformations, then repeat: lines 297-309
+  - The path for each process: lines 310-321
+  - Measuring success: lines 322-336
+  - The risks, and how to manage them: lines 337-348
+  - What not to do: lines 349-357
+- Processes other teams start with: lines 358-377
+  - Thunk.AI in Action: Enterprise Workflows: lines 360-368
+  - The Full Suite: lines 369-377
+<!-- end of contents list -->
 
 From Thunk.AI's presentations for IT and business leaders: how to choose, organize, run and govern a move to agentic automation. Put the ideas in your own words for the leader in front of you.
 

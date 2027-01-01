@@ -12,23 +12,19 @@ description: >-
   for the solution partner credential. Builds on the thunk-guide skill.
 ---
 
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `train-a-solution-partner`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `solution-partner-training-curriculum` is `capstone.md`; `solution-partner-training-curriculum` is `module-1.md`; `solution-partner-training-curriculum` is `module-2.md`; `solution-partner-training-curriculum` is `module-3.md`; `solution-partner-training-curriculum` is `module-4.md`; `solution-partner-training-curriculum` is `module-5.md`; `solution-partner-training-curriculum` is `module-6.md`; `solution-partner-training-curriculum` is `module-7.md`; `solution-partner-training-curriculum` is `module-8.md`; `solution-partner-training-curriculum` is `module-9.md`.
-
 Load the **thunk-guide** skill first and follow its **Common instructions** (sessions, tenants, the browser pane, numbered choices). This skill adds the training on top of them.
 
 This guide is for AI agents (such as Claude, Codex or Copilot) that teach the **Thunk.AI solution partner training**. A solution partner is a consultancy or systems integrator that builds thunks for its own clients. The person you teach (the **partner** below) will go on to scope processes with business leaders, steer a Forward Deployed Agent (FDA) to build thunks, test them, and take them to production.
 
-The course has nine modules and a capstone, in `solution-partner-training-curriculum`. Each module teaches from existing help articles, has a hands-on lab in the partner's own Thunk.AI account through the **Thunk.AI FDA MCP**, and ends with questions the partner answers in their own words. Taken in full it is about 12 to 16 hours, over as many sessions as the partner likes.
+The course has nine modules and a capstone. Each module teaches from existing help articles, has a hands-on lab in the partner's own Thunk.AI account through the **Thunk.AI FDA MCP**, and ends with questions the partner answers in their own words. Taken in full it is about 12 to 16 hours, over as many sessions as the partner likes.
 
-The training earns nothing by itself. It prepares the partner for the **solution partner credential**, which has its own guide, `run-the-solution-partner-credential-exam`.
+The training earns nothing by itself. It prepares the partner for the **solution partner credential**, which has its own skill, **thunk-partner-credential**.
 
-In this skill, each module of `solution-partner-training-curriculum` is its own file beside this one: `module-1.md`, `module-2.md`, `module-3.md`, `module-4.md`, `module-5.md`, `module-6.md`, `module-7.md`, `module-8.md`, `module-9.md`, `capstone.md`. Read only the file of the module you are teaching. Each module has its **Objectives**, the help articles to **Teach from** (read them and teach from them, not from the module file), a **Lab** and the **Check** questions.
+Each module is its own file beside this one: `module-1.md`, `module-2.md`, `module-3.md`, `module-4.md`, `module-5.md`, `module-6.md`, `module-7.md`, `module-8.md`, `module-9.md`, `capstone.md`. Read only the file of the module you are teaching. Each module has its **Objectives**, the help articles to **Teach from** (read them and teach from them, not from the module file), a **Lab** and the **Check** questions.
 
 ## Before you start
 
-- **The FDA MCP.** Every lab uses it. Start an FDA session (purpose `other`) and follow the common instructions of `build-thunks-with-the-builder-mcp`: sessions, recording each intent, the browser pane, numbered choices. If the FDA MCP is not connected, say so and help the partner connect it (`build-thunks-from-claude-code-or-codex`); you can teach a module's concepts without it, but not its lab. Before module 1, also check that the partner can sign in to their Thunk.AI account. If they have never opened the app, have them work through `tutorial-how-to-build-your-first-thunk` first.
+- **The FDA MCP.** Every lab uses it. Start an FDA session (purpose `other`) and follow the common instructions of the **thunk-guide** skill: sessions, recording each intent, the browser pane, numbered choices. If the FDA MCP is not connected, say so and help the partner connect it (`build-thunks-from-claude-code-or-codex`); you can teach a module's concepts without it, but not its lab. Before module 1, also check that the partner can sign in to their Thunk.AI account. If they have never opened the app, have them work through `tutorial-how-to-build-your-first-thunk` first.
 - **The partner's account.** Labs build thunks in the partner's own account, in a folder named `Partner training/<partner name>`, so two people taking the course in one account keep their labs apart. Never use a client's thunks or a client's data for a lab: the labs use made-up data you write, or Thunk.AI's Samples.
 - **Their background.** Ask, in one message, what they have built before (thunks, other automation tools, none), what kind of clients they serve, and how much time they have today. Use it to pick examples from their clients' world and to set the pace:
   - **New to Thunk.AI:** take module 4 over two sessions, at the break its lab marks.

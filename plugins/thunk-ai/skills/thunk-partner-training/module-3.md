@@ -1,7 +1,3 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `solution-partner-training-curriculum`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `train-a-solution-partner` is `SKILL.md`.
-
 ## Module 3: Building a thunk from a brief
 
 About 2 hours.
@@ -15,12 +11,12 @@ About 2 hours.
 
 ### Teach from
 
-`build-thunks-with-the-builder-mcp` (**Build order**, **Keep the user in the loop while you build**, **Write readable directions and code**), `how-to-write-effective-directions`, `workflow-plan`, `structure-types`, `map-a-tools-inputs-and-outputs-to-the-work-item`, `use-modularity-effectively-when-building-a-thunk`.
+The **thunk-guide** skill's `SKILL.md` (**Build order**, **Keep the user in the loop while you build**, **Write readable directions and code**), `how-to-write-effective-directions`, `workflow-plan`, `structure-types`, `map-a-tools-inputs-and-outputs-to-the-work-item`, `use-modularity-effectively-when-building-a-thunk`.
 
 ### Lab
 
 1. Read `lab-2-brief.md` with the partner. Ask them to say, before anything is built, what the steps will be and what each step decides.
-2. Build `Lab 3: <process>` with the partner directing, in the build order of `build-thunks-with-the-builder-mcp`. Stop after the steps and outlines, and again after each step is finished, and ask the partner to review each against the brief. When the steps are done, have the partner say which properties are the workflow inputs and outputs, and mark them.
+2. Build `Lab 3: <process>` with the partner directing, in the build order of the **thunk-guide** skill. Stop after the steps and outlines, and again after each step is finished, and ask the partner to review each against the brief. When the steps are done, have the partner say which properties are the workflow inputs and outputs, and mark them.
 3. Have the partner write the directions of one step themselves. Review them together against `how-to-write-effective-directions`.
 4. Run two or three work items with made-up input and look at the results together.
 

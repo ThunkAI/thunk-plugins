@@ -11,8 +11,6 @@ description: >-
   is needed to deploy it. Builds on the thunk-guide skill.
 ---
 
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI help article `check-deployment-readiness-with-the-fda-mcp`. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
 Load the **thunk-guide** skill first and follow its **Common instructions** (sessions, tenants, the browser pane, files, numbered choices). This skill adds the readiness check on top of them.
 
 This guide is for AI agents (such as Claude, Codex, Cursor, or Copilot) that work on thunks through the **Thunk.AI FDA MCP**. Use it when the user asks whether a thunk is ready to deploy, go live or move to Production, asks for a deployment or production readiness check, or asks you to fix whatever stands between a thunk and Production.
@@ -32,7 +30,7 @@ If this guide and `move-a-thunk-into-production` disagree, the article wins: say
 
 - **The thunk.** Get the thunk id (list the thunks if you only have a name) and read its summary: its owner, its phase (Prototype, Testing or Production) and the people on it.
 - **Your access.** You act as the user. Running a design review or test work items needs execute access to the thunk; fixing needs edit access, which the FDA MCP gives only to the thunk's Owner or an Admin who has allowed edits to this thunk. If a call is refused for access, tell the user what you need and why, and carry on with what you can read.
-- **A thunk already in Production cannot be edited through the FDA MCP**, unless the user's organization allows it. Check it and report as usual, then offer the user three ways to make the fixes: they make them in the product themselves; they move the thunk back to Testing in **Deploy → Phase** and you fix it there; or you fix them in a tested copy (Scenario C in `analyze-a-thunk-with-the-builder-mcp`). Never suggest a way around the refusal.
+- **A thunk already in Production cannot be edited through the FDA MCP**, unless the user's organization allows it. Check it and report as usual, then offer the user three ways to make the fixes: they make them in the product themselves; they move the thunk back to Testing in **Deploy → Phase** and you fix it there; or you fix them in a tested copy (Scenario C in `analyzing.md` in the **thunk-guide** skill). Never suggest a way around the refusal.
 - **Do not change anything during the check.** The check only reads, runs the design review and runs test work items. Running a test work item may call the thunk's tools: if the thunk is not in Test Mode and its tests are not set to replay captured tool results, ask the user before you run any.
 
 ## Check
@@ -69,7 +67,7 @@ Make only the fixes the user picked, one at a time:
 - **Record each change** as the FDA session's instructions require, so the thunk's owners and admins can see what changed.
 - **Settings the user chose.** Turn off `treatAllRowsAsTest`, turn on error escalation, or turn on input checks when the user asks. Set data retention periods only to values the user gives you: never pick a period yourself.
 - **Approval before outside action.** On a step that sends a message or writes outside the thunk, turn on **Require Human to review and finish step**, or require approval on the tool that does it, whichever the user chose. Turn off retry on error on such a step.
-- **Design review findings** you can fix in the design, following `build-thunks-with-the-builder-mcp`: descriptions, bindings, instructions, tool schemas.
+- **Design review findings** you can fix in the design, following the **thunk-guide** skill: descriptions, bindings, instructions, tool schemas.
 - **People.** Add as Admin only the people the user names.
 - **Arrival.** Switch off only the webhooks or senders the user names as test sources.
 - **Trial work items.** Delete only the work items the user confirms, never test work items.

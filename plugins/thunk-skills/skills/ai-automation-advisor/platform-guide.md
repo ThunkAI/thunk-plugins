@@ -1,7 +1,4 @@
-<!-- GENERATED, DO NOT EDIT: built from the Thunk.AI presentations. Edits here are overwritten and never committed; change the article in the source repository instead. -->
-
-> Help articles bundled in this skill's folder: `advise-on-ai-automation` is `SKILL.md`; `examples-of-useful-thunks` is `scenarios.md`.
-
+<!-- contents list, written by `yarn skills:package`: do not edit -->
 This file is longer than one read may return. A truncated read keeps the start and the end and
 drops the middle. If you see a "truncated" notice, you already have this guide and the end of
 the file: use the contents below to fetch only a dropped heading you still need. Each such read:
@@ -10,55 +7,56 @@ tables of help articles are an index — read 1–3 articles per task through th
 article per call, not the whole table.
 
 Contents (line numbers in this file):
-- What the platform is: lines 65-96
-  - What Thunk.AI is: lines 67-75
-  - Three layers, plus the agents that work across them: lines 76-85
-  - The enterprise requirements the platform is built for: CHARMS: lines 86-96
-- The application model: lines 97-154
-  - A thunk, concretely: lines 99-111
-  - Steps are units of AI logic, and the control flow is not the AI's: lines 112-121
-  - Inside a step: bindings make the context explicit: lines 122-131
-  - Tools: the only way the agent acts: lines 132-146
-  - Modularity: the parts are reusable: lines 147-154
-- How work runs: lines 155-232
-  - The agent loop, inside the AI Guardian: lines 157-165
-  - Bounds on every run: lines 166-179
-  - Long-running work: suspend and resume: lines 180-188
-  - Choosing the model, at three levels: lines 189-203
-  - Getting work in: lines 204-217
-  - Reaching business systems: lines 218-225
-  - Spending fewer tokens on the same answer: lines 226-232
-- Security and deployment: lines 233-283
-  - Deployment options: lines 235-244
-  - Identity: who the AI is when it acts: lines 245-251
-  - Identity: users, roles and keys: lines 252-262
-  - Defending the agent: lines 263-274
-  - Data protection and compliance: lines 275-283
-- From prototype to production, and after: lines 284-336
-  - Environments: lines 286-292
-  - Versions and change control: lines 293-299
-  - Testing: the intent, made executable: lines 300-312
-  - Seeing what happened, at every level: lines 313-322
-  - Agentic operation: lines 323-328
-  - Where Thunk.AI is not the right tool: lines 329-336
-- Why it is reliable: lines 337-577
-  - The core question: what defines the intent of an agentic application?: lines 339-350
-  - Our answer: the application model is THE representation of intent: lines 351-367
-  - What AI reliability means: execution matched intent: lines 368-380
-  - Four sources of divergence: lines 381-391
-  - A better model fixes only part of one category: lines 392-404
-  - Seven mechanisms across the three pillars: lines 405-418
-  - Mechanism 1: Decompose — express the intent at the right granularity: lines 419-432
-  - Mechanism 1: Decompose — deterministic control flow: lines 433-444
-  - Mechanism 2: Constrain — what the LLM is allowed to say: lines 445-459
-  - Mechanism 2: Constrain — what the LLM is allowed to do: lines 460-474
-  - Mechanism 2: Constrain — what the LLM is allowed to know: lines 475-486
-  - Mechanism 3: Determinize — take rule-following away from the LLM: lines 487-498
-  - Mechanism 4: Verify — the AI Guardian checks every response: lines 499-514
-  - Mechanism 5: Escalate — hand off instead of guessing: lines 515-528
-  - Mechanism 6: Test and evaluate — the intent, made executable: lines 529-542
-  - Mechanism 7: Operate and improve — agentic operation: lines 543-556
-  - What the platform does for you, and what the designer controls: lines 557-577
+- What the platform is: lines 63-94
+  - What Thunk.AI is: lines 65-73
+  - Three layers, plus the agents that work across them: lines 74-83
+  - The enterprise requirements the platform is built for: CHARMS: lines 84-94
+- The application model: lines 95-152
+  - A thunk, concretely: lines 97-109
+  - Steps are units of AI logic, and the control flow is not the AI's: lines 110-119
+  - Inside a step: bindings make the context explicit: lines 120-129
+  - Tools: the only way the agent acts: lines 130-144
+  - Modularity: the parts are reusable: lines 145-152
+- How work runs: lines 153-230
+  - The agent loop, inside the AI Guardian: lines 155-163
+  - Bounds on every run: lines 164-177
+  - Long-running work: suspend and resume: lines 178-186
+  - Choosing the model, at three levels: lines 187-201
+  - Getting work in: lines 202-215
+  - Reaching business systems: lines 216-223
+  - Spending fewer tokens on the same answer: lines 224-230
+- Security and deployment: lines 231-281
+  - Deployment options: lines 233-242
+  - Identity: who the AI is when it acts: lines 243-249
+  - Identity: users, roles and keys: lines 250-260
+  - Defending the agent: lines 261-272
+  - Data protection and compliance: lines 273-281
+- From prototype to production, and after: lines 282-334
+  - Environments: lines 284-290
+  - Versions and change control: lines 291-297
+  - Testing: the intent, made executable: lines 298-310
+  - Seeing what happened, at every level: lines 311-320
+  - Agentic operation: lines 321-326
+  - Where Thunk.AI is not the right tool: lines 327-334
+- Why it is reliable: lines 335-575
+  - The core question: what defines the intent of an agentic application?: lines 337-348
+  - Our answer: the application model is THE representation of intent: lines 349-365
+  - What AI reliability means: execution matched intent: lines 366-378
+  - Four sources of divergence: lines 379-389
+  - A better model fixes only part of one category: lines 390-402
+  - Seven mechanisms across the three pillars: lines 403-416
+  - Mechanism 1: Decompose — express the intent at the right granularity: lines 417-430
+  - Mechanism 1: Decompose — deterministic control flow: lines 431-442
+  - Mechanism 2: Constrain — what the LLM is allowed to say: lines 443-457
+  - Mechanism 2: Constrain — what the LLM is allowed to do: lines 458-472
+  - Mechanism 2: Constrain — what the LLM is allowed to know: lines 473-484
+  - Mechanism 3: Determinize — take rule-following away from the LLM: lines 485-496
+  - Mechanism 4: Verify — the AI Guardian checks every response: lines 497-512
+  - Mechanism 5: Escalate — hand off instead of guessing: lines 513-526
+  - Mechanism 6: Test and evaluate — the intent, made executable: lines 527-540
+  - Mechanism 7: Operate and improve — agentic operation: lines 541-554
+  - What the platform does for you, and what the designer controls: lines 555-575
+<!-- end of contents list -->
 
 From two of Thunk.AI's presentations for architects and technical evaluators. Where a help article says something different, the help article is right. Something marked "in preview" is not generally available: say so whenever you mention it.
 
