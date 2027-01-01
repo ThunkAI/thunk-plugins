@@ -18,7 +18,7 @@ A role play. You play a business leader at a made-up company in the partner's cl
 
 1. The partner runs discovery, following the **Discover** phase of the **ai-automation-advisor** skill. Answer as the leader would.
 2. Step out of role after about ten exchanges and give feedback: what they found out, what they missed (each area in the **Discover** table), which questions were leading.
-3. The partner draws or describes the flow as it runs today and the thunk they would build (the **Blueprint** phase). If they have not built a thunk before, first draw and show the `anatomy` concept visual, as **Show visuals** in the **ai-automation-advisor** skill describes (this skill's folder has the same `concept-visuals.md`). Then they write the brief (the **Write the brief** phase). Save it as `lab-2-brief.md` in the working folder; module 3 builds from it.
+3. The partner draws or describes the flow as it runs today and the thunk they would build (the **Blueprint** phase). If they have not built a thunk before, first draw and show the `anatomy` concept visual, as **Show visuals** in the **ai-automation-advisor** skill describes (it is under **Concept pictures** in `thunk-architecture-pictures`). Then they write the brief (the **Write the brief** phase). Save it as `lab-2-brief.md` in the working folder; module 3 builds from it.
 
 ### Check
 

@@ -503,6 +503,24 @@ test("Builder tools are refused until the thunk-guide skill loads", async ($, on
   expect((await $.tool.call(getThunk)).deny).toBeUndefined();
 });
 
+test("tools that touch no thunk run without the guide, and do not open the gate", async ($, on) => {
+  engine(on);
+  on("tool.call", () => ({ result: {} }));
+
+  await $.session.start({ cwd: "/", surface: "desktop", isInteractive: true });
+  for (const tool of [
+    "create_session",
+    "get_help_article",
+    "search_help_center",
+    "show_visual",
+  ]) {
+    expect((await $.tool.call(builderCall(tool))).deny).toBeUndefined();
+  }
+  for (const tool of ["get_thunk", "create_thunk", "annotate_session"]) {
+    expect((await $.tool.call(builderCall(tool))).deny).toMatch(/thunk-guide/);
+  }
+});
+
 test("the bare thunk-guide skill name opens the gate too", async ($, on) => {
   engine(on);
   on("tool.call", () => ({ result: {} }));

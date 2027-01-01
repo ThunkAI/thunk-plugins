@@ -24,7 +24,7 @@ Input property `travelRequestText` (long text). Output properties `decision` (ch
 
 ### Lab
 
-1. The partner builds `Capstone: travel pre-approval` with you as their FDA. You follow their direction and do not suggest a design unless they ask.
+1. The partner builds `Capstone: travel pre-approval` with you as their FDA. You follow their direction and do not suggest a design unless they ask. The input and output properties in **The practice case** are the workflow's inputs and outputs, so the partner marks them as such, as in module 3.
 2. They load the policy, write test work items for the five requests above and at least three of their own on the rules' boundaries, and make them pass.
 3. They run the design review and the readiness check and fix what they choose.
 4. You ask four questions in the style of the exam's design defense (see the **thunk-partner-credential** skill) about their thunk, and give feedback on each answer.

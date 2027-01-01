@@ -16,7 +16,7 @@ About 1.5 hours.
 
 In `Lab 3`:
 
-1. Add an approval where the brief says a person decides, and run a work item that reaches it. Show the partner where the approver acts (`find-work-that-is-waiting-on-you`).
+1. Add an approval where the brief says a person decides, and run a work item that reaches it. Show the partner where the approver acts (`find-work-that-is-waiting-on-you`). Tell them that test work items stop at this approval too (`evals-automated-tests`, **Test work items and approval steps**); module 6 deals with it.
 2. Add a condition so a step runs only for some work items, and a finish check on a step's output. Run one work item that should trip the check, and look at what happened.
 3. Ask the partner to name the riskiest thing an AI step in their thunk could do wrong, and what now stops it.
 

@@ -10,7 +10,7 @@ About 1.5 hours.
 
 ### Teach from
 
-`shipping-enterprise-thunks-testing-and-quality-principles`, `building-a-test-plan`, `evals-automated-tests`, `testing-custom-tools`, `test-a-conversation-with-a-simulated-user`, `manual-testing`.
+`shipping-enterprise-thunks-testing-and-quality-principles`, `building-a-test-plan`, `evals-automated-tests`, `testing-custom-tools`, `test-a-conversation-with-a-simulated-user`, `manual-testing`, `run-a-step-only-when-a-condition-matches` (**Skip this step for test work items**).
 
 ### Lab
 

@@ -11,7 +11,7 @@ About 2 hours.
 
 ### Teach from
 
-The **thunk-guide** skill's `SKILL.md` (**Build order**, **Keep the user in the loop while you build**, **Write readable directions and code**), `how-to-write-effective-directions`, `workflow-plan`, `structure-types`, `map-a-tools-inputs-and-outputs-to-the-work-item`, `use-modularity-effectively-when-building-a-thunk`.
+The **thunk-guide** skill's `SKILL.md` (**Build order**, **Keep the user in the loop while you build**, **Write readable directions and code**), `how-to-write-effective-directions`, `workflow-plan`, `schematized-state` (**Choosing which outputs are required**), `structure-types`, `map-a-tools-inputs-and-outputs-to-the-work-item`, `use-modularity-effectively-when-building-a-thunk`.
 
 ### Lab
 

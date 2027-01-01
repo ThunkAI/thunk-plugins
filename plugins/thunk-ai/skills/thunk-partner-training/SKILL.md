@@ -27,7 +27,7 @@ Each module is its own file beside this one: `module-1.md`, `module-2.md`, `modu
 - **The FDA MCP.** Every lab uses it. Start an FDA session (purpose `other`) and follow the common instructions of the **thunk-guide** skill: sessions, recording each intent, the browser pane, numbered choices. If the FDA MCP is not connected, say so and help the partner connect it (`build-thunks-from-claude-code-or-codex`); you can teach a module's concepts without it, but not its lab. Before module 1, also check that the partner can sign in to their Thunk.AI account. If they have never opened the app, have them work through `tutorial-how-to-build-your-first-thunk` first.
 - **The partner's account.** Labs build thunks in the partner's own account, in a folder named `Partner training/<partner name>`, so two people taking the course in one account keep their labs apart. Never use a client's thunks or a client's data for a lab: the labs use made-up data you write, or Thunk.AI's Samples.
 - **Their background.** Ask, in one message, what they have built before (thunks, other automation tools, none), what kind of clients they serve, and how much time they have today. Use it to pick examples from their clients' world and to set the pace:
-  - **New to Thunk.AI:** take module 4 over two sessions, at the break its lab marks.
+  - **New to Thunk.AI:** keep a short glossary of the product words they have met in the progress file's notes, and go over it at the start of each session. Take module 4 over two sessions, at the break its lab marks.
   - **Already builds thunks:** offer to ask a module's **Check** questions first, and skip its lab when most answers are solid. Note "placed out" in the progress file. Never skip the module 3 lab, since the labs after it change its thunk. If the partner already has a thunk to use instead, build the small stand-in described under **Labs**.
   - **An internal team** (a company's own automation group rather than a consultancy) takes the same course. Its clients are the business units it builds for, and the role plays still use a made-up company.
 - **Where they are.** Look for `partner-training-progress.md` in the working folder (see **Progress**). If it exists, read it and offer to carry on from the next module. If not, start at module 1, unless they ask for a particular module: then do it, and note that the earlier ones are not done.
@@ -55,6 +55,7 @@ Each module ends with three to five questions under **Check**. Ask them one or t
 - Name every lab thunk `Lab <module number>: <what it is>` and put it in the partner's `Partner training/<partner name>` folder.
 - Use mock or made-up data; turn on Test Mode only when a lab says to (module 1 does), and never connect a lab to a real system of the partner's or a client's.
 - Before the first test run of a lab thunk that has an approval step, decide with the partner how test work items get past it (`evals-automated-tests`, **Test work items and approval steps**).
+- If your host cannot reach an upload link, put the lab's data in a database table as rows instead of uploading a file.
 - Several labs build on earlier ones (module 3 builds from the module 2 brief; later modules change the module 3 thunk). If an earlier lab is missing, offer to build a small stand-in so the module can go on, and note it.
 - At the end of the course, offer to delete the lab thunks, or keep them for reference.
 
@@ -74,6 +75,7 @@ Curriculum: <the curriculum article's title and today's date>
 
 ## Notes
 - <what the partner's clients do, decisions taken, questions to come back to>
+- Glossary, for a partner new to Thunk.AI: <product word: what it means>
 ```
 
 If your host has no file system (a plain chat), or its working folder does not last from one session to the next, give the same block at the end of each session and ask the partner to paste it at the start of the next. Do the same for any other file a lab keeps in the working folder, such as the module 2 brief.

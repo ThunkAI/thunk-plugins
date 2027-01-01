@@ -31,8 +31,8 @@ function thunkName(text: string | undefined) {
   }
 }
 
-// Whether this session loaded the thunk-guide skill. Until it has, Builder tool calls are
-// refused (see the guide gate in register). An atom, not a module variable, so a reload of this
+// Whether this session loaded the thunk-guide skill. Until it has, Builder tool calls that read or
+// change a thunk are refused (see the guide gate in register). An atom, not a module variable, so a reload of this
 // module mid-session does not refuse calls again.
 const guideRead = atom(
   { plugin: "thunk-ai", key: "guideRead" } as const,
@@ -50,6 +50,15 @@ const GUIDE_SKILL = /^([\w-]+:)?thunk-guide$/;
 // Narrower than "contains thunk", so other Thunk.AI servers (the ops server, mcp__thunk__*) are
 // never refused.
 const GUIDE_GATED_SERVER = /thunk.*(builder|fda)/i;
+
+// Builder tools that read or change no thunk, so they run without the guide. Skills that build
+// nothing, such as the advisor, need only these.
+const GUIDE_FREE_TOOLS = new Set([
+  "create_session",
+  "get_help_article",
+  "search_help_center",
+  "show_visual",
+]);
 
 // The thunk the person chose with a command. Only a command sets it: the band above the prompt
 // offers actions on it, and the thunk commands use it when they are given no thunk.
@@ -190,10 +199,11 @@ async function completeCurrent(
 // The guide gate: why a Builder tool call before the thunk-guide skill loaded is refused, or
 // undefined to let the call run.
 async function guideRefusal($: EngineInterface, tool: string) {
-  const server = BUILDER_TOOL.exec(tool)?.[1];
+  const [, server, name] = BUILDER_TOOL.exec(tool) ?? [];
   if (
     !server ||
     !GUIDE_GATED_SERVER.test(server) ||
+    GUIDE_FREE_TOOLS.has(name) ||
     (await read($, guideRead))
   ) {
     return undefined;
